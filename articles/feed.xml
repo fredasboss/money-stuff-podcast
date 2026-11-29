@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Thu, 26 Nov 2026 16:09:19 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:11:29 +0000</lastBuildDate>
+    <item>
+      <title>How well do aging clocks generalize across populations?</title>
+      <pubDate>Sun, 29 Nov 2026 14:11:29 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-29-1411-how-well-do-aging-clocks-generalize-across-populat.mp3</guid>
+      <description>Why a biological-age estimate is only as reliable as the population and biology represented in the model behind it.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-29-1411-how-well-do-aging-clocks-generalize-across-populat.mp3" length="5908174" type="audio/mpeg" />
+      <itunes:title>How well do aging clocks generalize across populations?</itunes:title>
+      <itunes:duration>738</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Hockey analytics</title>
       <pubDate>Thu, 26 Nov 2026 16:09:19 +0000</pubDate>
