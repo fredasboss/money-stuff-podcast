@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Sun, 29 Nov 2026 14:11:29 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 14:27:04 +0000</lastBuildDate>
+    <item>
+      <title>AI roller coaster</title>
+      <pubDate>Mon, 30 Nov 2026 14:27:04 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-30-1427-ai-roller-coaster.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-30-1427-ai-roller-coaster.mp3" length="3766184" type="audio/mpeg" />
+      <itunes:title>AI roller coaster</itunes:title>
+      <itunes:duration>470</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>How well do aging clocks generalize across populations?</title>
       <pubDate>Sun, 29 Nov 2026 14:11:29 +0000</pubDate>
