@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Mon, 30 Nov 2026 14:27:04 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 17:31:38 +0000</lastBuildDate>
+    <item>
+      <title>The Fed and the markets</title>
+      <pubDate>Mon, 30 Nov 2026 17:31:38 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-30-1731-the-fed-and-the-markets.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-30-1731-the-fed-and-the-markets.mp3" length="2973230" type="audio/mpeg" />
+      <itunes:title>The Fed and the markets</itunes:title>
+      <itunes:duration>371</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>AI roller coaster</title>
       <pubDate>Mon, 30 Nov 2026 14:27:04 +0000</pubDate>
