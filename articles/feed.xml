@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Tue, 01 Dec 2026 12:29:19 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:53:19 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: Reining in A.I.</title>
+      <pubDate>Tue, 01 Dec 2026 12:53:19 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1253-dealbook-reining-in-a-i.mp3</guid>
+      <description>Also, why Wall Street is so divided about the market rebound. Good morning. Andrew here. Anxiety is rising in corporate America over news that Anthropic’s models may be edging closer to breaking the cryptography protocol that keeps information private.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1253-dealbook-reining-in-a-i.mp3" length="6690160" type="audio/mpeg" />
+      <itunes:title>DealBook: Reining in A.I.</itunes:title>
+      <itunes:duration>836</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Oh, Gluts!</title>
       <pubDate>Tue, 01 Dec 2026 12:29:19 +0000</pubDate>
