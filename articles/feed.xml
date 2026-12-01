@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Mon, 30 Nov 2026 17:31:38 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:29:19 +0000</lastBuildDate>
+    <item>
+      <title>Oh, Gluts!</title>
+      <pubDate>Tue, 01 Dec 2026 12:29:19 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1229-oh-gluts.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1229-oh-gluts.mp3" length="3258721" type="audio/mpeg" />
+      <itunes:title>Oh, Gluts!</itunes:title>
+      <itunes:duration>407</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>The Fed and the markets</title>
       <pubDate>Mon, 30 Nov 2026 17:31:38 +0000</pubDate>
