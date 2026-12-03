@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Thu, 03 Dec 2026 12:52:24 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 17:03:18 +0000</lastBuildDate>
+    <item>
+      <title>Thorny ECB challenges</title>
+      <pubDate>Thu, 03 Dec 2026 17:03:18 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-03-1703-thorny-ecb-challenges.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-03-1703-thorny-ecb-challenges.mp3" length="3700332" type="audio/mpeg" />
+      <itunes:title>Thorny ECB challenges</itunes:title>
+      <itunes:duration>462</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: Round 2 for Huang</title>
       <pubDate>Thu, 03 Dec 2026 12:52:24 +0000</pubDate>
