@@ -369,7 +369,9 @@ def main():
 
     paragraphs = to_paragraphs(body)
     if sum(len(p) for p, _ in paragraphs) < 200:
-        sys.exit("Not enough article text found in that email; nothing to read.")
+        # an empty or near-empty email (e.g. a duplicate forward): skip quietly, not an error
+        print("Not enough article text found in that email; skipping it.")
+        sys.exit(0)
 
     if not subject:
         subject = paragraphs[0][0].rstrip(".")[:80]
