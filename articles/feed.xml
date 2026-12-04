@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Thu, 03 Dec 2026 17:03:18 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 13:08:17 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: Congress isn’t done with Huang</title>
+      <pubDate>Fri, 04 Dec 2026 13:08:17 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-04-1308-dealbook-congress-isn-t-done-with-huang.mp3</guid>
+      <description>Also, encryption fears escalate. Good morning, Andrew here. From the moment the Jensen Huang scandal broke, I’ve argued here that running Nvidia under the glare of politicians and subpoenas would be challenging. Yesterday made that undeniable.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-04-1308-dealbook-congress-isn-t-done-with-huang.mp3" length="6655812" type="audio/mpeg" />
+      <itunes:title>DealBook: Congress isn’t done with Huang</itunes:title>
+      <itunes:duration>831</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Thorny ECB challenges</title>
       <pubDate>Thu, 03 Dec 2026 17:03:18 +0000</pubDate>
