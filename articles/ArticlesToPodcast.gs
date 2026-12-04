@@ -8,27 +8,39 @@
  *   - pasted article text
  *   - just a link to an article (works when the page isn't behind a paywall)
  *   - a .txt attachment
+ * DealBook, Axios Markets/Macro and The Race are auto-forwarded here from
+ * evaneason@gmail.com by a Gmail filter.
  */
 
 // GitHub token (kept in Project Settings > Script Properties as GITHUB_TOKEN)
 const ARTICLES_GITHUB_TOKEN = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
 const ARTICLES_REPO = 'fredasboss/money-stuff-podcast';
 const ARTICLES_DONE_LABEL = 'Podcast/Done';
-const ARTICLES_MAX_CHARS = 90000;          // about 90 minutes of audio
+const ARTICLES_FAILED_LABEL = 'Podcast/Failed';
+const ARTICLES_NOTIFY = 'evaneason@gmail.com';   // who hears about an email that can't be converted
+const ARTICLES_MAX_CHARS = 90000;                // about 90 minutes of audio
+const ARTICLES_MAX_TRIES = 3;
 
 function checkForArticles() {
-  const done = GmailApp.getUserLabelByName(ARTICLES_DONE_LABEL) ||
-               GmailApp.createLabel(ARTICLES_DONE_LABEL);
+  const done = GmailApp.getUserLabelByName(ARTICLES_DONE_LABEL) || GmailApp.createLabel(ARTICLES_DONE_LABEL);
+  const failed = GmailApp.getUserLabelByName(ARTICLES_FAILED_LABEL) || GmailApp.createLabel(ARTICLES_FAILED_LABEL);
 
-  // Remember which emails were already sent, so nothing is read twice
+  // Remember which emails were already handled (and failed tries), so nothing is read twice
   const props = PropertiesService.getScriptProperties();
-  let seen = JSON.parse(props.getProperty('ARTICLES_SEEN') || '[]');
+  const seen = JSON.parse(props.getProperty('ARTICLES_SEEN') || '[]');
+  const tries = JSON.parse(props.getProperty('ARTICLES_TRIES') || '{}');
+  const save = function () {
+    props.setProperty('ARTICLES_SEEN', JSON.stringify(seen.slice(-300)));
+    props.setProperty('ARTICLES_TRIES', JSON.stringify(tries));
+  };
 
-  const threads = GmailApp.search('in:inbox newer_than:3d -from:google.com', 0, 20);
+  const threads = GmailApp.search('in:inbox newer_than:7d -from:google.com', 0, 30);
 
   threads.forEach(function (thread) {
+    let allHandled = true;
     thread.getMessages().forEach(function (msg) {
-      if (seen.indexOf(msg.getId()) !== -1) return;
+      const id = msg.getId();
+      if (seen.indexOf(id) !== -1) return;
 
       let text = msg.getPlainBody() || '';
       msg.getAttachments().forEach(function (att) {
@@ -36,20 +48,45 @@ function checkForArticles() {
           text += '\n\n' + att.getDataAsString();
         }
       });
+      // Drop tracking links to keep the message small (GitHub refuses very large ones),
+      // unless the email is basically just a link to an article.
+      const noLinks = text.replace(/<?https?:\/\/[^\s>]+>?/g, '');
+      if (noLinks.split(/\s+/).filter(String).length >= 80) text = noLinks;
       if (text.length > ARTICLES_MAX_CHARS) text = text.substring(0, ARTICLES_MAX_CHARS);
 
-      const ok = sendArticleToGitHub_({
-        subject: msg.getSubject(),
-        date: msg.getDate().toISOString(),
-        text: text
-      });
-      if (!ok) throw new Error('GitHub did not accept the article; will retry next run.');
-      seen.push(msg.getId());
-      props.setProperty('ARTICLES_SEEN', JSON.stringify(seen.slice(-300)));
-      thread.addLabel(done);
-      msg.markRead();
+      let ok = false;
+      try {
+        ok = sendArticleToGitHub_({ subject: msg.getSubject(), date: msg.getDate().toISOString(), text: text });
+      } catch (e) {
+        Logger.log('Error sending "' + msg.getSubject() + '": ' + e);
+      }
+
+      if (ok) {
+        seen.push(id);
+        save();
+        msg.markRead();
+        thread.addLabel(done);
+      } else {
+        tries[id] = (tries[id] || 0) + 1;
+        if (tries[id] >= ARTICLES_MAX_TRIES) {
+          seen.push(id);
+          delete tries[id];
+          save();
+          thread.addLabel(failed);
+          MailApp.sendEmail(ARTICLES_NOTIFY,
+            'Podcast: could not convert "' + msg.getSubject() + '"',
+            'The email "' + msg.getSubject() + '" (received ' + msg.getDate() + ') could not be sent ' +
+            'to GitHub after ' + ARTICLES_MAX_TRIES + ' tries, so it has no episode. It is labeled ' +
+            ARTICLES_FAILED_LABEL + ' in evaneasonpod@gmail.com.');
+        } else {
+          save();
+          allHandled = false;   // will try again on the next run
+        }
+      }
     });
+    if (allHandled) thread.moveToArchive();
   });
+
 }
 
 function sendArticleToGitHub_(payload) {
@@ -63,7 +100,8 @@ function sendArticleToGitHub_(payload) {
     payload: JSON.stringify({ event_type: 'new_article', client_payload: payload }),
     muteHttpExceptions: true
   });
-  Logger.log('GitHub answered ' + res.getResponseCode() + ' for: ' + payload.subject);
+  Logger.log('GitHub answered ' + res.getResponseCode() + ' for: ' + payload.subject +
+             (res.getResponseCode() === 204 ? '' : ' -- ' + res.getContentText().substring(0, 200)));
   return res.getResponseCode() === 204;
 }
 
@@ -80,4 +118,9 @@ function setUpArticleTrigger() {
     t.getMessages().forEach(function (m) { ids.push(m.getId()); });
   });
   PropertiesService.getScriptProperties().setProperty('ARTICLES_SEEN', JSON.stringify(ids));
+}
+
+/** Run once by hand: archive emails that were already turned into episodes. */
+function archiveDoneEmails() {
+  GmailApp.search('in:inbox label:podcast-done', 0, 100).forEach(function (t) { t.moveToArchive(); });
 }
