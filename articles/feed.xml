@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Sun, 06 Dec 2026 14:22:06 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 12:32:08 +0000</lastBuildDate>
+    <item>
+      <title>Nvidia nightmare</title>
+      <pubDate>Mon, 07 Dec 2026 12:32:08 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1232-nvidia-nightmare.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1232-nvidia-nightmare.mp3" length="4807783" type="audio/mpeg" />
+      <itunes:title>Nvidia nightmare</itunes:title>
+      <itunes:duration>600</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Re-send: Play our new DealBook Connections puzzle</title>
       <pubDate>Sun, 06 Dec 2026 14:22:06 +0000</pubDate>
