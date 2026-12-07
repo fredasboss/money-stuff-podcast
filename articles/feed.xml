@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Mon, 07 Dec 2026 12:32:08 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 12:51:56 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: Tesla-SpaceX merger talks end</title>
+      <pubDate>Mon, 07 Dec 2026 12:51:56 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1251-dealbook-tesla-spacex-merger-talks-end.mp3</guid>
+      <description>Also, more heat on Nvidia.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1251-dealbook-tesla-spacex-merger-talks-end.mp3" length="7360062" type="audio/mpeg" />
+      <itunes:title>DealBook: Tesla-SpaceX merger talks end</itunes:title>
+      <itunes:duration>919</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Nvidia nightmare</title>
       <pubDate>Mon, 07 Dec 2026 12:32:08 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-17-1302-dealbook-nvidia-s-high-stakes-moment.mp3" length="8043969" type="audio/mpeg" />
       <itunes:title>DealBook: Nvidia’s high-stakes moment</itunes:title>
       <itunes:duration>1005</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Raw Milk: Five Common Claims, Examined</title>
-      <pubDate>Mon, 16 Nov 2026 18:24:35 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-16-1824-raw-milk-five-common-claims-examined.mp3</guid>
-      <description>Humans have been consuming milk from domesticated animals for nearly 10,000 years. Today, raw milk is frequently described as an ancestral health food. Its proponents argue that it retains nutrients, antimicrobial components, and beneficial microorganisms that are damaged by heating. At first glance, that argument is not unreasonable. Pasteurization is a heat treatment designed to kill microorgani</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-16-1824-raw-milk-five-common-claims-examined.mp3" length="4364669" type="audio/mpeg" />
-      <itunes:title>Raw Milk: Five Common Claims, Examined</itunes:title>
-      <itunes:duration>545</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
