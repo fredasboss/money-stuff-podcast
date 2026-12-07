@@ -118,6 +118,7 @@ def clean_paragraph(p: str) -> str:
     p = re.sub(r"(^|\s)\*+(?=\s)", r"\1", p)                  # inline "*" bullets
     p = re.sub(r"\*(\S(?:[^*]*?\S)?)\*", r"\1", p)            # *emphasis*
     p = p.replace("*", "")                                     # any stray asterisks
+    p = re.sub(r"_+", " ", p).strip()                          # _underscore_ formatting
     p = re.sub(r"\s+[|•·]\s+", ". ", p)               # " | " and " · " separators
     # words run together where a link used to be: "HuangBuilt", "ofAnthropic"
     p = re.sub(r"\b([a-z]{2,}|[A-Z][a-z]{2,})([A-Z][a-z]{2,})\b", r"\1 \2", p)
@@ -163,6 +164,14 @@ def to_paragraphs(text: str):
     text = re.sub(r"\[image:[^\]]*\]", "", text)
     text = re.sub(r"(?im)^[ \t]*view[ \t]*\n[ \t]*in (your )?browser[ \t]*$", "", text)
     text = re.sub(r"(?im)^[ \t]*(view|in browser)[ \t]*$", "", text)
+    # Markdown-style newsletters (e.g. The Race): headings, dividers, image lines, [links](...)
+    text = re.sub(r"-{4,}", "\n\n", text)                                      # ---------- dividers
+    text = re.sub(r"(?m)^[ \t]*(#{1,6}[ \t]*)+", "", text)                       # ###### heading marks
+    text = re.sub(r"(?m)[ \t]#{2,6}[ \t]", " ", text)
+    text = re.sub(r"(?im)^[ \t]*(view image|follow image link|image|caption)[ \t]*:.*$", "", text)
+    text = re.sub(r"\[([^\]\n]*)\]\([^)\n]*\)?", r"\1", text)                # [text](link) -> text
+    text = re.sub(r"(?<![\w])_([^_\n]+?)_(?![\w])", r"\1", text)               # _italics_
+    text = re.sub(r"[ \t]*\([ \t]*\)?[ \t]*$", "", text, flags=re.M)              # "(" left where a link was
     text = re.sub(r"(?im)^[ \t]*(read|view) in (your )?browser[ \t]*$", "", text)
     text = re.sub(r"[ \t]*\n[ \t]*[<>][<> \t]*\n[ \t]*(?=\S)", " ", text)
     text = re.sub(r"<(?!\s*\d)|(?<!\d)>(?!\s*\d)", " ", text)
@@ -224,7 +233,8 @@ CREDIT = re.compile(r"^(photo( illustration)?|illustration|images?|chart|graphic
                     r"stock)s?:\s", re.I)
 NOISE = re.compile(r"(view (it |this )?(in (your )?|on )?(browser|online|web)|web version|"
                    r"\b[\d,]+ words, an? [\d.]+.minute read|^share (this|on)\b|^forward(ed)? (this|to a friend)|"
-                   r"^go deeper\b|^read (more|the full|on)\b|^continue reading)", re.I)
+                   r"^go deeper\b|^read (more|the full|on)\b|^continue reading|"
+                   r"plain text version of this|\b(launched|new) (a )?(weekly |daily )?\w* ?newsletter\b)", re.I)
 FOOTER = re.compile(r"^(thanks for reading|thank you for reading|thanks to .{0,60} for (editing|copy)|"
                     r"we'?d (like|love) (your feedback|to hear from you)|tell your friends|"
                     r"if (you received|someone forwarded) this|you (are |were )?(received|receiving) this|"
