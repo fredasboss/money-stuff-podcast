@@ -117,11 +117,12 @@ def clean_paragraph(p: str) -> str:
         return ""
     p = re.sub(r"(^|\s)\*+(?=\s)", r"\1", p)                  # inline "*" bullets
     p = re.sub(r"\*(\S(?:[^*]*?\S)?)\*", r"\1", p)            # *emphasis*
+    p = p.replace("*", "")                                     # any stray asterisks
     p = re.sub(r"\s+[|•·]\s+", ". ", p)               # " | " and " · " separators
     # words run together where a link used to be: "HuangBuilt", "ofAnthropic"
     p = re.sub(r"\b([a-z]{2,}|[A-Z][a-z]{2,})([A-Z][a-z]{2,})\b", r"\1 \2", p)
     p = re.sub(r"([a-z]{2})\.([A-Z][a-z])", r"\1. \2", p)     # "so.Next" -> "so. Next"
-    p = re.sub(r"^[*•·▪●]\s+", "", p)              # list bullets
+    p = re.sub(r"^[*•·▪●\-–]\s+", "", p)        # list bullets
     p = re.sub(r"\[\d+(?:[–\-,]\d+)*\]", "", p)            # [12] style references
     p = re.sub(r"\b((?:19|20)\d\d)\.\d{1,3}(?=\s|$)", r"\1.", p)   # "2014.18" -> "2014."
     p = CITE_AFTER_PUNCT.sub(lambda m: m.group(1), p)
@@ -139,6 +140,7 @@ def clean_paragraph(p: str) -> str:
     p = re.sub(r"(\d)\s*[–-]\s*(\d)", r"\1 to \2", p)       # 4–5 -> 4 to 5
     p = p.replace("—", ", ").replace("–", ", ")
     p = re.sub(r"\s+([,.;:!?])(?=[\s\"”’)]|$)", r"\1", p)     # "word ." -> "word."
+    p = re.sub(r"([?!])\.", r"\1", p)                          # "BTD?." -> "BTD?"
     p = re.sub(r"[ \t]{2,}", " ", p)
     return p.strip()
 
@@ -155,7 +157,12 @@ def to_paragraphs(text: str):
                   "\u2028-\u202e\u2060-\u2064\u3164\ufeff\uffa0]", "", text)
     # leftovers of links: a "<" or "<URL>" on its own line sat mid-sentence, so rejoin it
     text = re.sub(r"https?://[^\s>]+", "", text)
+    text = re.sub(r"<[^<>]*?(?:\?subject=|&body=|%[0-9A-Fa-f]{2})[^<>]*>", " ", text, flags=re.S)  # share-by-email links
+    text = re.sub(r"\S*(?:mailto:|\?subject=|&body=)\S*", "", text)
+    text = re.sub(r"\S*%[0-9A-Fa-f]{2}\S*", "", text)                     # URL-encoded leftovers
     text = re.sub(r"\[image:[^\]]*\]", "", text)
+    text = re.sub(r"(?im)^[ \t]*view[ \t]*\n[ \t]*in (your )?browser[ \t]*$", "", text)
+    text = re.sub(r"(?im)^[ \t]*(view|in browser)[ \t]*$", "", text)
     text = re.sub(r"(?im)^[ \t]*(read|view) in (your )?browser[ \t]*$", "", text)
     text = re.sub(r"[ \t]*\n[ \t]*[<>][<> \t]*\n[ \t]*(?=\S)", " ", text)
     text = re.sub(r"<(?!\s*\d)|(?<!\d)>(?!\s*\d)", " ", text)
@@ -170,6 +177,11 @@ def to_paragraphs(text: str):
             if cur:
                 blocks.append(cur)
             cur = ""
+            continue
+        # a removed link left a blank line mid-sentence: rejoin it to the previous block
+        if not cur and blocks and line[:1].islower() and not re.search(r"[.!?:;\"”)]$", blocks[-1]) \
+                and "\t" not in blocks[-1]:
+            cur = blocks.pop() + " " + line
             continue
         if cur and "\t" not in cur and "\t" not in line and 50 <= len(cur) and not re.search(r"[.!?:;\"”)][\d,–-]*$", cur):
             cur += " " + line
@@ -366,6 +378,10 @@ def main():
                 subject = page_title
         else:
             print("Could not read that page (it may be paywalled).")
+
+    if re.search(r"\b(connections puzzle|crossword|play our|re-send)\b", subject, re.I):
+        print(f"Skipping promotional email: {subject}")
+        sys.exit(0)
 
     paragraphs = to_paragraphs(body)
     if sum(len(p) for p, _ in paragraphs) < 200:
