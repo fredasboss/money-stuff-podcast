@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Tue, 08 Dec 2026 16:58:07 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 19:09:22 +0000</lastBuildDate>
+    <item>
+      <title>Help shape The Race in just 2 minutes</title>
+      <pubDate>Tue, 08 Dec 2026 19:09:22 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1909-help-shape-the-race-in-just-2-minutes.mp3</guid>
+      <description>Thank you for subscribing to The Race newsletters! Everything we do, from our Formula 1 and MotoGP coverage to our analysis of the business behind both sports, is built around our readers.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1909-help-shape-the-race-in-just-2-minutes.mp3" length="523324" type="audio/mpeg" />
+      <itunes:title>Help shape The Race in just 2 minutes</itunes:title>
+      <itunes:duration>65</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Fed on deck</title>
       <pubDate>Tue, 08 Dec 2026 16:58:07 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-0042-economic-gratitude.mp3" length="6483190" type="audio/mpeg" />
       <itunes:title>🙏 Economic gratitude</itunes:title>
       <itunes:duration>810</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>😲 Just when we thought he was out</title>
-      <pubDate>Wed, 25 Nov 2026 00:42:49 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-0042-just-when-we-thought-he-was-out.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-0042-just-when-we-thought-he-was-out.mp3" length="6983747" type="audio/mpeg" />
-      <itunes:title>😲 Just when we thought he was out</itunes:title>
-      <itunes:duration>872</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
