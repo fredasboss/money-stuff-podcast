@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 09 Dec 2026 16:19:57 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 17:02:08 +0000</lastBuildDate>
+    <item>
+      <title>Final verdict on F1 2026 head-to-heads</title>
+      <pubDate>Wed, 09 Dec 2026 17:02:08 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1702-final-verdict-on-f1-2026-head-to-heads.mp3</guid>
+      <description>This week, Mark takes a look at the overall season trend of F1 qualifying form, and what it says about some of the battles for intra-team supremacy Now that the F1 season is over, I can bring you guys the final reckoning of qualifying form. First between the teams, then between the drivers of each of those teams.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1702-final-verdict-on-f1-2026-head-to-heads.mp3" length="3693053" type="audio/mpeg" />
+      <itunes:title>Final verdict on F1 2026 head-to-heads</itunes:title>
+      <itunes:duration>461</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>The Wages of Sin - Michael Cembalest, Eye on the Market (Dec 9, 2026)</title>
       <pubDate>Wed, 09 Dec 2026 16:19:57 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-26-1602-how-f1-makes-money-year-round.mp3" length="5448884" type="audio/mpeg" />
       <itunes:title>How F1 makes money year-round</itunes:title>
       <itunes:duration>681</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Bearman could be Ferrari's escape plan</title>
-      <pubDate>Wed, 25 Nov 2026 17:15:53 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-1715-bearman-could-be-ferrari-s-escape-plan.mp3</guid>
-      <description>The Long Run by Mark Hughes: Ferrari's drivers not allowed to race each other and how Bearman fits into the team's bigger picture</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-1715-bearman-could-be-ferrari-s-escape-plan.mp3" length="1438397" type="audio/mpeg" />
-      <itunes:title>Bearman could be Ferrari's escape plan</itunes:title>
-      <itunes:duration>179</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
