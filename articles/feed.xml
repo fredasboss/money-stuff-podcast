@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 09 Dec 2026 12:14:42 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:28:13 +0000</lastBuildDate>
+    <item>
+      <title>Alt-nest eggs</title>
+      <pubDate>Wed, 09 Dec 2026 12:28:13 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1228-alt-nest-eggs.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1228-alt-nest-eggs.mp3" length="3648292" type="audio/mpeg" />
+      <itunes:title>Alt-nest eggs</itunes:title>
+      <itunes:duration>455</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Suppose you want to get stronger, and someone advises you to “exercise more.” Wi</title>
       <pubDate>Wed, 09 Dec 2026 12:14:42 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-1404-dealbook-the-nvidia-rally-fizzles.mp3" length="6096889" type="audio/mpeg" />
       <itunes:title>DealBook: The Nvidia rally fizzles</itunes:title>
       <itunes:duration>762</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Bonds didn't join the party</title>
-      <pubDate>Wed, 25 Nov 2026 14:04:45 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-1404-bonds-didn-t-join-the-party.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-1404-bonds-didn-t-join-the-party.mp3" length="3517938" type="audio/mpeg" />
-      <itunes:title>Bonds didn't join the party</itunes:title>
-      <itunes:duration>439</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
