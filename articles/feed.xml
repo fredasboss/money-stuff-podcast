@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Tue, 08 Dec 2026 19:09:22 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:14:42 +0000</lastBuildDate>
+    <item>
+      <title>Suppose you want to get stronger, and someone advises you to “exercise more.” Wi</title>
+      <pubDate>Wed, 09 Dec 2026 12:14:42 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1214-suppose-you-want-to-get-stronger-and-someone-advis.mp3</guid>
+      <description>Suppose you want to get stronger, and someone advises you to “exercise more.” With that vague guidance, you start running every morning. A few months later, you can run farther and hold a faster pace but, when you assess your strength at the gym by lifting weights, you realize you’re not any strongerthan you were before you started running. You followed the advice, so why didn’t it work? In this c</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1214-suppose-you-want-to-get-stronger-and-someone-advis.mp3" length="19264881" type="audio/mpeg" />
+      <itunes:title>Suppose you want to get stronger, and someone advises you to “exercise more.” Wi</itunes:title>
+      <itunes:duration>2408</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Help shape The Race in just 2 minutes</title>
       <pubDate>Tue, 08 Dec 2026 19:09:22 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-1404-bonds-didn-t-join-the-party.mp3" length="3517938" type="audio/mpeg" />
       <itunes:title>Bonds didn't join the party</itunes:title>
       <itunes:duration>439</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>🙏 Economic gratitude</title>
-      <pubDate>Wed, 25 Nov 2026 00:42:14 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-0042-economic-gratitude.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-0042-economic-gratitude.mp3" length="6483190" type="audio/mpeg" />
-      <itunes:title>🙏 Economic gratitude</itunes:title>
-      <itunes:duration>810</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
