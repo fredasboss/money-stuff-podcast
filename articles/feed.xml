@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 09 Dec 2026 12:28:13 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:51:07 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: Spies and A.I.</title>
+      <pubDate>Wed, 09 Dec 2026 12:51:07 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1251-dealbook-spies-and-a-i.mp3</guid>
+      <description>Deal Book: Spies and A.I. Also, Trump clashes with the Fed again.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1251-dealbook-spies-and-a-i.mp3" length="7449519" type="audio/mpeg" />
+      <itunes:title>DealBook: Spies and A.I.</itunes:title>
+      <itunes:duration>931</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Alt-nest eggs</title>
       <pubDate>Wed, 09 Dec 2026 12:28:13 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-1704-all-cylinders.mp3" length="3262948" type="audio/mpeg" />
       <itunes:title>All cylinders</itunes:title>
       <itunes:duration>407</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: The Nvidia rally fizzles</title>
-      <pubDate>Wed, 25 Nov 2026 14:04:55 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-1404-dealbook-the-nvidia-rally-fizzles.mp3</guid>
-      <description>Also, Anthropic’s other big expense. Good morning. Andrew here. Happy Thanksgiving.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-25-1404-dealbook-the-nvidia-rally-fizzles.mp3" length="6096889" type="audio/mpeg" />
-      <itunes:title>DealBook: The Nvidia rally fizzles</itunes:title>
-      <itunes:duration>762</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
