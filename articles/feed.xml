@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 09 Dec 2026 17:02:08 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 16:58:12 +0000</lastBuildDate>
+    <item>
+      <title>Un-MAGAfied Fed</title>
+      <pubDate>Wed, 09 Dec 2026 16:58:12 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1658-un-magafied-fed.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1658-un-magafied-fed.mp3" length="3767142" type="audio/mpeg" />
+      <itunes:title>Un-MAGAfied Fed</itunes:title>
+      <itunes:duration>470</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Final verdict on F1 2026 head-to-heads</title>
       <pubDate>Wed, 09 Dec 2026 17:02:08 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-26-1609-hockey-analytics.mp3" length="4443751" type="audio/mpeg" />
       <itunes:title>Hockey analytics</itunes:title>
       <itunes:duration>555</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>How F1 makes money year-round</title>
-      <pubDate>Thu, 26 Nov 2026 16:02:28 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-26-1602-how-f1-makes-money-year-round.mp3</guid>
-      <description>The Race Business by Fabricio Drumond: Why team values soared, how circuits make money between races, and how licensing brought F1 into pop culture Mario Kart, billion-dollar teams and the AI question: our 2026 in F1 business Max Verstappen won in Las Vegas and said it felt like Mario Kart. There were 352 ‘overtakes’, 35 lead changes and a paddock split over whether that was a triumph or a warning</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-26-1602-how-f1-makes-money-year-round.mp3" length="5448884" type="audio/mpeg" />
-      <itunes:title>How F1 makes money year-round</itunes:title>
-      <itunes:duration>681</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
