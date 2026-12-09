@@ -9,7 +9,17 @@
     <itunes:author>Matt Levine / Bloomberg</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Tue, 08 Dec 2026 12:00:00 -0400</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:00:00 -0400</lastBuildDate>
+    <item>
+      <title>Money Stuff: What If the Stocks Are Fake?</title>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 -0400</pubDate>
+      <guid>https://fredasboss.github.io/money-stuff-podcast/audio/2026-12-09.mp3</guid>
+      <link>https://fredasboss.github.io/money-stuff-podcast/audio/2026-12-09.mp3</link>
+      <description>Auto-generated audio of Money Stuff newsletter: Money Stuff: What If the Stocks Are Fake?</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/audio/2026-12-09.mp3" length="12217561" type="audio/mpeg" />
+      <itunes:title>Money Stuff: What If the Stocks Are Fake?</itunes:title>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Money Stuff: Gatekeeping the Pump-and-Dumps</title>
       <pubDate>Tue, 08 Dec 2026 12:00:00 -0400</pubDate>
