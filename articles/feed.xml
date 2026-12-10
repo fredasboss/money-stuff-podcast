@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Thu, 10 Dec 2026 13:01:55 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 16:58:18 +0000</lastBuildDate>
+    <item>
+      <title>Mixed inflation signals</title>
+      <pubDate>Thu, 10 Dec 2026 16:58:18 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1658-mixed-inflation-signals.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1658-mixed-inflation-signals.mp3" length="4014638" type="audio/mpeg" />
+      <itunes:title>Mixed inflation signals</itunes:title>
+      <itunes:duration>501</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: Warsh’s dilemma</title>
       <pubDate>Thu, 10 Dec 2026 13:01:55 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1253-dealbook-reining-in-a-i.mp3" length="6690160" type="audio/mpeg" />
       <itunes:title>DealBook: Reining in A.I.</itunes:title>
       <itunes:duration>836</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Oh, Gluts!</title>
-      <pubDate>Tue, 01 Dec 2026 12:29:19 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1229-oh-gluts.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1229-oh-gluts.mp3" length="3258721" type="audio/mpeg" />
-      <itunes:title>Oh, Gluts!</itunes:title>
-      <itunes:duration>407</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
