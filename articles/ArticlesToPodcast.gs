@@ -7,8 +7,8 @@
  *   - a forwarded email (newsletter, article someone sent you)
  *   - pasted article text
  *   - just a link to an article (works when the page isn't behind a paywall)
- *   - a .txt attachment
- * DealBook, Axios Markets/Macro and The Race are auto-forwarded here from
+ *   - a .txt or .pdf attachment
+ * DealBook, Axios Markets/Macro, The Race and Prime Tire are auto-forwarded here from
  * evaneason@gmail.com by a Gmail filter.
  */
 
@@ -46,6 +46,12 @@ function checkForArticles() {
       msg.getAttachments().forEach(function (att) {
         if (/\.(txt|md)$/i.test(att.getName()) || att.getContentType() === 'text/plain') {
           text += '\n\n' + att.getDataAsString();
+        } else if (/\.pdf$/i.test(att.getName()) || att.getContentType() === 'application/pdf') {
+          try {
+            text += '\n\n' + pdfToText_(att.copyBlob());
+          } catch (e) {
+            Logger.log('Could not read PDF "' + att.getName() + '": ' + e);
+          }
         }
       });
       // Drop tracking links to keep the message small (GitHub refuses very large ones),
@@ -123,4 +129,31 @@ function setUpArticleTrigger() {
 /** Run once by hand: archive emails that were already turned into episodes. */
 function archiveDoneEmails() {
   GmailApp.search('in:inbox label:podcast-done', 0, 100).forEach(function (t) { t.moveToArchive(); });
+}
+
+/**
+ * Pull the text out of a PDF by letting Google Drive convert it to a Google Doc
+ * (with OCR for scanned pages), reading the Doc, then deleting it.
+ * Needs the "Drive API" service turned on (Services + in the editor).
+ */
+function pdfToText_(blob) {
+  const file = Drive.Files.create(
+    { name: 'podcast-pdf-' + Date.now(), mimeType: MimeType.GOOGLE_DOCS }, blob, { ocrLanguage: 'en' });
+  try {
+    return DocumentApp.openById(file.id).getBody().getText();
+  } finally {
+    Drive.Files.remove(file.id);
+  }
+}
+
+/** Run by hand to check PDF reading on the newest PDF in this inbox (sends nothing). */
+function testPdfReading() {
+  const t = GmailApp.search('has:attachment filename:pdf', 0, 1)[0];
+  if (!t) Logger.log('No email with a PDF found; testing with a sample PDF instead.');
+  const att = !t ? UrlFetchApp.fetch('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf').getBlob().setName('sample.pdf') : t.getMessages().map(function (m) { return m.getAttachments(); })
+    .reduce(function (a, b) { return a.concat(b); }, [])
+    .filter(function (a) { return /\.pdf$/i.test(a.getName()) || a.getContentType() === 'application/pdf'; })[0];
+  const text = pdfToText_(att.copyBlob());
+  Logger.log('"' + att.getName() + '" from "' + (t ? t.getFirstMessageSubject() : 'sample') + '": ' + text.length +
+             ' characters. Starts: ' + text.substring(0, 300).replace(/\s+/g, ' '));
 }
