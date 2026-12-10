@@ -231,6 +231,9 @@ CALL_TO_ACTION = re.compile(r"^(get the|get your|buy|shop|learn more|sign up|reg
                             r"(learn more|sign up|get started|buy now|shop now|order now)[.!]?$", re.I)
 CREDIT = re.compile(r"^(photo( illustration)?|illustration|images?|chart|graphic|data|sources?|credit|video|map|"
                     r"stock)s?:\s", re.I)
+PHOTO_CREDIT = re.compile(r"(getty images|/ ?(ap|afp|reuters|epa|imagn|usa today sports)\b|\bap photo\b|"
+                          r"^via [^.]{0,50}\b(instagram|x|twitter|tiktok|youtube|threads)\b|^photo by\b|"
+                          r"^(courtesy|credit) of\b)", re.I)
 NOISE = re.compile(r"(view (it |this )?(in (your )?|on )?(browser|online|web)|web version|"
                    r"\b[\d,]+ words, an? [\d.]+.minute read|^share (this|on)\b|^forward(ed)? (this|to a friend)|"
                    r"^go deeper\b|^read (more|the full|on)\b|^continue reading|"
@@ -241,10 +244,37 @@ FOOTER = re.compile(r"^(thanks for reading|thank you for reading|thanks to .{0,6
                     r"you'?re receiving this|to stop receiving|unsubscribe|manage (your )?(email )?preferences|"
                     r"advertise with us|.{0,25}thanks our partners|follow .{0,30}\b(on|across)\b|connect with us|"
                     r"why stop here|please invite your friends|like this .{0,30}(style|format)|copyright|"
-                    r"all rights reserved|need help\?|privacy policy|was this (email|newsletter) forwarded)", re.I)
+                    r"all rights reserved|need help\?|privacy policy|was this (email|newsletter) forwarded|"
+                    r"love .{0,40}\? check out|check out our other newsletters|follow our writers|to opt out)", re.I)
+
+
+LINK_LIST_INTRO = re.compile(r"\b(links?|bookmark|resources|more from|quick reads|useful)\b", re.I)
+
+
+def drop_link_lists(paras):
+    """A heading like "Useful F1 links to bookmark" followed only by more short
+    headings ("2026 schedule", "Standings", ...) is a list of links. Drop the
+    intro and the list, keeping the last two headings of the run, which are
+    usually the next story's titles."""
+    out, i, n = [], 0, len(paras)
+    while i < n:
+        p, h = paras[i]
+        if h and len(p) < 60 and LINK_LIST_INTRO.search(p):
+            j = i + 1
+            while j < n and paras[j][1] and len(paras[j][0]) < 60:
+                j += 1
+            run = paras[i:j]
+            if len(run) >= 3:
+                out.extend(run[-2:] if j < n else [])
+                i = j
+                continue
+        out.append((p, h))
+        i += 1
+    return out
 
 
 def drop_junk(paras):
+    paras = drop_link_lists([(p, h) for p, h in paras if not (len(p) < 90 and PHOTO_CREDIT.search(p))])
     out, skip = [], 0
     n = len(paras)
     for i, (p, h) in enumerate(paras):
