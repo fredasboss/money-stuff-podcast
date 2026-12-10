@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Thu, 10 Dec 2026 01:21:29 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 11:01:28 +0000</lastBuildDate>
+    <item>
+      <title>More GM, less PE: Inside the battle for Cadillac</title>
+      <pubDate>Thu, 10 Dec 2026 11:01:28 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1101-more-gm-less-pe-inside-the-battle-for-cadillac.mp3</guid>
+      <description>Zak and Toto sent up the Bat-Signal. The FIA have answered. “I think TWG, with all that you read, isn’t great for the sport. I feel a bit sympathetic for GM.” Zak Brown</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1101-more-gm-less-pe-inside-the-battle-for-cadillac.mp3" length="4184583" type="audio/mpeg" />
+      <itunes:title>More GM, less PE: Inside the battle for Cadillac</itunes:title>
+      <itunes:duration>522</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Elon Musk's beef with Lewis Hamilton</title>
       <pubDate>Thu, 10 Dec 2026 01:21:29 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-30-1427-ai-roller-coaster.mp3" length="3766184" type="audio/mpeg" />
       <itunes:title>AI roller coaster</itunes:title>
       <itunes:duration>470</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>How well do aging clocks generalize across populations?</title>
-      <pubDate>Sun, 29 Nov 2026 14:11:29 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-29-1411-how-well-do-aging-clocks-generalize-across-populat.mp3</guid>
-      <description>Why a biological-age estimate is only as reliable as the population and biology represented in the model behind it.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-11-29-1411-how-well-do-aging-clocks-generalize-across-populat.mp3" length="5908174" type="audio/mpeg" />
-      <itunes:title>How well do aging clocks generalize across populations?</itunes:title>
-      <itunes:duration>738</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
