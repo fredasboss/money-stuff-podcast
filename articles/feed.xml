@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Fri, 11 Dec 2026 13:07:43 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 16:58:09 +0000</lastBuildDate>
+    <item>
+      <title>Finreg fault lines</title>
+      <pubDate>Fri, 11 Dec 2026 16:58:09 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1658-finreg-fault-lines.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1658-finreg-fault-lines.mp3" length="3346089" type="audio/mpeg" />
+      <itunes:title>Finreg fault lines</itunes:title>
+      <itunes:duration>418</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>When markets lead the Fed…and when they don’t</title>
       <pubDate>Fri, 11 Dec 2026 13:07:43 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-1418-dealbook-remembering-buffett.mp3" length="7527092" type="audio/mpeg" />
       <itunes:title>DealBook: Remembering Buffett</itunes:title>
       <itunes:duration>940</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Warren Buffett's legacy</title>
-      <pubDate>Wed, 02 Dec 2026 12:40:23 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-1240-warren-buffett-s-legacy.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-1240-warren-buffett-s-legacy.mp3" length="4599854" type="audio/mpeg" />
-      <itunes:title>Warren Buffett's legacy</itunes:title>
-      <itunes:duration>574</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
