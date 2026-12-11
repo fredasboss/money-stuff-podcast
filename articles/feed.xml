@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Thu, 10 Dec 2026 16:58:18 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:28:18 +0000</lastBuildDate>
+    <item>
+      <title>AI's center may not hold</title>
+      <pubDate>Fri, 11 Dec 2026 12:28:18 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1228-ai-s-center-may-not-hold.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1228-ai-s-center-may-not-hold.mp3" length="3800559" type="audio/mpeg" />
+      <itunes:title>AI's center may not hold</itunes:title>
+      <itunes:duration>474</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Mixed inflation signals</title>
       <pubDate>Thu, 10 Dec 2026 16:58:18 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1658-demographic-shocker.mp3" length="3200170" type="audio/mpeg" />
       <itunes:title>Demographic shocker</itunes:title>
       <itunes:duration>399</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: Reining in A.I.</title>
-      <pubDate>Tue, 01 Dec 2026 12:53:19 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1253-dealbook-reining-in-a-i.mp3</guid>
-      <description>Also, why Wall Street is so divided about the market rebound. Good morning. Andrew here. Anxiety is rising in corporate America over news that Anthropic’s models may be edging closer to breaking the cryptography protocol that keeps information private.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-1253-dealbook-reining-in-a-i.mp3" length="6690160" type="audio/mpeg" />
-      <itunes:title>DealBook: Reining in A.I.</itunes:title>
-      <itunes:duration>836</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
