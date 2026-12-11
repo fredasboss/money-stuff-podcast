@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Fri, 11 Dec 2026 13:04:59 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 13:07:43 +0000</lastBuildDate>
+    <item>
+      <title>When markets lead the Fed…and when they don’t</title>
+      <pubDate>Fri, 11 Dec 2026 13:07:43 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1307-when-markets-lead-the-fed-and-when-they-don-t.mp3</guid>
+      <description>The Federal Reserve raised interest rates for the second time this year, in an effort to combat rising inflation. And to some extent, financial markets are helping them do just that, through a tightening of financial conditions, a way to measure how easy it is for households and business to access funding, shaped by a combination of interest rates, the stock market, housing and other factors. In a</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1307-when-markets-lead-the-fed-and-when-they-don-t.mp3" length="3103054" type="audio/mpeg" />
+      <itunes:title>When markets lead the Fed…and when they don’t</itunes:title>
+      <itunes:duration>387</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: Nvidia vs the neoclouds?</title>
       <pubDate>Fri, 11 Dec 2026 13:04:59 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-1240-warren-buffett-s-legacy.mp3" length="4599854" type="audio/mpeg" />
       <itunes:title>Warren Buffett's legacy</itunes:title>
       <itunes:duration>574</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Max's U.S. sports car debut</title>
-      <pubDate>Tue, 01 Dec 2026 20:50:09 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-2050-max-s-u-s-sports-car-debut.mp3</guid>
-      <description>Plus: This season's toll on drivers. Welcome back to Prime Tire, where we’re wondering if you’ve realized that about half of all weekends over the last 18 months have been F1 race weekends (37 races in 78 weekends). As Madeline will touch on in a bit, even the drivers are feeling it ahead of this season’s Abu Dhabi finale.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-01-2050-max-s-u-s-sports-car-debut.mp3" length="4703538" type="audio/mpeg" />
-      <itunes:title>Max's U.S. sports car debut</itunes:title>
-      <itunes:duration>587</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
