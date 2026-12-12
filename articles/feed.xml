@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Fri, 11 Dec 2026 16:58:09 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 08:52:39 +0000</lastBuildDate>
+    <item>
+      <title>This US F1 quest is finally over</title>
+      <pubDate>Sat, 12 Dec 2026 08:52:39 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-12-0852-this-us-f1-quest-is-finally-over.mp3</guid>
+      <description>After a multi-year saga of repeatedly dashed hopes, Colton Herta has now taken himself off the F1 radar Colton Herta’s F1 bid looks like it’s finally over after what he’s called a “complete failure” of a year.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-12-0852-this-us-f1-quest-is-finally-over.mp3" length="3791351" type="audio/mpeg" />
+      <itunes:title>This US F1 quest is finally over</itunes:title>
+      <itunes:duration>473</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Finreg fault lines</title>
       <pubDate>Fri, 11 Dec 2026 16:58:09 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-1642-did-hamilton-immediately-break-ferrari-s-rules.mp3" length="2704646" type="audio/mpeg" />
       <itunes:title>Did Hamilton immediately break Ferrari's rules?</itunes:title>
       <itunes:duration>337</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: Remembering Buffett</title>
-      <pubDate>Wed, 02 Dec 2026 14:18:22 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-1418-dealbook-remembering-buffett.mp3</guid>
-      <description>Also, aftershocks from Jensen Huang’s testimony. Good morning. Andrew here. I’ve got a lot of personal thoughts about Warren Buffett, who died yesterday. More below. (Was this newsletter forwarded to you? Sign up here. )</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-1418-dealbook-remembering-buffett.mp3" length="7527092" type="audio/mpeg" />
-      <itunes:title>DealBook: Remembering Buffett</itunes:title>
-      <itunes:duration>940</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
