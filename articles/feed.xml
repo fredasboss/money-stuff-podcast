@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Sat, 12 Dec 2026 08:52:39 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 13:02:07 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: $20,000 tuna, anyone?</title>
+      <pubDate>Sat, 12 Dec 2026 13:02:07 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-12-1302-dealbook-20-000-tuna-anyone.mp3</guid>
+      <description>Deal Book: $20,000 tuna, anyone?</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-12-1302-dealbook-20-000-tuna-anyone.mp3" length="6262964" type="audio/mpeg" />
+      <itunes:title>DealBook: $20,000 tuna, anyone?</itunes:title>
+      <itunes:duration>782</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>This US F1 quest is finally over</title>
       <pubDate>Sat, 12 Dec 2026 08:52:39 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-2213-buffettonomics-101.mp3" length="4252329" type="audio/mpeg" />
       <itunes:title>Buffettonomics 101</itunes:title>
       <itunes:duration>531</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Did Hamilton immediately break Ferrari's rules?</title>
-      <pubDate>Wed, 02 Dec 2026 16:42:38 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-1642-did-hamilton-immediately-break-ferrari-s-rules.mp3</guid>
-      <description>The Long Run by Mark Hughes: The Qatar GP put Ferrari's 'no racing' orders to the test. But where do those rules end and where does driver self-interest start?</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-02-1642-did-hamilton-immediately-break-ferrari-s-rules.mp3" length="2704646" type="audio/mpeg" />
-      <itunes:title>Did Hamilton immediately break Ferrari's rules?</itunes:title>
-      <itunes:duration>337</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
