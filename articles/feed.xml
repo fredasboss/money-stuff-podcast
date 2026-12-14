@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Mon, 14 Dec 2026 12:28:09 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 13:24:12 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: Trump and Xi, Round 4</title>
+      <pubDate>Mon, 14 Dec 2026 13:24:12 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-14-1324-dealbook-trump-and-xi-round-4.mp3</guid>
+      <description>Also, a chip-fueled debt boom.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-14-1324-dealbook-trump-and-xi-round-4.mp3" length="6979318" type="audio/mpeg" />
+      <itunes:title>DealBook: Trump and Xi, Round 4</itunes:title>
+      <itunes:duration>872</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Profit illusion</title>
       <pubDate>Mon, 14 Dec 2026 12:28:09 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-03-1252-dealbook-round-2-for-huang.mp3" length="7116978" type="audio/mpeg" />
       <itunes:title>DealBook: Round 2 for Huang</itunes:title>
       <itunes:duration>889</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Dr. Copper is in</title>
-      <pubDate>Thu, 03 Dec 2026 12:30:01 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-03-1230-dr-copper-is-in.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-03-1230-dr-copper-is-in.mp3" length="3379879" type="audio/mpeg" />
-      <itunes:title>Dr. Copper is in</itunes:title>
-      <itunes:duration>422</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
