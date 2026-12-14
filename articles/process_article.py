@@ -146,6 +146,31 @@ def clean_paragraph(p: str) -> str:
     return p.strip()
 
 
+ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Mx|Dr|Prof|Sen|Rep|Gov|Gen|Lt|Col|Sgt|Capt|Adm|Rev|Hon|St|Mt|Ft|"
+                        r"vs|No|Inc|Corp|Co|Jr|Sr)\.|\b(?:[A-Z]\.){2,})$")
+CAPTION_CREDIT = re.compile(r"(for (the )?(new york times|washington post|wall street journal|the times)|"
+                            r"getty images|associated press|reuters|agence france-presse|\bafp|\bepa\b|"
+                            r"bloomberg|shutterstock|alamy|department of justice|courtesy of [^.]{1,60}|"
+                            r"via [A-Z][^.]{0,40}|/ ?[A-Z][\w.]+)\.?$", re.I)
+
+
+DANGLING_WORD = re.compile(r"\b(a|an|the|of|in|on|to|for|with|and|or|by|at|from|as|its|their|his|her|our|your)$", re.I)
+BULLET_START = re.compile(r"[*•·▪●\-–]\s")
+
+
+def drop_captions(text: str) -> str:
+    """Drop the photo caption that follows an [image: ...] placeholder (NYT style:
+    'Leon Black ... in a photo the Justice Department released. U.S. Department of Justice')."""
+    def repl(m):
+        cap = m.group(2)
+        flat = " ".join(cap.split())
+        if len(flat) < 320 and (CAPTION_CREDIT.search(flat) or re.search(r"\b(photo|pictured|photograph)\b", flat, re.I)):
+            return m.group(1) + "\n"
+        return m.group(0)
+    return re.sub(r"(\[image:[^\]]*\])[ \t]*\n(?:[ \t]*\n)+((?:[^\n]*\S[^\n]*\n){1,4})(?=[ \t]*\n|\Z)",
+                  repl, text.replace("\r\n", "\n"))
+
+
 def to_paragraphs(text: str):
     """Split into paragraphs, rejoin hard-wrapped lines, and mark headings."""
     text = text.replace("\r\n", "\n").replace("\u00a0", " ")
@@ -154,6 +179,7 @@ def to_paragraphs(text: str):
                    if ch == "\u00b0" or (unicodedata.category(ch) not in ("So", "Sk", "Cs", "Co")
                                           and not 0x2190 <= ord(ch) <= 0x21ff
                                           and not 0xfe00 <= ord(ch) <= 0xfe0f and ch != "\u20e3"))
+    text = re.sub(r"\u2060\d{1,3}", "", text)          # NYT footnote/graphic markers ("sex.\u20605")
     text = re.sub("[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180e\u200b-\u200f"
                   "\u2028-\u202e\u2060-\u2064\u3164\ufeff\uffa0]", "", text)
     # leftovers of links: a "<" or "<URL>" on its own line sat mid-sentence, so rejoin it
@@ -161,7 +187,14 @@ def to_paragraphs(text: str):
     text = re.sub(r"<[^<>]*?(?:\?subject=|&body=|%[0-9A-Fa-f]{2})[^<>]*>", " ", text, flags=re.S)  # share-by-email links
     text = re.sub(r"\S*(?:mailto:|\?subject=|&body=)\S*", "", text)
     text = re.sub(r"\S*%[0-9A-Fa-f]{2}\S*", "", text)                     # URL-encoded leftovers
+    text = re.sub(r"(for The New York Times)(?=[A-Z])", r"\1\n\n", text)   # caption glued to next headline
+    text = drop_captions(text)
     text = re.sub(r"\[image:[^\]]*\]", "", text)
+    text = re.sub(r"(?im)^[ \t]*(skip )?advertisement[ \t]*$", "", text)         # NYT "SKIP ADVERTISEMENT"
+    # interactive-graphic labels glued together ("BusinessAcademiaEntertainment...")
+    text = re.sub(r"(?m)^(?:[A-Z][a-z]+){4,}[ \t]*\n(?:[A-Z][a-z]+[ \t]*\n(?=[ \t]*\n))?", "", text)
+    # "(Read more on how we reported this story.)" whose link was removed
+    text = re.sub(r"\((?:read|see|watch|listen|learn)\b[^()]{0,120}?\.?\s*\)", "", text, flags=re.I)
     text = re.sub(r"(?im)^[ \t]*view[ \t]*\n[ \t]*in (your )?browser[ \t]*$", "", text)
     text = re.sub(r"(?im)^[ \t]*(view|in browser)[ \t]*$", "", text)
     # Markdown-style newsletters (e.g. The Race): headings, dividers, image lines, [links](...)
@@ -188,11 +221,16 @@ def to_paragraphs(text: str):
             cur = ""
             continue
         # a removed link left a blank line mid-sentence: rejoin it to the previous block
-        if not cur and blocks and line[:1].islower() and not re.search(r"[.!?:;\"”)]$", blocks[-1]) \
-                and "\t" not in blocks[-1]:
+        if not cur and blocks and "\t" not in blocks[-1] and (
+                line[:1] in ")],;." or
+                (line[:1].islower() and not re.search(r"[.!?:;\"”)]$", blocks[-1]))):
             cur = blocks.pop() + " " + line
             continue
-        if cur and "\t" not in cur and "\t" not in line and 50 <= len(cur) and not re.search(r"[.!?:;\"”)][\d,–-]*$", cur):
+        mid_sentence = cur and not BULLET_START.match(line) and (
+            ABBREV_END.search(cur) or line[:1] in ")],;." or (DANGLING_WORD.search(cur) and not line.startswith("By ")) or
+            (line[:1].islower() and not re.search(r"[.!?][\"”]?$", cur)))
+        if cur and "\t" not in cur and "\t" not in line and (mid_sentence or (
+                50 <= len(cur) and not re.search(r"[.!?:;\"”)][\d,–-]*$", cur))):
             cur += " " + line
         else:
             if cur:
@@ -211,6 +249,12 @@ def to_paragraphs(text: str):
             if para:
                 out.append((para if re.search(r"[.!?]$", para) else para + ".", False))
             continue
+        b = re.sub(r"\s+\)", ")", b)
+        while b.count(")") > b.count("("):            # a ")" whose "(" went with a removed link
+            b = re.sub(r"^(.*?)\)", lambda m: m.group(1) if m.group(1).count("(") == 0 else m.group(0) + "\x00", b, count=1)
+            if "\x00" in b:
+                b = b.replace("\x00", "")
+                break
         para = clean_paragraph(b)
         if not para or re.fullmatch(r"[\W\d_]+", para):
             continue
@@ -273,7 +317,20 @@ def drop_link_lists(paras):
     return out
 
 
+def drop_repeated_labels(paras):
+    """Short labels repeated 3+ times (graphic captions like "Sexual contact") aren't prose."""
+    from collections import Counter
+    counts = Counter(p.lower() for p, h in paras if h and len(p) < 45)
+    return [(p, h) for p, h in paras if not (h and len(p) < 45 and counts[p.lower()] >= 3)]
+
+
+CAPTION_TAIL = re.compile(r"(\.\s*(U\.S\. )?Department of Justice|\b[A-Z][a-z]+ [A-Z][\w'’-]+ for The New York Times|"
+                          r"/\s*Getty Images|\.\s*Getty Images)\.?$")
+
+
 def drop_junk(paras):
+    paras = drop_repeated_labels(paras)
+    paras = [(p, h) for p, h in paras if not (len(p) < 250 and CAPTION_TAIL.search(p))]
     paras = drop_link_lists([(p, h) for p, h in paras if not (len(p) < 90 and PHOTO_CREDIT.search(p))])
     out, skip = [], 0
     n = len(paras)
@@ -430,7 +487,14 @@ def main():
         sys.exit(0)
 
     if not subject:
-        subject = paragraphs[0][0].rstrip(".")[:80]
+        first = paragraphs[0][0]
+        sent = re.match(r"(.{15,100}?[.!?])(\s|$)", first)
+        if sent:
+            subject = sent.group(1)
+        elif len(first) <= 90:
+            subject = first.rstrip(".")
+        else:
+            subject = first[:80].rsplit(" ", 1)[0] + "…"
     # don't read the title twice if the article starts with it
     if paragraphs and paragraphs[0][0].rstrip(".").lower() == subject.lower():
         paragraphs = paragraphs[1:]
