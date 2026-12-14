@@ -9,7 +9,17 @@
     <itunes:author>Matt Levine / Bloomberg</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 -0400</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 -0400</lastBuildDate>
+    <item>
+      <title>Money Stuff: Nvidia Will Rent Some Chips</title>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 -0400</pubDate>
+      <guid>https://fredasboss.github.io/money-stuff-podcast/audio/2026-12-14.mp3</guid>
+      <link>https://fredasboss.github.io/money-stuff-podcast/audio/2026-12-14.mp3</link>
+      <description>Auto-generated audio of Money Stuff newsletter: Money Stuff: Nvidia Will Rent Some Chips</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/audio/2026-12-14.mp3" length="10724516" type="audio/mpeg" />
+      <itunes:title>Money Stuff: Nvidia Will Rent Some Chips</itunes:title>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Money Stuff: The Podcast: Lunch With Levine</title>
       <pubDate>Fri, 11 Dec 2026 12:00:00 -0400</pubDate>
