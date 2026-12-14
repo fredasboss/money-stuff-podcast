@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Mon, 14 Dec 2026 13:24:12 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 15:00:12 +0000</lastBuildDate>
+    <item>
+      <title>Vasseur out. What now?</title>
+      <pubDate>Mon, 14 Dec 2026 15:00:12 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-14-1500-vasseur-out-what-now.mp3</guid>
+      <description>Fred Vasseur’s sudden Ferrari exit was a shock even though there had been speculation for so long. But talk instantly turns to who and what comes next As Ferrari begins the selection process for its next boss to replace Fred Vasseur following Monday morning’s shock resignation announcement, the primary question it needs to answer is not who it wants most, but what kind of team it wants to be.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-14-1500-vasseur-out-what-now.mp3" length="2995693" type="audio/mpeg" />
+      <itunes:title>Vasseur out. What now?</itunes:title>
+      <itunes:duration>374</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: Trump and Xi, Round 4</title>
       <pubDate>Mon, 14 Dec 2026 13:24:12 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-03-1703-thorny-ecb-challenges.mp3" length="3700332" type="audio/mpeg" />
       <itunes:title>Thorny ECB challenges</itunes:title>
       <itunes:duration>462</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: Round 2 for Huang</title>
-      <pubDate>Thu, 03 Dec 2026 12:52:24 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-03-1252-dealbook-round-2-for-huang.mp3</guid>
-      <description>Also, A.I.’s new encryption threat. Good morning. Andrew here. Today, we finally hear from Jensen Huang, who is set to testify before the Senate Banking Committee. Lawmakers called him evasive in private hearings this week, so it will be fascinating to see what he says under the bright lights, and how it lands.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-03-1252-dealbook-round-2-for-huang.mp3" length="7116978" type="audio/mpeg" />
-      <itunes:title>DealBook: Round 2 for Huang</itunes:title>
-      <itunes:duration>889</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
