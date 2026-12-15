@@ -683,12 +683,12 @@ def main():
     print(f"Narrating '{subject}' ({len(paragraphs)} paragraphs)")
     narrate(paragraphs, "narration.wav")
     os.system(
-        f'ffmpeg -y -loglevel error -i narration.wav -af "loudnorm=I=-16:TP=-1.5" '
+        f'ffmpeg -y -loglevel error -i narration.wav -af "loudnorm=I=-16:TP=-1.5,apad=pad_dur=5" '
         f'-ac 1 -ar 24000 -c:a libmp3lame -b:a 64k '
         f'-metadata title={json.dumps(subject)} -metadata album="Evan\'s Reading List" '
         f'"{mp3_path}"')
     import soundfile as sf
-    duration = sf.info("narration.wav").duration
+    duration = sf.info("narration.wav").duration + 5
     os.remove("narration.wav")
 
     summary = " ".join(p for p, h in paragraphs[1:4] if not h)[:400]
