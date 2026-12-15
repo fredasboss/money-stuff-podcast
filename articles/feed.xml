@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Tue, 15 Dec 2026 12:28:14 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 13:06:50 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: Oracle, A.I. savior?</title>
+      <pubDate>Tue, 15 Dec 2026 13:06:50 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-15-1306-dealbook-oracle-a-i-savior.mp3</guid>
+      <description>Deal Book: Oracle, A.I. savior? Also, how the White House got Jensen Huang his job back.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-15-1306-dealbook-oracle-a-i-savior.mp3" length="6052917" type="audio/mpeg" />
+      <itunes:title>DealBook: Oracle, A.I. savior?</itunes:title>
+      <itunes:duration>756</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>What Oracle foretells</title>
       <pubDate>Tue, 15 Dec 2026 12:28:14 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-04-1610-quiet-buyers-loud-signals-reading-the-market-s-rec.mp3" length="2874220" type="audio/mpeg" />
       <itunes:title>Quiet buyers, loud signals: Reading the market’s recovery [ Kriti Gupta Executiv</itunes:title>
       <itunes:duration>359</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>23-hour party people</title>
-      <pubDate>Fri, 04 Dec 2026 13:06:03 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-04-1306-23-hour-party-people.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-04-1306-23-hour-party-people.mp3" length="4475243" type="audio/mpeg" />
-      <itunes:title>23-hour party people</itunes:title>
-      <itunes:duration>559</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
