@@ -148,7 +148,7 @@ def clean_paragraph(p: str) -> str:
 
 ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Mx|Dr|Prof|Sen|Rep|Gov|Gen|Lt|Col|Sgt|Capt|Adm|Rev|Hon|St|Mt|Ft|"
                         r"vs|No|Inc|Corp|Co|Jr|Sr)\.|\b(?:[A-Z]\.){2,})$")
-CAPTION_CREDIT = re.compile(r"(for (the )?(new york times|washington post|wall street journal|the times)|"
+CAPTION_CREDIT = re.compile(r"(\.\s+the new york times|for (the )?(new york times|washington post|wall street journal|the times)|"
                             r"getty images|associated press|reuters|agence france-presse|\bafp|\bepa\b|"
                             r"bloomberg|shutterstock|alamy|department of justice|courtesy of [^.]{1,60}|"
                             r"via [A-Z][^.]{0,40}|/ ?[A-Z][\w.]+)\.?$", re.I)
@@ -171,6 +171,47 @@ def drop_captions(text: str) -> str:
                   repl, text.replace("\r\n", "\n"))
 
 
+RELATED_HEAD = re.compile(r"(?im)^[ \t]*(?:\[image:[^\]]*\])?[ \t]*(?:top [a-z .'&-]{0,25}stories|more (?:from|on) [^\n]{1,40}|"
+                          r"related(?: stories| coverage| reading| articles)?|recommended(?: for you| reading)?|read next|"
+                          r"most (?:popular|read)|editors?['’]? picks|our picks|trending(?: now)?|you might also like|"
+                          r"also on [^\n]{1,30}|latest [a-z ]{0,20}(?:news|stories))[ \t:]*$")
+NAME = r"[A-Z][a-z]+(?: [A-Z]\.)? [A-Z][\w'’-]+"
+
+
+def drop_widgets(text: str) -> str:
+    """Remove sports widgets, 'Top stories' link lists and related-article teasers."""
+    # The Athletic pick'em poll: PICK'EM / Tonight 8:00 PM / TOR / @MIN / 16% Picked / 294 votes
+    text = re.sub(r"(?ims)^[ \t]*pick['’]?em\b[^\n]*\n(?:[^\n]*\n){0,12}?[ \t]*[\d,]+ votes?[ \t]*$", "", text)
+    text = re.sub(r"(?im)^[ \t]*(\d{1,3}% picked|[\d,]+ votes?)[ \t]*$", "", text)
+    # "TOP NHL STORIES" + the headlines under it (short blocks that don't read as sentences)
+    out, pos = [], 0
+    for m in RELATED_HEAD.finditer(text):
+        if m.start() < pos:
+            continue
+        out.append(text[pos:m.start()])
+        rest = text[m.end():]
+        blocks = re.split(r"(\n[ \t]*\n)", rest)
+        used, n = 0, 0
+        while n < 8 and used < len(blocks):
+            b = blocks[used].strip()
+            if not b:
+                used += 1
+                continue
+            flat = " ".join(b.split())
+            if len(flat) > 220 or flat[:1] in "“\"" or re.search(r"[a-z]\.$", flat):
+                break
+            used += 2   # the block and the blank line after it
+            n += 1
+        pos = m.end() + len("".join(blocks[:used]))
+    out.append(text[pos:])
+    text = "".join(out)
+    # related-story teaser: a headline line followed directly by its byline ("Fluto Shinzawa and Rachael Tinde")
+    text = re.sub(rf"(?m)(?:(?<=\n\n)|(?<=[.!?”\"]\n))[^\n]{{10,160}}?(?<![.,;:])\n(?!York Times|Street Journal)"
+                  rf"{NAME}(?: and {NAME})?[ \t]*$", "", text)
+    text = re.sub(r"(The Athletic)(?=[a-z])", r"\1 ", text)
+    return text
+
+
 def to_paragraphs(text: str):
     """Split into paragraphs, rejoin hard-wrapped lines, and mark headings."""
     text = text.replace("\r\n", "\n").replace("\u00a0", " ")
@@ -188,7 +229,10 @@ def to_paragraphs(text: str):
     text = re.sub(r"\S*(?:mailto:|\?subject=|&body=)\S*", "", text)
     text = re.sub(r"\S*%[0-9A-Fa-f]{2}\S*", "", text)                     # URL-encoded leftovers
     text = re.sub(r"(for The New York Times)(?=[A-Z])", r"\1\n\n", text)   # caption glued to next headline
+    text = re.sub(r"(The\s+New\s+York\s+Times)[ \t]*\n(?=[^\n])", r"\1\n\n", text)   # credit glued to next headline
     text = drop_captions(text)
+    text = drop_widgets(text)
+    text = re.sub(r"\*([^*\n]{0,59}[A-Za-z0-9])\*(?=[A-Za-z0-9])", r"*\1* ", text)      # "*The Athletic*this" -> spaced
     text = re.sub(r"\[image:[^\]]*\]", "", text)
     text = re.sub(r"(?im)^[ \t]*(skip )?advertisement[ \t]*$", "", text)         # NYT "SKIP ADVERTISEMENT"
     # interactive-graphic labels glued together ("BusinessAcademiaEntertainment...")
@@ -227,7 +271,7 @@ def to_paragraphs(text: str):
             cur = blocks.pop() + " " + line
             continue
         mid_sentence = cur and not BULLET_START.match(line) and (
-            ABBREV_END.search(cur) or line[:1] in ")],;." or (DANGLING_WORD.search(cur) and not line.startswith("By ")) or
+            ABBREV_END.search(cur) or line[:1] in ")],;." or re.search(r",[”\"]$", cur) or (DANGLING_WORD.search(cur) and not line.startswith("By ")) or
             (line[:1].islower() and not re.search(r"[.!?][\"”]?$", cur)))
         if cur and "\t" not in cur and "\t" not in line and (mid_sentence or (
                 50 <= len(cur) and not re.search(r"[.!?:;\"”)][\d,–-]*$", cur))):
@@ -255,6 +299,7 @@ def to_paragraphs(text: str):
             if "\x00" in b:
                 b = b.replace("\x00", "")
                 break
+        b = re.sub(r"\b(The Athletic|The Times|The Journal)(?=[a-z]{2,})", r"\1 ", b)
         para = clean_paragraph(b)
         if not para or re.fullmatch(r"[\W\d_]+", para):
             continue
@@ -324,7 +369,7 @@ def drop_repeated_labels(paras):
     return [(p, h) for p, h in paras if not (h and len(p) < 45 and counts[p.lower()] >= 3)]
 
 
-CAPTION_TAIL = re.compile(r"(\.\s*(U\.S\. )?Department of Justice|\b[A-Z][a-z]+ [A-Z][\w'’-]+ for The New York Times|"
+CAPTION_TAIL = re.compile(r"(\b[A-Z][a-z]+ [A-Z][\w'’-]+ ?/ ?(?:The Athletic|Getty Images|USA Today Sports|Imagn Images|AP|AFP|Reuters|[A-Z]{2,5}I? via Getty Images)|\.\s*(U\.S\. )?Department of Justice|\b[A-Z][a-z]+ [A-Z][\w'’-]+ for The New York Times|"
                           r"/\s*Getty Images|\.\s*Getty Images)\.?$")
 
 
@@ -364,6 +409,115 @@ def tidy_title(subject: str) -> str:
 # 2. Reading it aloud
 # --------------------------------------------------------------------------
 
+# --------------------------------------------------------------------------
+# Pronunciation: the voice guesses at all-caps abbreviations it can sound out
+# ("NCAA" -> "nicka", "SEC" -> "sek"), so those are spelled letter by letter,
+# and AP-style state abbreviations ("State College, Pa.") are read in full.
+# --------------------------------------------------------------------------
+
+STATES_AP = {"Ala": "Alabama", "Ariz": "Arizona", "Ark": "Arkansas", "Calif": "California", "Colo": "Colorado",
+             "Conn": "Connecticut", "Del": "Delaware", "Fla": "Florida", "Ga": "Georgia", "Ill": "Illinois",
+             "Ind": "Indiana", "Kan": "Kansas", "Kans": "Kansas", "Ky": "Kentucky", "La": "Louisiana",
+             "Md": "Maryland", "Mass": "Massachusetts", "Mich": "Michigan", "Minn": "Minnesota",
+             "Miss": "Mississippi", "Mo": "Missouri", "Mont": "Montana", "Neb": "Nebraska", "Nev": "Nevada",
+             "N.H": "New Hampshire", "N.J": "New Jersey", "N.M": "New Mexico", "N.Y": "New York",
+             "N.C": "North Carolina", "N.D": "North Dakota", "Okla": "Oklahoma", "Ore": "Oregon",
+             "Pa": "Pennsylvania", "R.I": "Rhode Island", "S.C": "South Carolina", "S.D": "South Dakota",
+             "Tenn": "Tennessee", "Vt": "Vermont", "Va": "Virginia", "Wash": "Washington",
+             "W.Va": "West Virginia", "Wis": "Wisconsin", "Wyo": "Wyoming", "Ont": "Ontario", "Que": "Quebec",
+             "Alta": "Alberta", "Sask": "Saskatchewan", "Man": "Manitoba"}
+STATES_POSTAL = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
+                 "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "FL": "Florida", "GA": "Georgia",
+                 "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+                 "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts",
+                 "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi", "MO": "Missouri", "MT": "Montana",
+                 "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico",
+                 "NY": "New York", "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma",
+                 "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina",
+                 "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont",
+                 "VA": "Virginia", "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"}
+# abbreviations that are said as words, which the voice already gets right
+SAID_AS_WORDS = set("""NASA NATO OPEC SPAC SPACS FIFA UNICEF NAFTA LIBOR SOFR COVID AIDS SWAT FOMO YOLO GIF JPEG
+    NIMBY LASIK RAM ROM PIN CAPEX OPEX EBITDA ESOP ASAP NASCAR NAACP AWOL SARS ZIP ISIS IKEA LEGO SIM TED WASP
+    UEFA CONCACAF MAGA DOGE JAMA FINRA FAANG SAFE GASP WHOA AARP FIDE FEMA NASDAQ HORSE""".split())
+# ordinary words sometimes written in capitals for emphasis
+CAPS_WORDS = set("""A I AM AN AND ANY ARE AS AT BE BIG BUT BY CAN DID DO GO HAS HAD HE HER HIM HIS HOW IF IN IS IT
+    ITS ME MY NO NOT NOW OF OFF OH OK ON ONE OR OUR OUT SO THE THEY THIS TO TOO TWO UP WAS WE WHAT WHY WIN
+    WON YES YOU ALL HOT NEW TOP WOW YET JUST ONLY EVER ALSO VERY MUST MORE MOST LESS BEST LAST NEXT HERE FREE
+    LIVE NEWS SALE STOP WILL HAVE WERE WITH FROM INTO OVER LIKE LOVE GOOD BAD DONE EVEN EACH BEEN THAT THEN
+    THAN SAID SAYS SEE YOUR NEVER REAL GOAL GOALS LOL OMG""".split())
+LETTERS = {"A": "eɪ", "B": "biː", "C": "siː", "D": "diː", "E": "iː", "F": "ɛf", "G": "dʒiː", "H": "eɪtʃ",
+           "I": "aɪ", "J": "dʒeɪ", "K": "keɪ", "L": "ɛl", "M": "ɛm", "N": "ɛn", "O": "oʊ", "P": "piː",
+           "Q": "kjuː", "R": "ɑːɹ", "S": "ɛs", "T": "tiː", "U": "juː", "V": "viː", "W": "dʌbəljuː",
+           "X": "ɛks", "Y": "waɪ", "Z": "ziː"}
+CAPS_TOKEN = re.compile(r"(?<![\w&.'’-])([A-Z]{2,5})(s|['’]s)?(?![\w&'’-]|\.[A-Za-z])")
+
+
+def expand_places(p: str) -> str:
+    """'State College, Pa., fans' -> 'State College, Pennsylvania, fans'; 'Erie, PA' likewise."""
+    def ap(m):
+        full = STATES_AP[m.group(1)]
+        return full + ("" if re.match(r"\s*([,;:)]|$)|\s+[a-z]", m.group(2)) else ".") + m.group(2)
+    keys = "|".join(sorted((re.escape(k) for k in STATES_AP), key=len, reverse=True))
+    p = re.sub(rf"(?<=[A-Za-z], )({keys})\.(\s*[,;:)]|\s+\S|$)", ap, p)
+    safe = "|".join(c for c in STATES_POSTAL if c not in ("OK", "IN", "OR", "ME", "HI", "OH", "ID", "AL", "DE", "MA"))
+    p = re.sub(rf"(\b[A-Z][a-z]+, )({safe})(?![\w.])", lambda m: m.group(1) + STATES_POSTAL[m.group(2)], p)
+    p = re.sub(rf"(\b[A-Z][a-z]+, )({'|'.join(STATES_POSTAL)})(?= \d{{5}}\b)",
+               lambda m: m.group(1) + STATES_POSTAL[m.group(2)], p)
+    return p
+
+
+def speakable(p: str) -> str:
+    """Text tweaks before narration: state names, and capitals that are ordinary words."""
+    p = expand_places(p)
+    if not re.search(r"[a-z]", p):
+        return p
+    # an all-caps opening ("THE NEW YORK DEALMAKER Todd ...", "STATE COLLEGE, Pa. ...") -> Title Case
+    lead = re.match(r"(?:[A-Z][A-Z'’.&-]*[ ,]+){2,}", p)
+    if lead:
+        p = re.sub(r"[A-Z][A-Z'’-]{2,}", lambda m: m.group(0) if m.group(0) in SAID_AS_WORDS
+                   else m.group(0).capitalize(), lead.group(0)) + p[lead.end():]
+    # emphasis capitals ("I did NOT say") -> lower case, so they aren't spelled out
+    return re.sub(r"\b[A-Z]{2,5}\b", lambda m: m.group(0).lower()
+                  if m.group(0) in CAPS_WORDS and m.group(0) not in ("I", "OK") else m.group(0), p)
+
+
+def letters_to_spell(p: str):
+    """All-caps abbreviations in ordinary text that the voice would try to say as a word."""
+    if not re.search(r"[a-z]", p):          # an all-caps heading: leave it alone
+        return []
+    lead = re.match(r"(?:[A-Z][A-Z'’.&-]*[ ,]+){2,}", p)   # all-caps opening ("STATE COLLEGE, Pa. ...")
+    skip_to = lead.end() if lead else 0
+    found = []
+    for m in CAPS_TOKEN.finditer(p):
+        word = m.group(1)
+        if m.start() < skip_to or word in SAID_AS_WORDS or word in CAPS_WORDS or re.fullmatch(r"[IVX]+", word):
+            continue
+        found.append(m)
+    return found
+
+
+def to_phonemes(p: str, phonemize):
+    """Phonemes for a paragraph, with the abbreviations spelled out; None when nothing needs spelling."""
+    hits = letters_to_spell(p)
+    if not hits:
+        return None
+    parts, pos = [], 0
+    for m in hits:
+        if p[pos:m.start()].strip():
+            parts.append(phonemize(p[pos:m.start()]).strip())
+        letters = [LETTERS[c] for c in m.group(1)]
+        spelled = "".join("ˌ" + l for l in letters[:-1]) + "ˈ" + letters[-1]
+        if m.group(2):
+            spelled += "z"
+        parts.append(spelled)
+        pos = m.end()
+    if p[pos:].strip():
+        tail = phonemize(p[pos:]).strip()
+        parts.append(tail) if tail[:1] not in ".,;:!?" or not parts else parts.__setitem__(-1, parts[-1] + tail)
+    return " ".join(x for x in parts if x)
+
+
 def narrate(paragraphs, wav_path):
     import numpy as np
     import soundfile as sf
@@ -375,7 +529,12 @@ def narrate(paragraphs, wav_path):
     pause = lambda s: np.zeros(int(sr * s), dtype=np.float32)
     chunks = [pause(0.5)]
     for i, (p, heading) in enumerate(paragraphs, 1):
-        audio, _ = k.create(p, voice=VOICE, speed=SPEED, lang="en-us")
+        p = speakable(p)
+        ph = to_phonemes(p, lambda t: k.tokenizer.phonemize(t, "en-us"))
+        if ph:
+            audio, _ = k.create(ph, voice=VOICE, speed=SPEED, lang="en-us", is_phonemes=True)
+        else:
+            audio, _ = k.create(p, voice=VOICE, speed=SPEED, lang="en-us")
         if heading:
             chunks.append(pause(0.6))
         chunks.append(audio.astype(np.float32))
@@ -488,7 +647,8 @@ def main():
 
     if not subject:
         first = paragraphs[0][0]
-        sent = re.match(r"(.{15,100}?[.!?])(\s|$)", first)
+        first = re.sub(r"^[A-Z][A-Z .'’-]{2,}(?:, [A-Z][A-Za-z.]{1,15})?,?\s+(?:[—–-]\s*)?(?=[A-Z][a-z])", "", first)
+        sent = re.match(r"(.{15,140}?[.!?])(\s|$)", first)
         if sent:
             subject = sent.group(1)
         elif len(first) <= 90:
@@ -507,7 +667,7 @@ def main():
             trimmed.append(("The rest of this article was cut off because it was very long.", False))
             break
         trimmed.append(p)
-    title_line = subject if re.search(r"[.!?]$", subject) else subject + "."
+    title_line = subject if re.search(r"[.!?…]$", subject) else subject + "."
     paragraphs = [(title_line, True)] + trimmed
 
     slug = re.sub(r"[^a-z0-9]+", "-", subject.lower()).strip("-")[:50] or "article"
