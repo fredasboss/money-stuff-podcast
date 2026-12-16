@@ -550,9 +550,45 @@ def expand_places(p: str) -> str:
     return p
 
 
+# Words spelled the same but said differently, picked by the words around them.
+# The voice already handles many (record, project, estimate, object, live, lead, has read).
+DETERMINER = r"(?:a|an|the|my|his|her|your|their|our|its|whose|this|that|every|each|one['’]s|[A-Z][a-z]+['’]s)"
+RESUME_ADJ = r"(?:\s+(?:strong|impressive|long|short|thin|glowing|stellar|padded|updated|new|old|polished|perfect|" \
+             r"best|entire|full|whole|professional|one-page|two-page|impeccable|sparkling|thick|lengthy|brief))?"
+CLOSE_SUBJECT = r"(?:stocks|shares|markets?|indexes|indices|index|futures|bonds|treasuries|prices|deals?|transaction|" \
+                r"acquisition|merger|takeover|sale|offering|round|window|offer|exchange|shops|stores|plants?|banks)"
+USE_SUBJECT = r"(?:people|companies|firms|banks|investors|customers|clients|users|consumers|we|they|you|I|teams|drivers|" \
+              r"managers|traders|funds|households|students|doctors|patients|businesses|countries|governments|lenders|" \
+              r"borrowers|states|cities|employers|workers|engineers|researchers|analysts|developers|automakers|retailers)"
+PRONOUNCE = [
+    # résumé (the document) vs resume (start again)
+    (re.compile(rf"\b({DETERMINER}{RESUME_ADJ}\s+)resume(s?)\b", re.I), lambda m: m.group(1) + "résumé" + m.group(2)),
+    (re.compile(r"\b((?:send|sending|sent|submit|submitted|review|reviewed|reviewing|screen|screening|polish|update|"
+                r"updated|attach|upload|pad|padded|scan|scanning)\s+)resume(s?)\b", re.I),
+     lambda m: m.group(1) + "résumé" + m.group(2)),
+    # "stocks close higher", "the deal should close in March", "at the close" -> cloze
+    (re.compile(rf"\b({CLOSE_SUBJECT}(?:\s+(?:are|is|was|were)\s+(?:expected|set|scheduled|likely|due)\s+to|"
+                rf"\s+(?:will|would|should|could|may|might|must|can|to|did|didn['’]t|won['’]t))?\s+)close\b(?!\s+to\b)", re.I),
+     lambda m: m.group(1) + "cloze"),
+    (re.compile(r"\b((?:at|before|after|near|by|into|until|till|toward|towards|since|from)\s+the\s+)close\b(?!\s+to\b)", re.I),
+     lambda m: m.group(1) + "cloze"),
+    (re.compile(r"\b(the\s+(?:market|trading|session|day|year|quarter|week|month)['’]?s?\s+)close\b", re.I),
+     lambda m: m.group(1) + "cloze"),
+    # "companies use AI" -> verb (yooz); "the use of" stays a noun
+    (re.compile(rf"\b({USE_SUBJECT}\s+(?:still\s+|now\s+|also\s+|already\s+|often\s+|mostly\s+)?)use\b", re.I),
+     lambda m: m.group(1) + "yooz"),
+]
+
+
+def fix_pronunciation(p: str) -> str:
+    for pattern, repl in PRONOUNCE:
+        p = pattern.sub(repl, p)
+    return p
+
+
 def speakable(p: str) -> str:
-    """Text tweaks before narration: state names, and capitals that are ordinary words."""
-    p = expand_places(p)
+    """Text tweaks before narration: state names, capitals that are ordinary words, words said two ways."""
+    p = fix_pronunciation(expand_places(p))
     if not re.search(r"[a-z]", p):
         return p
     # an all-caps opening ("THE NEW YORK DEALMAKER Todd ...", "STATE COLLEGE, Pa. ...") -> Title Case
