@@ -163,6 +163,39 @@ PHOTO_CREDIT_END = (r"(?:[A-Z][\w.'’-]+\s+){1,3}[A-Z][\w.'’-]+\s*/\s*(?:The 
                     r"Imagn Images|AFP via Getty Images|EPA|AP)(?=[A-Z\s]|$)")
 
 
+try:
+    from wordfreq import zipf_frequency
+except ImportError:                       # optional: only used to split glued words
+    zipf_frequency = None
+
+
+GLUE_SMALL = set("""a an the and or but of in on at to for with by as is it its from that this his her their our
+    your my we he she they was were has have had be been not than then into onto about after before""".split())
+GLUE_VERBS = set("says said makes made writes wrote reports reported notes noted explains argues has had is was".split())
+
+
+def unglue_words(b: str) -> str:
+    """'glass fromhis' / 'lowerin' / 'Lukemakes the case' -> words run together where a link was removed.
+    Only splits off a small common word (or a reporting verb after a name), so compounds like
+    'robotaxis' or 'Polymarket' are left alone."""
+    if zipf_frequency is None:
+        return b
+    def fix(m):
+        w = m.group(0)
+        if zipf_frequency(w.lower(), "en") > 0:
+            return w
+        for i in range(2, len(w) - 1):
+            a, c = w[:i], w[i:]
+            al = a.lower()
+            if a[0].isupper() and c in GLUE_VERBS and zipf_frequency(al, "en") >= 3.5:
+                return a + " " + c
+            if (al in GLUE_SMALL and w[0].islower() and zipf_frequency(c, "en") >= 3.5) or \
+               (c in GLUE_SMALL and zipf_frequency(al, "en") >= 3.5):
+                return a + " " + c
+        return w
+    return re.sub(r"(?<![\w@./-])[A-Za-z][a-z]{4,}(?![\w@-]|\.\w)", fix, b)
+
+
 def drop_captions(text: str) -> str:
     """Drop the photo caption that follows an [image: ...] placeholder (NYT style:
     'Leon Black ... in a photo the Justice Department released. U.S. Department of Justice')."""
@@ -179,8 +212,10 @@ def drop_captions(text: str) -> str:
 RELATED_HEAD = re.compile(r"(?im)^[ \t]*(?:\[image:[^\]]*\])?[ \t]*(?:top [a-z .'&-]{0,25}stories|more (?:from|on) [^\n]{1,40}|"
                           r"related(?: stories| coverage| reading| articles)?|recommended(?: for you| reading)?|read next|"
                           r"most (?:popular|read)|editors?['’]? picks|our picks|trending(?: now)?|you might also like|"
-                          r"also on [^\n]{1,30}|latest [a-z ]{0,20}(?:news|stories))[ \t:]*$")
+                          r"also on [^\n]{1,30}|latest [a-z ]{0,20}(?:news|stories)|catch up on [^\n]{1,50}|"
+                          r"(?:more of |read )?our [^\n]{1,30} coverage|further reading|previously|in case you missed it)[ \t:]*$")
 NAME = r"[A-Z][a-z]+(?: [A-Z]\.)? [A-Z][\w'’-]+"
+CAPTION_ONLY = re.compile(r"(?:[A-Z][\w.'’-]+ ){1,3}[A-Z][\w.'’-]+ ?/ ?[A-Z][\w .&-]{1,40}")
 
 
 def drop_widgets(text: str) -> str:
@@ -197,12 +232,16 @@ def drop_widgets(text: str) -> str:
         rest = text[m.end():]
         blocks = re.split(r"(\n[ \t]*\n)", rest)
         used, n = 0, 0
+        first = next((x.strip() for x in blocks if x.strip()), "")
+        bullets_only = bool(BULLET_START.match(first))
         while n < 8 and used < len(blocks):
-            b = blocks[used].strip()
+            b = blocks[used].strip(" \t\n\u200a\u200b\u00a0")
             if not b:
                 used += 1
                 continue
             flat = " ".join(b.split())
+            if bullets_only and not BULLET_START.match(flat) and not CAPTION_ONLY.fullmatch(flat):
+                break
             if len(flat) > 220 or flat[:1] in "“\"" or re.search(r"[a-z]\.$", flat):
                 break
             used += 2   # the block and the blank line after it
@@ -219,6 +258,8 @@ def drop_widgets(text: str) -> str:
 
 def to_paragraphs(text: str):
     """Split into paragraphs, rejoin hard-wrapped lines, and mark headings."""
+    # emoji rating legend ("🟡 for “meh.” 🔴 for “yeah?”")
+    text = re.sub(r"(?:[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]\ufe0f?\s*for\s+[“\"][^”\"\n]{1,25}[”\"][ \t]*)+", "", text)
     text = text.replace("\r\n", "\n").replace("\u00a0", " ")
     # invisible padding characters newsletters put after the preview line
     text = "".join(ch for ch in text
@@ -302,6 +343,8 @@ def to_paragraphs(text: str):
         blocks.append(cur)
     blocks = [re.sub(r"(?<!\.)(?<!\.\s)([.!?])\s+\.(?=\s|$)(?!\s*\.)", r"\1", b.replace("\x01", "")) for b in blocks]
     blocks = [b for b in blocks if b.strip()]
+    blocks = [re.sub(r"(?<=[a-z][.?!])(?=[A-Z][a-z])", " ", re.sub(r"\s+([.,;:!?])(?=[A-Z])", r"\1 ", b)) for b in blocks]
+    blocks = [unglue_words(b) for b in blocks]
 
     out = []
     for b in blocks:

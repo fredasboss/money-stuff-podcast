@@ -25,7 +25,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install kokoro-onnx soundfile trafilatura
+          pip install kokoro-onnx soundfile trafilatura wordfreq
           which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
 
       - name: Cache the voice model
