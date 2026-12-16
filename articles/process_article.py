@@ -158,6 +158,11 @@ DANGLING_WORD = re.compile(r"\b(a|an|the|of|in|on|to|for|with|and|or|by|at|from|
 BULLET_START = re.compile(r"[*•·▪●\-–]\s")
 
 
+PHOTO_CREDIT_END = (r"(?:[A-Z][\w.'’-]+\s+){1,3}[A-Z][\w.'’-]+\s*/\s*(?:The New York Times|[A-Z]{2,5}|Getty Images|Reuters|"
+                    r"Associated Press|Agence France-Presse|Bloomberg|Shutterstock|The Athletic|USA Today Sports|"
+                    r"Imagn Images|AFP via Getty Images|EPA|AP)(?=[A-Z\s]|$)")
+
+
 def drop_captions(text: str) -> str:
     """Drop the photo caption that follows an [image: ...] placeholder (NYT style:
     'Leon Black ... in a photo the Justice Department released. U.S. Department of Justice')."""
@@ -229,6 +234,13 @@ def to_paragraphs(text: str):
     text = re.sub(r"\S*(?:mailto:|\?subject=|&body=)\S*", "", text)
     text = re.sub(r"\S*%[0-9A-Fa-f]{2}\S*", "", text)                     # URL-encoded leftovers
     text = re.sub(r"(for The New York Times)(?=[A-Z])", r"\1\n\n", text)   # caption glued to next headline
+    # caption directly under an image, ending in a photo credit ("... Kenny Holston/The New York Times")
+    text = re.sub(r"(\[image:[^\]]*\])[ \t]*\n(?:[ \t]*\n)*(?:[^\[\n][^\[]{0,400}?" + PHOTO_CREDIT_END + r"|"
+                  r"(?:The New York Times|Getty Images)[ \t]*(?=\n))[ \t]*", "\\1\n\n\x01", text)
+    text = re.sub(r"(?m)^[ \t|]*[\w-]+(?:\.[\w-]+)*\.(?:com|org|net)[ \t]*$", "", text)       # "|nytimes.com"
+    text = re.sub(r"\(?\s*Was\s+this\s+(?:newsletter|email)\s+forwarded\s+to\s+you\?\s*Sign\s+up\s+here\.?\s*\)?", "", text, flags=re.I)
+    text = re.sub(r"(?is)^[ \t]*puzzle of the day[ \t]*\n.{0,1500}?(?:try|play) the (?:newest|latest|new) puzzle here[^\n]*\n(?:\s*\.[ \t]*\n)?",
+                  "", text, flags=re.M)
     text = re.sub(r"(The\s+New\s+York\s+Times)[ \t]*\n(?=[^\n])", r"\1\n\n", text)   # credit glued to next headline
     text = drop_captions(text)
     text = drop_widgets(text)
@@ -257,6 +269,7 @@ def to_paragraphs(text: str):
     # Each line is its own paragraph, except lines that look hard-wrapped
     # (long, and not ending a sentence), which are joined to the next line.
     blocks, cur = [], ""
+    after_scrap = False
     for line in text.split("\n"):
         line = line.strip()
         if not line:
@@ -266,22 +279,29 @@ def to_paragraphs(text: str):
             continue
         # a removed link left a blank line mid-sentence: rejoin it to the previous block
         if not cur and blocks and "\t" not in blocks[-1] and (
-                line[:1] in ")],;." or
+                line[:1] in ")],;.:”’" or
                 (line[:1].islower() and not re.search(r"[.!?:;\"”)]$", blocks[-1]))):
             cur = blocks.pop() + " " + line
             continue
         mid_sentence = cur and not BULLET_START.match(line) and (
-            ABBREV_END.search(cur) or line[:1] in ")],;." or re.search(r",[”\"]$", cur) or (DANGLING_WORD.search(cur) and not line.startswith("By ")) or
+            ABBREV_END.search(cur) or line[:1] in ")],;.:”’—–" or after_scrap or re.search(r",[”\"]$", cur) or (DANGLING_WORD.search(cur) and not line.startswith("By ")) or
             (line[:1].islower() and not re.search(r"[.!?][\"”]?$", cur)))
+        after_scrap = False
+        if cur.startswith("\x01"):          # headline left over after a photo caption was removed
+            mid_sentence = True
         if cur and "\t" not in cur and "\t" not in line and (mid_sentence or (
                 50 <= len(cur) and not re.search(r"[.!?:;\"”)][\d,–-]*$", cur))):
             cur += " " + line
+            # a line that is only punctuation (":", "”") means a link was cut out mid-sentence
+            after_scrap = bool(re.fullmatch(r"[:;,”’\"]+", line))
         else:
             if cur:
                 blocks.append(cur)
             cur = line
     if cur:
         blocks.append(cur)
+    blocks = [re.sub(r"(?<!\.)(?<!\.\s)([.!?])\s+\.(?=\s|$)(?!\s*\.)", r"\1", b.replace("\x01", "")) for b in blocks]
+    blocks = [b for b in blocks if b.strip()]
 
     out = []
     for b in blocks:
@@ -369,12 +389,32 @@ def drop_repeated_labels(paras):
     return [(p, h) for p, h in paras if not (h and len(p) < 45 and counts[p.lower()] >= 3)]
 
 
-CAPTION_TAIL = re.compile(r"(\b[A-Z][a-z]+ [A-Z][\w'’-]+ ?/ ?(?:The Athletic|Getty Images|USA Today Sports|Imagn Images|AP|AFP|Reuters|[A-Z]{2,5}I? via Getty Images)|\.\s*(U\.S\. )?Department of Justice|\b[A-Z][a-z]+ [A-Z][\w'’-]+ for The New York Times|"
+CAPTION_TAIL = re.compile(r"(\b[A-Z][a-z]+ [A-Z][\w'’-]+ ?/ ?The New York Times|\b[A-Z][a-z]+ [A-Z][\w'’-]+ ?/ ?(?:The Athletic|Getty Images|USA Today Sports|Imagn Images|AP|AFP|Reuters|[A-Z]{2,5}I? via Getty Images)|\.\s*(U\.S\. )?Department of Justice|\b[A-Z][a-z]+ [A-Z][\w'’-]+ for The New York Times|"
                           r"/\s*Getty Images|\.\s*Getty Images)\.?$")
+
+
+CREDIT_ONLY = re.compile(r"(the new york times|getty images|associated press|reuters|the athletic|"
+                         r"(january|february|march|april|may|june|july|august|september|october|november|december)"
+                         r" \d{1,2}, \d{4}|(mon|tues|wednes|thurs|fri|satur|sun)day,? \w+ \d{1,2},? \d{4})\.?", re.I)
+
+
+GAME_PROMO = re.compile(r"[^.!?]*(?:\b(?:Connections|Wordle|Spelling Bee|Strands)\b|\b(?:[Cc]rossword|[Nn]ews quiz|"
+                        r"week['’]s quiz|[Pp]uzzle of the day)\b)[^.!?]*[.!?]+(?:\s+[^.!?]{0,80}\b(?:easier|harder|"
+                        r"hard|fun|good luck|try it|give it a (?:try|shot))\b[^.!?]*[.!?]+)?")
+
+
+def drop_game_promos(p: str) -> str:
+    """'Also: take this week's news quiz. And look for our DealBook themed Connections game tomorrow.'"""
+    def repl(m):
+        return "" if re.search(r"\b(games?|quiz|puzzles?|play|edition|solve|solvers?)\b", m.group(0), re.I) else m.group(0)
+    return re.sub(r"\s{2,}", " ", GAME_PROMO.sub(repl, p)).strip()
 
 
 def drop_junk(paras):
     paras = drop_repeated_labels(paras)
+    paras = [(drop_game_promos(p), h) for p, h in paras]
+    paras = [(p, h) for p, h in paras if p and not re.fullmatch(r"(also|and|plus)[:,.]?", p, re.I)]
+    paras = [(p, h) for p, h in paras if not CREDIT_ONLY.fullmatch(p.strip())]
     paras = [(p, h) for p, h in paras if not (len(p) < 250 and CAPTION_TAIL.search(p))]
     paras = drop_link_lists([(p, h) for p, h in paras if not (len(p) < 90 and PHOTO_CREDIT.search(p))])
     out, skip = [], 0
@@ -656,7 +696,8 @@ def main():
         else:
             subject = first[:80].rsplit(" ", 1)[0] + "…"
     # don't read the title twice if the article starts with it
-    if paragraphs and paragraphs[0][0].rstrip(".").lower() == subject.lower():
+    squash = lambda x: re.sub(r"[\W_]+", "", x).lower()
+    if paragraphs and squash(paragraphs[0][0]) == squash(subject):
         paragraphs = paragraphs[1:]
 
     total = 0
