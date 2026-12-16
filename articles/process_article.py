@@ -660,6 +660,11 @@ def main():
             pass
 
     body = strip_forwarding(text).strip()
+    # article pasted into the subject line with an empty body: read the subject instead
+    raw_subject = payload.get("subject", "") or ""
+    if len(body.split()) < 30 and len(raw_subject.split()) > 60:
+        print("Body is empty; using the text pasted into the subject line")
+        body, subject = raw_subject, ""
 
     # If the email is basically just a link, go and get the article.
     url = find_url(body)
