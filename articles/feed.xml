@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 16 Dec 2026 16:58:11 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <item>
+      <title>A different way to look at drivers' careers</title>
+      <pubDate>Wed, 16 Dec 2026 18:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-16-1800-a-different-way-to-look-at-drivers-careers.mp3</guid>
+      <description>What does team-mate dominance look like? An F1 driver can only truly compare themselves against the rival on the other side of the same garage. For some of F1’s longest-tenured veterans, here is what these comparisons look like - over one lap As promised last week, when we looked at the 2026 F1 season qualifying comparisons, here we have a few comparisons over the years of individual drivers.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-16-1800-a-different-way-to-look-at-drivers-careers.mp3" length="4358914" type="audio/mpeg" />
+      <itunes:title>A different way to look at drivers' careers</itunes:title>
+      <itunes:duration>544</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Holiday spending surprise</title>
       <pubDate>Wed, 16 Dec 2026 16:58:11 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-06-1422-re-send-play-our-new-dealbook-connections-puzzle.mp3" length="1152904" type="audio/mpeg" />
       <itunes:title>Re-send: Play our new DealBook Connections puzzle</itunes:title>
       <itunes:duration>144</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: Play our new Connections puzzle</title>
-      <pubDate>Sun, 06 Dec 2026 13:02:22 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-06-1302-dealbook-play-our-new-connections-puzzle.mp3</guid>
-      <description>For Deal Book’s 25th anniversary, we created a special edition of the game.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-06-1302-dealbook-play-our-new-connections-puzzle.mp3" length="1128896" type="audio/mpeg" />
-      <itunes:title>DealBook: Play our new Connections puzzle</itunes:title>
-      <itunes:duration>141</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
