@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 16 Dec 2026 12:28:10 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 13:04:49 +0000</lastBuildDate>
+    <item>
+      <title>We tend to think of stroke as a condition that primarily affects older adults.</title>
+      <pubDate>Wed, 16 Dec 2026 13:04:49 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-16-1304-we-tend-to-think-of-stroke-as-a-condition-that-pri.mp3</guid>
+      <description>We tend to think of stroke as a condition that primarily affects older adults. This isn’t surprising, many of the vascular changes that predispose someone to stroke accumulate over years or decades, only resulting in a serious event later in life. But recent data have made headlines for younger adults: incidence of stroke in people under 65 appears to be on the rise. This raises two important ques</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-16-1304-we-tend-to-think-of-stroke-as-a-condition-that-pri.mp3" length="7743333" type="audio/mpeg" />
+      <itunes:title>We tend to think of stroke as a condition that primarily affects older adults.</itunes:title>
+      <itunes:duration>967</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Trust busters</title>
       <pubDate>Wed, 16 Dec 2026 12:28:10 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-05-2256-after-an-opening-day-of-practice-at-the-abu-dhabi-.mp3" length="4396583" type="audio/mpeg" />
       <itunes:title>After an opening day of practice at the Abu Dhabi Grand Prix where the order had</itunes:title>
       <itunes:duration>549</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: Can the M.L.B. make a deal?</title>
-      <pubDate>Sat, 05 Dec 2026 13:02:13 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-05-1302-dealbook-can-the-m-l-b-make-a-deal.mp3</guid>
-      <description>Deal Book: Can the M.L.B. make a deal?</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-05-1302-dealbook-can-the-m-l-b-make-a-deal.mp3" length="6017212" type="audio/mpeg" />
-      <itunes:title>DealBook: Can the M.L.B. make a deal?</itunes:title>
-      <itunes:duration>752</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
