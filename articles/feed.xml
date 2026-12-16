@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 16 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 22:24:49 +0000</lastBuildDate>
+    <item>
+      <title>Is Horner coming for the Ferrari job?</title>
+      <pubDate>Wed, 16 Dec 2026 22:24:49 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-16-2224-is-horner-coming-for-the-ferrari-job.mp3</guid>
+      <description>Plus: Other candidates to replace Vasseur. Welcome back to Prime Tire, where I'm wondering whether I should apply for Ferrari's open team principal job. My resume: a touch-and-go grasp of math, knowing how to say, "It's not my fault," in Italian and a laissez-faire attitude toward teammates crashing into each other. I like my odds!</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-16-2224-is-horner-coming-for-the-ferrari-job.mp3" length="4263100" type="audio/mpeg" />
+      <itunes:title>Is Horner coming for the Ferrari job?</itunes:title>
+      <itunes:duration>532</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>A different way to look at drivers' careers</title>
       <pubDate>Wed, 16 Dec 2026 18:00:00 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1232-nvidia-nightmare.mp3" length="4807783" type="audio/mpeg" />
       <itunes:title>Nvidia nightmare</itunes:title>
       <itunes:duration>600</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Re-send: Play our new DealBook Connections puzzle</title>
-      <pubDate>Sun, 06 Dec 2026 14:22:06 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-06-1422-re-send-play-our-new-dealbook-connections-puzzle.mp3</guid>
-      <description>For Deal Book’s 25th anniversary, we created a special edition of the game.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-06-1422-re-send-play-our-new-dealbook-connections-puzzle.mp3" length="1152904" type="audio/mpeg" />
-      <itunes:title>Re-send: Play our new DealBook Connections puzzle</itunes:title>
-      <itunes:duration>144</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
