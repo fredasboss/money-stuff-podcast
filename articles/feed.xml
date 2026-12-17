@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 16 Dec 2026 22:24:49 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:28:15 +0000</lastBuildDate>
+    <item>
+      <title>The almighty dollar</title>
+      <pubDate>Thu, 17 Dec 2026 12:28:15 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-17-1228-the-almighty-dollar.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-17-1228-the-almighty-dollar.mp3" length="3811882" type="audio/mpeg" />
+      <itunes:title>The almighty dollar</itunes:title>
+      <itunes:duration>476</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Is Horner coming for the Ferrari job?</title>
       <pubDate>Wed, 16 Dec 2026 22:24:49 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1251-dealbook-tesla-spacex-merger-talks-end.mp3" length="7360062" type="audio/mpeg" />
       <itunes:title>DealBook: Tesla-SpaceX merger talks end</itunes:title>
       <itunes:duration>919</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Nvidia nightmare</title>
-      <pubDate>Mon, 07 Dec 2026 12:32:08 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1232-nvidia-nightmare.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1232-nvidia-nightmare.mp3" length="4807783" type="audio/mpeg" />
-      <itunes:title>Nvidia nightmare</itunes:title>
-      <itunes:duration>600</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
