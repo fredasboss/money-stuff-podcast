@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Thu, 17 Dec 2026 12:28:15 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 13:16:10 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: Lutnick in the hot seat</title>
+      <pubDate>Thu, 17 Dec 2026 13:16:10 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-17-1316-dealbook-lutnick-in-the-hot-seat.mp3</guid>
+      <description>Also, why markets may stay jittery in 2027. Good morning. Andrew here. There’s practically only one thing we’ll be watching today: Howard Lutnick’s testimony before the Senate Banking Committee, where the commerce secretary is expected to get a bipartisan grilling. Lutnick sits at the fulcrum of questions about how Nvidia chips apparently reached China through Megaspeed, a Singapore-based data cen</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-17-1316-dealbook-lutnick-in-the-hot-seat.mp3" length="7091832" type="audio/mpeg" />
+      <itunes:title>DealBook: Lutnick in the hot seat</itunes:title>
+      <itunes:duration>886</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>The almighty dollar</title>
       <pubDate>Thu, 17 Dec 2026 12:28:15 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1702-ai-security-tax.mp3" length="3366246" type="audio/mpeg" />
       <itunes:title>AI security tax</itunes:title>
       <itunes:duration>420</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: Tesla-SpaceX merger talks end</title>
-      <pubDate>Mon, 07 Dec 2026 12:51:56 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1251-dealbook-tesla-spacex-merger-talks-end.mp3</guid>
-      <description>Also, more heat on Nvidia.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-07-1251-dealbook-tesla-spacex-merger-talks-end.mp3" length="7360062" type="audio/mpeg" />
-      <itunes:title>DealBook: Tesla-SpaceX merger talks end</itunes:title>
-      <itunes:duration>919</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
