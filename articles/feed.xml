@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Fri, 18 Dec 2026 13:07:15 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 15:09:09 +0000</lastBuildDate>
+    <item>
+      <title>Ferrari's charging into new era</title>
+      <pubDate>Fri, 18 Dec 2026 15:09:09 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-18-1509-ferrari-s-charging-into-new-era.mp3</guid>
+      <description>Fred Vasseur’s sudden exit means another transition period for Ferrari - but there’s no time to waste, and interim boss Benedetto Vigna isn’t shy about making more changes I must have achieved something of a record at Ferrari this week; completing a whistle-stop tour of its famous Maranello museum in a little over two minutes as I was herded through it after finishing my final bit of work.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-18-1509-ferrari-s-charging-into-new-era.mp3" length="2964406" type="audio/mpeg" />
+      <itunes:title>Ferrari's charging into new era</itunes:title>
+      <itunes:duration>370</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: Lutnick’s blame game</title>
       <pubDate>Fri, 18 Dec 2026 13:07:15 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1658-fed-on-deck.mp3" length="3401954" type="audio/mpeg" />
       <itunes:title>Fed on deck</itunes:title>
       <itunes:duration>425</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: Dueling testimonies</title>
-      <pubDate>Tue, 08 Dec 2026 13:12:02 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1312-dealbook-dueling-testimonies.mp3</guid>
-      <description>Also, the fallout from the failed SpaceX-Tesla talks.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1312-dealbook-dueling-testimonies.mp3" length="7145588" type="audio/mpeg" />
-      <itunes:title>DealBook: Dueling testimonies</itunes:title>
-      <itunes:duration>893</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
