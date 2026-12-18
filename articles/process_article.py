@@ -624,6 +624,9 @@ YEAR = re.compile(r"(?<![\d$€£¥.,#/-])(?<!No\. )(1[1-9]\d\d|20\d\d)(?:\s*[�
 
 def say_years(p: str) -> str:
     """Years as people say them: 'in 2019' -> 'in twenty nineteen', 'the 1990s' -> 'the nineteen nineties'."""
+    months = {"Jan": "January", "Feb": "February", "Mar": "March", "Apr": "April", "Aug": "August", "Sept": "September",
+              "Sep": "September", "Oct": "October", "Nov": "November", "Dec": "December"}
+    p = re.sub(r"\b(Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)\.?(?=\s+\d)", lambda m: months[m.group(1)], p)
     p = re.sub(r"\bFY\s?(\d{2}(?:\d{2})?)\b", lambda m: "fiscal " + (m.group(1) if len(m.group(1)) == 4
                else "20" + m.group(1)), p)
     p = re.sub(r"(?<![\d$])(1[1-9]\d0|20\d0)(['’]?s)\b", lambda m: decade_words(int(m.group(1))), p)
@@ -642,9 +645,6 @@ def say_years(p: str) -> str:
         return words
     p = re.sub(r"(?<![\d$])((?:1[1-9]|20)\d\d)\s*[–-]\s*((?:1[1-9]|20)\d\d)(?!\d)", r"\1 to \2", p)   # 1999–2000
     p = YEAR.sub(year, p)
-    months = {"Jan": "January", "Feb": "February", "Mar": "March", "Apr": "April", "Aug": "August", "Sept": "September",
-              "Sep": "September", "Oct": "October", "Nov": "November", "Dec": "December"}
-    p = re.sub(r"\b(Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)\.?(?=\s+\d)", lambda m: months[m.group(1)], p)
     # "December 18" -> "December eighteenth"
     return re.sub(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|"
                   r"Jan\.|Feb\.|Aug\.|Sept?\.|Oct\.|Nov\.|Dec\.)\s+(\d{1,2})(?:st|nd|rd|th)?\b(?![\d,.]\d|:)",
