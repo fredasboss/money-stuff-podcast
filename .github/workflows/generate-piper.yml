@@ -106,7 +106,7 @@ jobs:
           NEWSLETTER_DATE: ${{ github.event.client_payload.date }}
         run: |
           mkdir -p audio
-          ffmpeg -y -loglevel error -i narration.wav -af "loudnorm=I=-16:TP=-1.5,apad=pad_dur=5" -ac 1 -codec:a libmp3lame -b:a 48k "audio/${NEWSLETTER_DATE}.mp3"
+          ffmpeg -y -loglevel error -i narration.wav -af "adelay=3000:all=1,loudnorm=I=-16:TP=-1.5,apad=pad_dur=5" -ac 1 -codec:a libmp3lame -b:a 48k "audio/${NEWSLETTER_DATE}.mp3"
           python - <<'EOF'
           import os
           from mutagen.id3 import ID3, TIT2, TPE1, TALB, ID3NoHeaderError
