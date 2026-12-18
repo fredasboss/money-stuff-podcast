@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Fri, 18 Dec 2026 15:09:09 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 17:03:11 +0000</lastBuildDate>
+    <item>
+      <title>Prediction whiff</title>
+      <pubDate>Fri, 18 Dec 2026 17:03:11 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-18-1703-prediction-whiff.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-18-1703-prediction-whiff.mp3" length="3709351" type="audio/mpeg" />
+      <itunes:title>Prediction whiff</itunes:title>
+      <itunes:duration>463</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Ferrari's charging into new era</title>
       <pubDate>Fri, 18 Dec 2026 15:09:09 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1909-help-shape-the-race-in-just-2-minutes.mp3" length="523324" type="audio/mpeg" />
       <itunes:title>Help shape The Race in just 2 minutes</itunes:title>
       <itunes:duration>65</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Fed on deck</title>
-      <pubDate>Tue, 08 Dec 2026 16:58:07 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1658-fed-on-deck.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1658-fed-on-deck.mp3" length="3401954" type="audio/mpeg" />
-      <itunes:title>Fed on deck</itunes:title>
-      <itunes:duration>425</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
