@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Fri, 18 Dec 2026 12:28:12 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 13:07:15 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: Lutnick’s blame game</title>
+      <pubDate>Fri, 18 Dec 2026 13:07:15 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-18-1307-dealbook-lutnick-s-blame-game.mp3</guid>
+      <description>Also, why Wall Street is so focused on Core Weave. Good morning. Andrew here. Commerce Secretary Howard Lutnick’s Senate testimony has put him squarely at odds with Treasury Secretary Scott Bessent and Jamieson Greer, the U.S. trade representative, with each side blaming the other over who actually controls China chips policy. So who is really in charge? Strip away the intramural finger-pointing, </description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-18-1307-dealbook-lutnick-s-blame-game.mp3" length="6925754" type="audio/mpeg" />
+      <itunes:title>DealBook: Lutnick’s blame game</itunes:title>
+      <itunes:duration>865</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Bleak housing</title>
       <pubDate>Fri, 18 Dec 2026 12:28:12 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1312-dealbook-dueling-testimonies.mp3" length="7145588" type="audio/mpeg" />
       <itunes:title>DealBook: Dueling testimonies</itunes:title>
       <itunes:duration>893</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>AI's dented credibility</title>
-      <pubDate>Tue, 08 Dec 2026 12:28:08 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1228-ai-s-dented-credibility.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-08-1228-ai-s-dented-credibility.mp3" length="4339694" type="audio/mpeg" />
-      <itunes:title>AI's dented credibility</itunes:title>
-      <itunes:duration>542</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
