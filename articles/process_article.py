@@ -580,7 +580,90 @@ PRONOUNCE = [
 ]
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
+       "seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def two_digits(n: int) -> str:
+    if n < 20:
+        return ONES[n]
+    return TENS[n // 10] + ("" if n % 10 == 0 else "-" + ONES[n % 10])
+
+
+def year_words(y: int) -> str:
+    """2019 -> twenty nineteen, 2005 -> two thousand five, 1987 -> nineteen eighty-seven, 1905 -> nineteen oh five."""
+    hi, lo = divmod(y, 100)
+    if 2000 <= y <= 2009:
+        return "two thousand" + ("" if lo == 0 else " " + ONES[lo])
+    if lo == 0:
+        return two_digits(hi) + " hundred"
+    if lo < 10:
+        return two_digits(hi) + " oh " + ONES[lo]
+    return two_digits(hi) + " " + two_digits(lo)
+
+
+def decade_words(y: int) -> str:
+    """1990 -> nineteen nineties, 2020 -> twenty twenties, 2000 -> two thousands, 1900 -> nineteen hundreds."""
+    hi, lo = divmod(y, 100)
+    if y == 2000:
+        return "two thousands"
+    if lo == 0:
+        return two_digits(hi) + " hundreds"
+    t = two_digits(lo)
+    return two_digits(hi) + " " + (t[:-1] + "ies" if t.endswith("y") else t + "s")
+
+
+NOT_A_YEAR_AFTER = (r"(?:employees|people|workers|jobs|shares|units|homes|houses|cars|vehicles|miles|feet|foot|meters|"
+                    r"metres|yards|points|calories|pounds|lbs|tons|tonnes|barrels|acres|stores|locations|members|customers|"
+                    r"patients|users|students|games|votes|words|pages|rooms|beds|seats|troops|cases|deaths|hours|"
+                    r"rpm|hp|mg|kg|km|mph|m|ft|bps|basis|square|sq|per|times|x\b|%)")
+YEAR = re.compile(r"(?<![\d$€£¥.,#/-])(?<!No\. )(1[1-9]\d\d|20\d\d)(?:\s*[–-]\s*(\d\d)(?!\d))?(?![\d,.%]\d|\d|%)"
+                  rf"(?!\s+{NOT_A_YEAR_AFTER})")
+
+
+def say_years(p: str) -> str:
+    """Years as people say them: 'in 2019' -> 'in twenty nineteen', 'the 1990s' -> 'the nineteen nineties'."""
+    p = re.sub(r"\bFY\s?(\d{2}(?:\d{2})?)\b", lambda m: "fiscal " + (m.group(1) if len(m.group(1)) == 4
+               else "20" + m.group(1)), p)
+    p = re.sub(r"(?<![\d$])(1[1-9]\d0|20\d0)(['’]?s)\b", lambda m: decade_words(int(m.group(1))), p)
+    p = re.sub(r"(?<![\w\d])['’](\d0)s\b", lambda m: decade_words(1900 + int(m.group(1)))
+               .replace("nineteen ", ""), p)
+    def year(m):
+        y = int(m.group(1))
+        words = year_words(y)
+        before = m.string[max(0, m.start() - 12):m.start()]
+        if re.search(r"\b(section|route|room|rule|chapter|article|form|title|flight|model|suite|highway|interstate|"
+                     r"exhibit|item|no\.|number|pin|code|unit|apt\.?|box)\s*$", before, re.I):
+            return m.group(0)
+        if m.group(2):                                   # season / fiscal span "2025-26", "2008-09"
+            n = int(m.group(2))
+            words += " to " + ("oh " + ONES[n] if n < 10 else two_digits(n))
+        return words
+    p = re.sub(r"(?<![\d$])((?:1[1-9]|20)\d\d)\s*[–-]\s*((?:1[1-9]|20)\d\d)(?!\d)", r"\1 to \2", p)   # 1999–2000
+    p = YEAR.sub(year, p)
+    months = {"Jan": "January", "Feb": "February", "Mar": "March", "Apr": "April", "Aug": "August", "Sept": "September",
+              "Sep": "September", "Oct": "October", "Nov": "November", "Dec": "December"}
+    p = re.sub(r"\b(Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)\.?(?=\s+\d)", lambda m: months[m.group(1)], p)
+    # "December 18" -> "December eighteenth"
+    return re.sub(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|"
+                  r"Jan\.|Feb\.|Aug\.|Sept?\.|Oct\.|Nov\.|Dec\.)\s+(\d{1,2})(?:st|nd|rd|th)?\b(?![\d,.]\d|:)",
+                  lambda m: m.group(1) + " " + ordinal_words(int(m.group(2))) if 1 <= int(m.group(2)) <= 31 else m.group(0), p)
+
+
+ORDINAL = {"one": "first", "two": "second", "three": "third", "five": "fifth", "eight": "eighth", "nine": "ninth",
+           "twelve": "twelfth"}
+
+
+def ordinal_words(n: int) -> str:
+    w = two_digits(n)
+    head, _, last = w.rpartition("-")
+    last = ORDINAL.get(last, last[:-1] + "ieth" if last.endswith("y") else last + "th")
+    return (head + "-" if head else "") + last
+
+
 def fix_pronunciation(p: str) -> str:
+    p = say_years(p)
     for pattern, repl in PRONOUNCE:
         p = pattern.sub(repl, p)
     return p
@@ -808,12 +891,12 @@ def main():
     print(f"Narrating '{subject}' ({len(paragraphs)} paragraphs)")
     narrate(paragraphs, "narration.wav")
     os.system(
-        f'ffmpeg -y -loglevel error -i narration.wav -af "loudnorm=I=-16:TP=-1.5,apad=pad_dur=5" '
+        f'ffmpeg -y -loglevel error -i narration.wav -af "adelay=3000:all=1,loudnorm=I=-16:TP=-1.5,apad=pad_dur=5" '
         f'-ac 1 -ar 24000 -c:a libmp3lame -b:a 64k '
         f'-metadata title={json.dumps(subject)} -metadata album="Evan\'s Reading List" '
         f'"{mp3_path}"')
     import soundfile as sf
-    duration = sf.info("narration.wav").duration + 5
+    duration = sf.info("narration.wav").duration + 8
     os.remove("narration.wav")
 
     summary = " ".join(p for p, h in paragraphs[1:4] if not h)[:400]
