@@ -158,9 +158,10 @@ DANGLING_WORD = re.compile(r"\b(a|an|the|of|in|on|to|for|with|and|or|by|at|from|
 BULLET_START = re.compile(r"[*•·▪●\-–]\s")
 
 
-PHOTO_CREDIT_END = (r"(?:[A-Z][\w.'’-]+\s+){1,3}[A-Z][\w.'’-]+\s*/\s*(?:The New York Times|[A-Z]{2,5}|Getty Images|Reuters|"
-                    r"Associated Press|Agence France-Presse|Bloomberg|Shutterstock|The Athletic|USA Today Sports|"
-                    r"Imagn Images|AFP via Getty Images|EPA|AP)(?=[A-Z\s]|$)")
+PHOTO_CREDIT_END = (r"(?:[A-Z][\w.'’-]+\s+){1,3}[A-Z][\w.'’-]+\s*/\s*(?:The\s+New\s+York\s+Times|[A-Z]{2,5}|"
+                    r"Getty\s+Images|Reuters|Associated\s+Press|Agence\s+France-Presse|Bloomberg|Shutterstock|"
+                    r"The\s+Athletic|USA\s+Today\s+Sports|Imagn\s+Images|AFP\s+via\s+Getty\s+Images|"
+                    r"[A-Z][\w&.-]+(?:\s+[A-Z][\w&.-]+){0,2}\s+via\s+Getty\s+Images|EPA|AP)(?:\s*(?:—|–|-|,|/)\s*(?:Getty\s+Images|Shutterstock|Reuters|Redux|Polaris))?(?=[A-Z\s]|$)")
 
 
 try:
@@ -194,6 +195,23 @@ def unglue_words(b: str) -> str:
                 return a + " " + c
         return w
     return re.sub(r"(?<![\w@./-])[A-Za-z][a-z]{4,}(?![\w@-]|\.\w)", fix, b)
+
+
+LOOSE_CREDIT = re.compile(r"^(.{10,350}?)(?:[A-Z][\w.'’-]+\s+){1,3}[A-Z][\w.'’-]+\s*/\s*"
+                          r"(?:The New York Times|Getty Images|Associated Press|Agence France-Presse|[A-Z]{2,5}\b|"
+                          r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)(?:\s*(?:—|–|,)\s*Getty Images)?(.*)$", re.S)
+
+
+def drop_loose_caption(b: str) -> str:
+    """A photo caption with no image marker before it: 'Guests scrape off bites... Yamini Potluri/Moet Hennessy'
+    or '... Toby Melville/ReutersA new auction record' (caption, credit, then the next headline)."""
+    m = LOOSE_CREDIT.match(b)
+    if not m:
+        return b
+    rest = m.group(2).strip()
+    if rest == "" or (len(rest) < 90 and rest[:1].isupper() and not re.search(r"[.!?]", rest)):
+        return rest
+    return b
 
 
 def drop_captions(text: str) -> str:
@@ -345,6 +363,7 @@ def to_paragraphs(text: str):
     blocks = [b for b in blocks if b.strip()]
     blocks = [re.sub(r"(?<=[a-z][.?!])(?=[A-Z][a-z])", " ", re.sub(r"\s+([.,;:!?])(?=[A-Z])", r"\1 ", b)) for b in blocks]
     blocks = [unglue_words(b) for b in blocks]
+    blocks = [b for b in (drop_loose_caption(b) for b in blocks) if b.strip()]
 
     out = []
     for b in blocks:
@@ -458,6 +477,9 @@ def drop_junk(paras):
     paras = [(drop_game_promos(p), h) for p, h in paras]
     paras = [(p, h) for p, h in paras if p and not re.fullmatch(r"(also|and|plus)[:,.]?", p, re.I)]
     paras = [(p, h) for p, h in paras if not CREDIT_ONLY.fullmatch(p.strip())]
+    # Axios chart footnotes: "Data: FactSet; Chart: Matt Phillips/Axios; Note: ..."
+    paras = [(p, h) for p, h in paras if not re.match(r"(data|sources?|note|chart|map|graphic)s?:.{0,400}"
+                                                       r"(chart|map|graphic|visuals?):", p, re.I)]
     paras = [(p, h) for p, h in paras if not (len(p) < 250 and CAPTION_TAIL.search(p))]
     paras = drop_link_lists([(p, h) for p, h in paras if not (len(p) < 90 and PHOTO_CREDIT.search(p))])
     out, skip = [], 0
