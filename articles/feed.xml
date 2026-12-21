@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Mon, 21 Dec 2026 13:17:11 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 16:58:12 +0000</lastBuildDate>
+    <item>
+      <title>〰 AI tax cracks</title>
+      <pubDate>Mon, 21 Dec 2026 16:58:12 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-21-1658-ai-tax-cracks.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-21-1658-ai-tax-cracks.mp3" length="3773675" type="audio/mpeg" />
+      <itunes:title>〰 AI tax cracks</itunes:title>
+      <itunes:duration>471</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: A.I. guardrails and stock gains</title>
       <pubDate>Mon, 21 Dec 2026 13:17:11 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1702-final-verdict-on-f1-2026-head-to-heads.mp3" length="3693053" type="audio/mpeg" />
       <itunes:title>Final verdict on F1 2026 head-to-heads</itunes:title>
       <itunes:duration>461</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>The Wages of Sin - Michael Cembalest, Eye on the Market (Dec 9, 2026)</title>
-      <pubDate>Wed, 09 Dec 2026 16:19:57 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1619-the-wages-of-sin-michael-cembalest-eye-on-the-mark.mp3</guid>
-      <description>The Wages of Sin. The enormous pre-IPO gains and mounting regulatory risks of online sports betting. The rise of online sports betting has resulted in enormous gains for pre-IPO investors, but has also spawned a cottage industry of social scientists tracking a wide range of potentially adverse social and economic outcomes. In this Eye on the Market we take a closer look, including the 80% sports s</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1619-the-wages-of-sin-michael-cembalest-eye-on-the-mark.mp3" length="29518044" type="audio/mpeg" />
-      <itunes:title>The Wages of Sin - Michael Cembalest, Eye on the Market (Dec 9, 2026)</itunes:title>
-      <itunes:duration>3689</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
