@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Sat, 19 Dec 2026 13:02:27 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:28:25 +0000</lastBuildDate>
+    <item>
+      <title>Word on the Street</title>
+      <pubDate>Mon, 21 Dec 2026 12:28:25 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-21-1228-word-on-the-street.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-21-1228-word-on-the-street.mp3" length="4024233" type="audio/mpeg" />
+      <itunes:title>Word on the Street</itunes:title>
+      <itunes:duration>502</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: Wall Street is watching the weather</title>
       <pubDate>Sat, 19 Dec 2026 13:02:27 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1251-dealbook-spies-and-a-i.mp3" length="7449519" type="audio/mpeg" />
       <itunes:title>DealBook: Spies and A.I.</itunes:title>
       <itunes:duration>931</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Alt-nest eggs</title>
-      <pubDate>Wed, 09 Dec 2026 12:28:13 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1228-alt-nest-eggs.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1228-alt-nest-eggs.mp3" length="3648292" type="audio/mpeg" />
-      <itunes:title>Alt-nest eggs</itunes:title>
-      <itunes:duration>455</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
