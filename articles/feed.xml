@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Mon, 21 Dec 2026 16:58:12 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 17:06:26 +0000</lastBuildDate>
+    <item>
+      <title>A sad F1 low</title>
+      <pubDate>Mon, 21 Dec 2026 17:06:26 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-21-1706-a-sad-f1-low.mp3</guid>
+      <description>F1 has always been about the synthesis of man and machine, but the erosion of the human contribution was profound in 2026. And that made judging driver performance harder than ever I hope the 2026 Formula 1 season will be the low-water mark when it comes to the difficulty of separating the signal from the noise in evaluating driver performance.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-21-1706-a-sad-f1-low.mp3" length="3288483" type="audio/mpeg" />
+      <itunes:title>A sad F1 low</itunes:title>
+      <itunes:duration>410</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>〰 AI tax cracks</title>
       <pubDate>Mon, 21 Dec 2026 16:58:12 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1658-un-magafied-fed.mp3" length="3767142" type="audio/mpeg" />
       <itunes:title>Un-MAGAfied Fed</itunes:title>
       <itunes:duration>470</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Final verdict on F1 2026 head-to-heads</title>
-      <pubDate>Wed, 09 Dec 2026 17:02:08 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1702-final-verdict-on-f1-2026-head-to-heads.mp3</guid>
-      <description>This week, Mark takes a look at the overall season trend of F1 qualifying form, and what it says about some of the battles for intra-team supremacy Now that the F1 season is over, I can bring you guys the final reckoning of qualifying form. First between the teams, then between the drivers of each of those teams.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1702-final-verdict-on-f1-2026-head-to-heads.mp3" length="3693053" type="audio/mpeg" />
-      <itunes:title>Final verdict on F1 2026 head-to-heads</itunes:title>
-      <itunes:duration>461</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
