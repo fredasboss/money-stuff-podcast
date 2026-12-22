@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Tue, 22 Dec 2026 12:28:08 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:38:31 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: The year in charts</title>
+      <pubDate>Tue, 22 Dec 2026 12:38:31 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-22-1238-dealbook-the-year-in-charts.mp3</guid>
+      <description>A.I., I.P.O.s and more dominated markets and beyond. Good morning. Andrew here. Sometimes the best way to understand what’s happening around us is to take a look at charts, I often find a single chart can tell several stories at once, and inspire others. This morning, we look at the year as told through nine charts. But before you do that: Take note of the market’s reaction to the Export Controls </description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-22-1238-dealbook-the-year-in-charts.mp3" length="5737267" type="audio/mpeg" />
+      <itunes:title>DealBook: The year in charts</itunes:title>
+      <itunes:duration>717</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Oil's new worry: a surplus</title>
       <pubDate>Tue, 22 Dec 2026 12:28:08 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1101-more-gm-less-pe-inside-the-battle-for-cadillac.mp3" length="4184583" type="audio/mpeg" />
       <itunes:title>More GM, less PE: Inside the battle for Cadillac</itunes:title>
       <itunes:duration>522</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Elon Musk's beef with Lewis Hamilton</title>
-      <pubDate>Thu, 10 Dec 2026 01:21:29 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-0121-elon-musk-s-beef-with-lewis-hamilton.mp3</guid>
-      <description>Plus: McLaren still fighting for third. Welcome back to Prime Tire, where we’re wondering how many times a Formula 1 driver has won a race, climbed out of the car and declared he never wants to drive that thing again. Probably a few times, but not a lot!</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-0121-elon-musk-s-beef-with-lewis-hamilton.mp3" length="4899579" type="audio/mpeg" />
-      <itunes:title>Elon Musk's beef with Lewis Hamilton</itunes:title>
-      <itunes:duration>612</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
