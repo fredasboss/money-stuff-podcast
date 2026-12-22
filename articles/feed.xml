@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Mon, 21 Dec 2026 17:06:26 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:28:08 +0000</lastBuildDate>
+    <item>
+      <title>Oil's new worry: a surplus</title>
+      <pubDate>Tue, 22 Dec 2026 12:28:08 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-22-1228-oil-s-new-worry-a-surplus.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-22-1228-oil-s-new-worry-a-surplus.mp3" length="3838193" type="audio/mpeg" />
+      <itunes:title>Oil's new worry: a surplus</itunes:title>
+      <itunes:duration>479</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>A sad F1 low</title>
       <pubDate>Mon, 21 Dec 2026 17:06:26 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-0121-elon-musk-s-beef-with-lewis-hamilton.mp3" length="4899579" type="audio/mpeg" />
       <itunes:title>Elon Musk's beef with Lewis Hamilton</itunes:title>
       <itunes:duration>612</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Un-MAGAfied Fed</title>
-      <pubDate>Wed, 09 Dec 2026 16:58:12 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1658-un-magafied-fed.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-09-1658-un-magafied-fed.mp3" length="3767142" type="audio/mpeg" />
-      <itunes:title>Un-MAGAfied Fed</itunes:title>
-      <itunes:duration>470</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
