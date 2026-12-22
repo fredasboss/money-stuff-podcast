@@ -742,6 +742,14 @@ def to_phonemes(p: str, phonemize):
     return " ".join(x for x in parts if x)
 
 
+# Soft two-note chime (with a little silence around it) before every episode, so it's clear a new one is
+# starting even when the player trims silence (Overcast "Smart Speed"). Then 5 seconds of silence at the end.
+CHIME = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chime.wav")
+CHIME_FILTER = ("[0:a]loudnorm=I=-16:TP=-1.5,aformat=sample_rates=24000:channel_layouts=mono[v];"
+                "[1:a]aformat=sample_rates=24000:channel_layouts=mono[c];"
+                "[c][v]concat=n=2:v=0:a=1,apad=pad_dur=5[out]")
+
+
 def narrate(paragraphs, wav_path):
     import numpy as np
     import soundfile as sf
@@ -913,12 +921,13 @@ def main():
     print(f"Narrating '{subject}' ({len(paragraphs)} paragraphs)")
     narrate(paragraphs, "narration.wav")
     os.system(
-        f'ffmpeg -y -loglevel error -i narration.wav -af "adelay=3000:all=1,loudnorm=I=-16:TP=-1.5,apad=pad_dur=5" '
+        f'ffmpeg -y -loglevel error -i narration.wav -i {CHIME} -filter_complex '
+        f'"{CHIME_FILTER}" -map "[out]" '
         f'-ac 1 -ar 24000 -c:a libmp3lame -b:a 64k '
         f'-metadata title={json.dumps(subject)} -metadata album="Evan\'s Reading List" '
         f'"{mp3_path}"')
     import soundfile as sf
-    duration = sf.info("narration.wav").duration + 8
+    duration = sf.info("narration.wav").duration + sf.info(CHIME).duration + 5
     os.remove("narration.wav")
 
     summary = " ".join(p for p, h in paragraphs[1:4] if not h)[:400]
