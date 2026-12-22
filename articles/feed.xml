@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Tue, 22 Dec 2026 12:38:31 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 16:58:06 +0000</lastBuildDate>
+    <item>
+      <title>AI's stealth drag</title>
+      <pubDate>Tue, 22 Dec 2026 16:58:06 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-22-1658-ai-s-stealth-drag.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-22-1658-ai-s-stealth-drag.mp3" length="2816168" type="audio/mpeg" />
+      <itunes:title>AI's stealth drag</itunes:title>
+      <itunes:duration>351</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: The year in charts</title>
       <pubDate>Tue, 22 Dec 2026 12:38:31 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1228-nvidia-living-in-a-material-whirl.mp3" length="4200890" type="audio/mpeg" />
       <itunes:title>Nvidia living in a "material" whirl</itunes:title>
       <itunes:duration>525</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>More GM, less PE: Inside the battle for Cadillac</title>
-      <pubDate>Thu, 10 Dec 2026 11:01:28 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1101-more-gm-less-pe-inside-the-battle-for-cadillac.mp3</guid>
-      <description>Zak and Toto sent up the Bat-Signal. The FIA have answered. “I think TWG, with all that you read, isn’t great for the sport. I feel a bit sympathetic for GM.” Zak Brown</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1101-more-gm-less-pe-inside-the-battle-for-cadillac.mp3" length="4184583" type="audio/mpeg" />
-      <itunes:title>More GM, less PE: Inside the battle for Cadillac</itunes:title>
-      <itunes:duration>522</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
