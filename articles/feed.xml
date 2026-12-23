@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 23 Dec 2026 12:28:11 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 13:08:39 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: “I used to use Google. Now I use A.I.”</title>
+      <pubDate>Wed, 23 Dec 2026 13:08:39 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-23-1308-dealbook-i-used-to-use-google-now-i-use-a-i.mp3</guid>
+      <description>Business leaders share their A.I. dos and don’ts. Good morning. Andrew here. We write about artificial intelligence virtually every day, usually through the prism of policy and business implications. Sarah Kessler has also been interviewing C.E.O.s for a feature on how they use the technology on the job, a bit of news you can use. This morning, we’ve pulled together some of their unique and practi</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-23-1308-dealbook-i-used-to-use-google-now-i-use-a-i.mp3" length="4498513" type="audio/mpeg" />
+      <itunes:title>DealBook: “I used to use Google. Now I use A.I.”</itunes:title>
+      <itunes:duration>562</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Permitting's winners and losers</title>
       <pubDate>Wed, 23 Dec 2026 12:28:11 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1658-mixed-inflation-signals.mp3" length="4014638" type="audio/mpeg" />
       <itunes:title>Mixed inflation signals</itunes:title>
       <itunes:duration>501</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: Warsh’s dilemma</title>
-      <pubDate>Thu, 10 Dec 2026 13:01:55 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1301-dealbook-warsh-s-dilemma.mp3</guid>
-      <description>Also, Nvidia’s risky business.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1301-dealbook-warsh-s-dilemma.mp3" length="6878133" type="audio/mpeg" />
-      <itunes:title>DealBook: Warsh’s dilemma</itunes:title>
-      <itunes:duration>859</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
