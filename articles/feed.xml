@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 23 Dec 2026 16:58:07 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 17:35:51 +0000</lastBuildDate>
+    <item>
+      <title>Wild details from team/driver report cards</title>
+      <pubDate>Wed, 23 Dec 2026 17:35:51 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-23-1735-wild-details-from-team-driver-report-cards.mp3</guid>
+      <description>Plus: The most thankless job in motorsports. Welcome back to Prime Tire, where we’d just like to get ahead of the debates and declare: Yes, Formula 1 is a Christmas sport. It has red and green lights, men in red-and-white fire suits and millions of Ferrari fans who wake up convinced this is finally the year, then unwrap another pair of socks. "Die Hard" ... not a Christmas movie, though.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-23-1735-wild-details-from-team-driver-report-cards.mp3" length="4822017" type="audio/mpeg" />
+      <itunes:title>Wild details from team/driver report cards</itunes:title>
+      <itunes:duration>602</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Steady as she goes</title>
       <pubDate>Wed, 23 Dec 2026 16:58:07 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1304-dealbook-nvidia-vs-the-neoclouds.mp3" length="7073209" type="audio/mpeg" />
       <itunes:title>DealBook: Nvidia vs the neoclouds?</itunes:title>
       <itunes:duration>884</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>AI's center may not hold</title>
-      <pubDate>Fri, 11 Dec 2026 12:28:18 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1228-ai-s-center-may-not-hold.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1228-ai-s-center-may-not-hold.mp3" length="3800559" type="audio/mpeg" />
-      <itunes:title>AI's center may not hold</itunes:title>
-      <itunes:duration>474</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
