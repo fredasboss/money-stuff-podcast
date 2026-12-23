@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Tue, 22 Dec 2026 16:58:06 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:28:11 +0000</lastBuildDate>
+    <item>
+      <title>Permitting's winners and losers</title>
+      <pubDate>Wed, 23 Dec 2026 12:28:11 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-23-1228-permitting-s-winners-and-losers.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-23-1228-permitting-s-winners-and-losers.mp3" length="3447478" type="audio/mpeg" />
+      <itunes:title>Permitting's winners and losers</itunes:title>
+      <itunes:duration>430</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>AI's stealth drag</title>
       <pubDate>Tue, 22 Dec 2026 16:58:06 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1301-dealbook-warsh-s-dilemma.mp3" length="6878133" type="audio/mpeg" />
       <itunes:title>DealBook: Warsh’s dilemma</itunes:title>
       <itunes:duration>859</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Nvidia living in a "material" whirl</title>
-      <pubDate>Thu, 10 Dec 2026 12:28:09 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1228-nvidia-living-in-a-material-whirl.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1228-nvidia-living-in-a-material-whirl.mp3" length="4200890" type="audio/mpeg" />
-      <itunes:title>Nvidia living in a "material" whirl</itunes:title>
-      <itunes:duration>525</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
