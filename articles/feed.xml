@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 23 Dec 2026 13:08:39 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 16:58:07 +0000</lastBuildDate>
+    <item>
+      <title>Steady as she goes</title>
+      <pubDate>Wed, 23 Dec 2026 16:58:07 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-23-1658-steady-as-she-goes.mp3</guid>
+      <description />
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-23-1658-steady-as-she-goes.mp3" length="3389289" type="audio/mpeg" />
+      <itunes:title>Steady as she goes</itunes:title>
+      <itunes:duration>423</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: “I used to use Google. Now I use A.I.”</title>
       <pubDate>Wed, 23 Dec 2026 13:08:39 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1228-ai-s-center-may-not-hold.mp3" length="3800559" type="audio/mpeg" />
       <itunes:title>AI's center may not hold</itunes:title>
       <itunes:duration>474</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>Mixed inflation signals</title>
-      <pubDate>Thu, 10 Dec 2026 16:58:18 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1658-mixed-inflation-signals.mp3</guid>
-      <description />
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-10-1658-mixed-inflation-signals.mp3" length="4014638" type="audio/mpeg" />
-      <itunes:title>Mixed inflation signals</itunes:title>
-      <itunes:duration>501</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
