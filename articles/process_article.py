@@ -781,25 +781,69 @@ def letters_to_spell(p: str):
     return found
 
 
+# Names the voice gets wrong, in its own phonetic alphabet. Matched exactly as capitalized here.
+NAMES = {
+    # Israel and the Middle East
+    "Hamas": "həmˈɑːs", "Ben Gvir": "bˈɛn ɡvˈɪɹ", "Ben-Gvir": "bˈɛn ɡvˈɪɹ", "Itamar": "ˈiːtəmˌɑːɹ",
+    "Eisenkot": "ˈaɪzənkˌoʊt", "Gadi": "ɡˈɑːdi", "Bibi": "bˈiːbi", "Knesset": "kənˈɛsɛt", "Likud": "lɪkˈuːd",
+    "Hezbollah": "hˌɛzbəlˈɑː", "Hizballah": "hˌɛzbəlˈɑː", "Houthi": "hˈuːθi", "Houthis": "hˈuːθiz",
+    "Smotrich": "smˈoʊtɹɪtʃ", "Bezalel": "bˈɛtsəlˌɛl", "Lapid": "lɑːpˈiːd", "Yair": "jɑːˈɪɹ", "Golan": "ɡoʊlˈɑːn",
+    "Yoav Gallant": "jˈoʊɑːv ɡəlˈɑːnt", "Haredi": "hɑːɹˈeɪdi", "Haredim": "hɑːɹeɪdˈiːm", "Haaretz": "hɑːˈɑːɹɛts",
+    "Ayalon": "ˌɑːjɑːlˈoʊn", "Haifa": "hˈaɪfə", "Negev": "nˈɛɡɛv", "Shas": "ʃˈɑːs", "Tibi": "tˈiːbi",
+    "Mansour": "mænsˈʊɹ", "Abbas": "əbˈɑːs", "Khamenei": "hˌɑːmənˈeɪ", "Rafah": "ɹˈɑːfə",
+    "Khan Younis": "kˈɑːn jˈuːnɪs", "Ramallah": "ɹəmˈɑːlə", "Sinwar": "sɪnwˈɑːɹ", "Kiryat": "kˈɪɹjɑːt",
+    "Yitzhak": "jˈɪtsɑːk", "Rabin": "ɹɑːbˈiːn", "Amit Segal": "ɑːmˈiːt sˈɛɡəl", "Nadav": "nɑːdˈɑːv", "Eyal": "ɛjˈɑːl",
+    "Barak": "bəɹˈɑːk", "Ravid": "ɹɑːvˈiːd", "Zini": "zˈiːni", "Katif": "kɑːtˈiːf", "Basij": "bɑːsˈiːdʒ",
+    "Ariel Sharon": "ˈɑːɹiəl ʃəɹˈoʊn", "Shabbat": "ʃəbˈɑːt", "Iran": "ɪɹˈɑːn", "Iranian": "ɪɹˈɑːniən",
+    "Iranians": "ɪɹˈɑːniənz", "Hormuz": "hɔːɹmˈuːz", "Qatar": "kətˈɑːɹ", "Kulanu": "kuːlˈɑːnuː",
+    # the Supreme Court
+    "Kagan": "kˈeɪɡən", "Elena Kagan": "ᵻlˈeɪnə kˈeɪɡən", "Sotomayor": "sˌoʊtoʊmaɪˈɔːɹ", "Alito": "əlˈiːɾoʊ",
+    "Gorsuch": "ɡˈɔːɹsətʃ", "Ketanji": "kətˈɑːndʒi", "Coney": "kˈoʊni", "Vladeck": "vlˈædɛk",
+    "SCOTUSblog": "skˈoʊɾəsblˌɑːɡ", "certiorari": "sˌɜːʃiəɹˈɑːɹi",
+    # sports and business
+    "Koepka": "kˈɛpkə", "Thorbjornsen": "θˈɔːɹbjɔːɹnsən", "Verstappen": "vɚstˈæpən", "Leclerc": "ləklˈɛɹ",
+    "Vasseur": "væsˈɜː", "Piastri": "piˈæstɹi", "Sainz": "sˈaɪnz", "Xi Jinping": "ʃˈiː dʒˈɪnpˈɪŋ", "Huawei": "wˈɑːweɪ",
+}
+NAME_TOKEN = re.compile(r"(?<![\w-])(" + "|".join(sorted((re.escape(n).replace("\\ ", r"\s+") for n in NAMES), key=len, reverse=True))
+                        + r")(['’]s)?(?![\w])")
+
+
+def spell_out(word: str, plural: str) -> str:
+    """'DOJ' -> 'dˌiː ˌoʊ dʒˈeɪ': one clear letter at a time, stress mark right before the vowel, last letter strongest."""
+    out = []
+    for n, c in enumerate(word):
+        mark = "ˈ" if n == len(word) - 1 else "ˌ"
+        out.append(re.sub(r"([aeiouɑɛɪʊʌəɔ])", mark + r"\1", LETTERS[c], count=1))
+    return " ".join(out) + (("ɪz" if word[-1] in "SXCZ" and word[-1] != "C" else "z") if plural else "")
+
+
 def to_phonemes(p: str, phonemize):
-    """Phonemes for a paragraph, with the abbreviations spelled out; None when nothing needs spelling."""
-    hits = letters_to_spell(p)
+    """Phonemes for a paragraph, with abbreviations spelled out and hard names given; None when nothing needs it."""
+    hits = [(m.start(), m.end(), spell_out(m.group(1), m.group(2))) for m in letters_to_spell(p)]
+    for m in NAME_TOKEN.finditer(p):
+        if any(a < m.end() and m.start() < b for a, b, _ in hits):
+            continue
+        ph = NAMES[re.sub(r"\s+", " ", m.group(1))]
+        if m.group(2):
+            ph += "ɪz" if ph[-1] in "szʃʒ" else "s" if ph[-1] in "ptkf" else "z"
+        hits.append((m.start(), m.end(), ph))
     if not hits:
         return None
     parts, pos = [], 0
-    for m in hits:
-        if p[pos:m.start()].strip():
-            parts.append(phonemize(p[pos:m.start()]).strip())
-        letters = [LETTERS[c] for c in m.group(1)]
-        spelled = "".join("ˌ" + l for l in letters[:-1]) + "ˈ" + letters[-1]
-        if m.group(2):
-            spelled += "z"
-        parts.append(spelled)
-        pos = m.end()
+    def add(text):
+        ph = phonemize(text).strip()
+        if ph[:1] in tuple(".,;:!?)”") and parts:      # keep punctuation attached to the word before it
+            parts[-1] += ph
+        elif ph:
+            parts.append(ph)
+    for a, b, ph in sorted(hits):
+        if p[pos:a].strip():
+            add(p[pos:a])
+        parts.append(ph)
+        pos = b
     if p[pos:].strip():
-        tail = phonemize(p[pos:]).strip()
-        parts.append(tail) if tail[:1] not in ".,;:!?" or not parts else parts.__setitem__(-1, parts[-1] + tail)
-    return " ".join(x for x in parts if x)
+        add(p[pos:])
+    return re.sub(r"([(“])\s+", r"\1", " ".join(parts))
 
 
 # Soft two-note chime (with a little silence around it) before every episode, so it's clear a new one is
