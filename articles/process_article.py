@@ -279,6 +279,11 @@ def clean_substack(text: str) -> str:
     """Raw-text junk in Substack emails, mostly in hand-forwarded copies."""
     # "Forwarded this email? Subscribe here" ... title, subtitle, author, date, buttons ... "READ IN APP"
     text = re.sub(r"(?is)Forwarded this email\?\s*Subscribe here.{0,6000}?READ IN APP[^\n]*", "\n\n", text, count=1)
+    # footnotes collected at the end ("1", then the note), when the text has matching marks (".¹")
+    if re.search(r"\S\u00b9|\[1\]", text):
+        f = [x for x in re.finditer(r"(?m)^[ \t]*(?:1|\u00b9|\[1\])[ \t]*$", text) if x.start() > len(text) * 0.5]
+        if f:
+            text = text[:f[-1].start()]
     # copyright line and mailing address at the very end
     m = list(re.finditer(r"(?m)^[ \t]*©?[ \t]*20\d\d[ \t]+[A-Z][\w.'’& -]{2,45}(?:<[^\n]*)?$", text))
     if m and re.search(r"unsubscribe", text[m[-1].start():], re.I) and m[-1].start() > len(text) * 0.5:
@@ -529,6 +534,19 @@ def drop_donation_appeal(paras):
     return paras[:start] + paras[end:]
 
 
+SIGN_OFF = re.compile(r"^(thank you|thanks),? (as (ever|always)|(so much )?for (reading|subscribing|your (continu(ing|ed) )?support))\b|"
+                      r"^(we|i)['’](ll|m) be back\b|help (us )?spread the word|please feel free to e-?mail (me|us)\b|"
+                      r"^(until (then|next time|tomorrow|next week)|see you (tomorrow|next week|soon|on (mon|tues|wednes|thurs|fri|satur|sun)day))\b", re.I)
+
+
+def drop_sign_off(paras):
+    """Closing pleasantries: 'Thank you, as ever ... help spread the word' / 'We'll be back Thursday ...'."""
+    end = len(paras)
+    while end > max(3, len(paras) - 5) and len(paras[end - 1][0]) < 500 and SIGN_OFF.search(paras[end - 1][0]):
+        end -= 1
+    return paras[:end]
+
+
 def drop_junk(paras):
     paras = [(p, h) for p, h in paras if not (len(p) < 400 and SUBSTACK_PITCH.search(p))]
     paras = [(p, h) for p, h in paras if not (len(p) < 300 and PAREN_CREDIT.search(p.rstrip(".") if h else p))]
@@ -560,7 +578,7 @@ def drop_junk(paras):
         if (CREDIT.search(p) and len(p) < 250) or (NOISE.search(p) and len(p) < 200):
             continue
         out.append((p, h))
-    return out
+    return drop_sign_off(out)
 
 
 def tidy_title(subject: str) -> str:
