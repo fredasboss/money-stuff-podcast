@@ -835,9 +835,31 @@ def spell_out(word: str, plural: str) -> str:
     return " ".join(out) + (("ɪz" if word[-1] in "SXCZ" and word[-1] != "C" else "z") if plural else "")
 
 
+# New York Times style: "I.P.O.s", "C.E.O.", "A.I.'s", "M.&A.", and also "S&P", "R&D"
+DOTTED = re.compile(r"(?<![\w.&])((?:[A-Z]\.){2,}|[A-Z]\.?&[A-Z]\b\.?)(s\b|['’]s\b)?")
+SENTENCE_START = re.compile(r"[”\"’)]*(?:\s*$|\s+[“\"]?(?:The|A|An|But|And|It|Its|In|He|She|They|We|I|If|When|While|For|On|At|As|To|"
+                            r"That|This|These|Those|There|His|Her|Their|Our|My|Not|No|Now|Yet|So|What|Who|How|Why|Some|Many|"
+                            r"Most|One|After|Before|Since|With|By|Still|Then|Also|Even|Such|Or|You)\b)")
+
+
+def dotted_hits(p: str):
+    for m in DOTTED.finditer(p):
+        word, plural = m.group(1), m.group(2)
+        if "&" in word:
+            a, b = re.findall(r"[A-Z]", word)
+            ph = spell_out(a, "").replace("ˈ", "ˌ") + " ænd " + spell_out(b, plural)
+        else:
+            ph = spell_out(word.replace(".", ""), plural)
+        # "... in the U.S. The Fed ...": that last period also ends the sentence
+        if not plural and word.endswith(".") and SENTENCE_START.match(p, m.end()):
+            ph += "."
+        yield m.start(), m.end(), ph
+
+
 def to_phonemes(p: str, phonemize):
     """Phonemes for a paragraph, with abbreviations spelled out and hard names given; None when nothing needs it."""
     hits = [(m.start(), m.end(), spell_out(m.group(1), m.group(2))) for m in letters_to_spell(p)]
+    hits += [h for h in dotted_hits(p) if not any(a < h[1] and h[0] < b for a, b, _ in hits)]
     for m in NAME_TOKEN.finditer(p):
         if any(a < m.end() and m.start() < b for a, b, _ in hits):
             continue
