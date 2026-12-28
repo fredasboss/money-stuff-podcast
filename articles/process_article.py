@@ -799,7 +799,7 @@ NAMES = {
     # the Supreme Court
     "Kagan": "kˈeɪɡən", "Elena Kagan": "ᵻlˈeɪnə kˈeɪɡən", "Sotomayor": "sˌoʊtoʊmaɪˈɔːɹ", "Alito": "əlˈiːɾoʊ",
     "Gorsuch": "ɡˈɔːɹsətʃ", "Ketanji": "kətˈɑːndʒi", "Coney": "kˈoʊni", "Vladeck": "vlˈædɛk",
-    "SCOTUSblog": "skˈoʊɾəsblˌɑːɡ", "certiorari": "sˌɜːʃiəɹˈɑːɹi",
+    "SCOTUSblog": "skˈoʊtəsblˌɑːɡ", "SCOTUS": "skˈoʊtəs", "POTUS": "pˈoʊtəs", "certiorari": "sˌɜːʃiəɹˈɑːɹi",
     # sports and business
     "Koepka": "kˈɛpkə", "Thorbjornsen": "θˈɔːɹbjɔːɹnsən", "Verstappen": "vɚstˈæpən", "Leclerc": "ləklˈɛɹ",
     "Vasseur": "væsˈɜː", "Piastri": "piˈæstɹi", "Sainz": "sˈaɪnz", "Xi Jinping": "ʃˈiː dʒˈɪnpˈɪŋ", "Huawei": "wˈɑːweɪ",
