@@ -817,9 +817,9 @@ NAMES = {
     "Koepka": "kˈɛpkə", "Thorbjornsen": "θˈɔːɹbjɔːɹnsən", "Verstappen": "vɚstˈæpən", "Leclerc": "ləklˈɛɹ",
     "Vasseur": "væsˈɜː", "Piastri": "piˈæstɹi", "Sainz": "sˈaɪnz", "Xi Jinping": "ʃˈiː dʒˈɪnpˈɪŋ", "Huawei": "wˈɑːweɪ",
     # golf
-    "McIlroy": "mˈækəlɹˌɔɪ", "Schauffele": "ʃˈɔːfəli", "Åberg": "ˈoʊbɜːɡ", "Aberg": "ˈoʊbɜːɡ", "Hideki": "hᵻdˈɛki",
+    "McIlroy": "mˈækəlɹˌɔɪ", "Schauffele": "ʃˈɔːfəlˌeɪ", "Ludvig": "lˈuːdvɪɡ", "Aldrich Potgieter": "ˈɔːldɹɪk pˈɑːtɡiːtɚ", "Åberg": "ˈoʊbɜːɡ", "Aberg": "ˈoʊbɜːɡ", "Hideki": "hᵻdˈɛki",
     "Matsuyama": "mˌɑːtsuːjˈɑːmə", "DeChambeau": "dᵻʃˈæmboʊ", "Joaquin": "wɑːkˈiːn", "Joaquín": "wɑːkˈiːn",
-    "Sahith": "sˈɑːhɪθ", "Theegala": "ðeɪɡˈɑːlə", "Séamus": "ʃˈeɪməs", "Seamus": "ʃˈeɪməs", "Padraig": "pˈɔːdɹɪɡ", "Pádraig": "pˈɔːdɹɪɡ",
+    "Sahith": "sˈɑːhɪθ", "Theegala": "θiːɡˈɑːlə", "Séamus": "ʃˈeɪməs", "Seamus": "ʃˈeɪməs", "Padraig": "pˈɔːdɹɪɡ", "Pádraig": "pˈɔːdɹɪɡ",
     "Sungjae": "sˈʌŋdʒeɪ", "Finau": "fiːnˈaʊ", "Bhatia": "bˈɑːtiə", "Højgaard": "hˈɔɪɡɑːɹd", "Hojgaard": "hˈɔɪɡɑːɹd",
     "Detry": "dᵻtɹˈiː", "Thitikul": "tˈiːtikˌuːn", "Oosthuizen": "ˈuːsthˌeɪzən", "Charl": "ʃˈɑːɹl",
     "Bezuidenhout": "bəzˈeɪdənhˌoʊt", "Potgieter": "pˈɑːtɡiːtɚ", "Doral": "dəɹˈæl", "Lytham": "lˈɪðəm",
