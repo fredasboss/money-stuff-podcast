@@ -617,7 +617,7 @@ STATES_POSTAL = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkans
 # abbreviations that are said as words, which the voice already gets right
 SAID_AS_WORDS = set("""NASA NATO OPEC SPAC SPACS FIFA UNICEF NAFTA LIBOR SOFR COVID AIDS SWAT FOMO YOLO GIF JPEG
     NIMBY LASIK RAM ROM PIN CAPEX OPEX EBITDA ESOP ASAP NASCAR NAACP AWOL SARS ZIP ISIS IKEA LEGO SIM TED WASP
-    UEFA CONCACAF MAGA DOGE JAMA FINRA FAANG SAFE GASP WHOA AARP FIDE FEMA NASDAQ HORSE""".split())
+    UEFA CONCACAF MAGA DOGE JAMA FINRA FAANG SAFE GASP WHOA AARP FIDE FEMA NASDAQ HORSE LIV""".split())
 # ordinary words sometimes written in capitals for emphasis
 CAPS_WORDS = set("""A I AM AN AND ANY ARE AS AT BE BIG BUT BY CAN DID DO GO HAS HAD HE HER HIM HIS HOW IF IN IS IT
     ITS ME MY NO NOT NOW OF OFF OH OK ON ONE OR OUR OUT SO THE THEY THIS TO TOO TWO UP WAS WE WHAT WHY WIN
@@ -816,6 +816,14 @@ NAMES = {
     # sports and business
     "Koepka": "kˈɛpkə", "Thorbjornsen": "θˈɔːɹbjɔːɹnsən", "Verstappen": "vɚstˈæpən", "Leclerc": "ləklˈɛɹ",
     "Vasseur": "væsˈɜː", "Piastri": "piˈæstɹi", "Sainz": "sˈaɪnz", "Xi Jinping": "ʃˈiː dʒˈɪnpˈɪŋ", "Huawei": "wˈɑːweɪ",
+    # golf
+    "McIlroy": "mˈækəlɹˌɔɪ", "Schauffele": "ʃˈɔːfəli", "Åberg": "ˈoʊbɜːɡ", "Aberg": "ˈoʊbɜːɡ", "Hideki": "hᵻdˈɛki",
+    "Matsuyama": "mˌɑːtsuːjˈɑːmə", "DeChambeau": "dᵻʃˈæmboʊ", "Joaquin": "wɑːkˈiːn", "Joaquín": "wɑːkˈiːn",
+    "Sahith": "səhˈiːθ", "Séamus": "ʃˈeɪməs", "Seamus": "ʃˈeɪməs", "Padraig": "pˈɔːdɹɪɡ", "Pádraig": "pˈɔːdɹɪɡ",
+    "Sungjae": "sˈʌŋdʒeɪ", "Finau": "fiːnˈaʊ", "Bhatia": "bˈɑːtiə", "Højgaard": "hˈɔɪɡɑːɹd", "Hojgaard": "hˈɔɪɡɑːɹd",
+    "Detry": "dᵻtɹˈiː", "Thitikul": "tˈiːtikˌuːn", "Oosthuizen": "wˈɛsthˌeɪzən", "Charl": "ʃˈɑːɹl",
+    "Bezuidenhout": "bəzˈeɪdənhˌoʊt", "Potgieter": "pˈɑːtɡiːtɚ", "Doral": "dəɹˈæl", "Lytham": "lˈɪðəm",
+    "LIV": "lˈɪv", "SoFi": "sˈoʊfaɪ",
 }
 NAME_TOKEN = re.compile(r"(?<![\w-])(" + "|".join(sorted((re.escape(n).replace("\\ ", r"\s+") for n in NAMES), key=len, reverse=True))
                         + r")(['’]s)?(?![\w])")
