@@ -1,0 +1,34 @@
+name: Clean Up Storage
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Skip if an episode is being made
+        id: busy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          N=0
+          for S in in_progress queued pending; do
+            C=$(curl -fsS -H "Authorization: Bearer $GITHUB_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs?status=$S&per_page=50" \
+              | python3 -c "import json,sys;print(sum(r['name'].startswith('Generate') for r in json.load(sys.stdin)['workflow_runs']))")
+            N=$((N + C))
+          done
+          echo "Episodes being made: $N"
+          echo "count=$N" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.busy.outputs.count == '0'
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Strip old episodes from the history
+        if: steps.busy.outputs.count == '0'
+        run: |
+          pip install git-filter-repo
+          bash articles/clean_storage.sh main 300

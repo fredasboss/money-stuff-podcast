@@ -30,6 +30,7 @@ BASE_URL = f"https://{GITHUB_USERNAME}.github.io/{GITHUB_REPO}/articles"
 VOICE = os.environ.get("KOKORO_VOICE", "af_heart")
 SPEED = float(os.environ.get("KOKORO_SPEED", "1.0"))
 KEEP = int(os.environ.get("KEEP_EPISODES", "60"))
+MAX_AUDIO_MB = int(os.environ.get("MAX_AUDIO_MB", "350"))   # GitHub Pages allows 1 GB for the whole site
 MODEL_DIR = os.environ.get("KOKORO_MODEL_DIR", "models")
 MAX_CHARS = 120_000  # roughly 2 hours of audio
 
@@ -892,12 +893,53 @@ def add_to_feed(title, summary, filename, size, duration_s, when):
             os.remove(old_file)
         channel.remove(old)
 
+    # ... and no more than MAX_AUDIO_MB of audio in total (newest 15 always kept)
+    size_of = lambda i: int(i.find("enclosure").get("length") or 0)
+    items = channel.findall("item")
+    while len(items) > 15 and sum(map(size_of, items)) > MAX_AUDIO_MB * 1_000_000:
+        old = items.pop()
+        old_file = os.path.join(AUDIO_DIR, old.find("enclosure").get("url").rsplit("/", 1)[-1])
+        if os.path.exists(old_file):
+            os.remove(old_file)
+        channel.remove(old)
+
     ET.indent(tree, space="  ")
     tree.write(FEED_FILE, encoding="unicode", xml_declaration=True)
     print(f"Feed updated: {title}")
 
 
 # --------------------------------------------------------------------------
+
+PAYWALL = re.compile(
+    r"(?:keep|continue) reading with a \d+[- ]day free trial"
+    r"|continue reading this (?:post|issue|article|story) (?:for free|in the substack app)"
+    r"|claim my free post|purchase a paid subscription"
+    r"|\bthis (?:post|issue|edition|article|episode|thread|content|newsletter) is (?:only )?(?:for|available to|visible to|reserved for) "
+    r"(?:our |my )?(?:paid|paying|premium|founding)\b"
+    r"|the rest of (?:this|today['’]s) .{0,40}\b(?:is|are) (?:only )?(?:for|available to|behind).{0,30}\b(?:paid|paying|premium|paywall)"
+    r"|(?:subscribe|upgrade)\b.{0,80}\bto (?:keep|continue) reading"
+    r"|to (?:keep|continue) reading,? .{0,40}\b(?:subscribe|upgrade|become)"
+    r"|(?:subscribe|upgrade)\b.{0,60}\bto (?:read|unlock|access|get) the (?:full|rest|entire|whole)\b"
+    r"|(?:read|unlock|access) the (?:full|rest|entire).{0,60}\b(?:subscribe|upgrade|paid subscri)"
+    r"|(?:you['’]re|you are) (?:reading|on) (?:a |the )?free (?:preview|version)"
+    r"|this is a (?:free )?preview of"
+    r"|not paid subscribers, the next free (?:installment|issue)", re.I | re.S)
+TEASER = re.compile(r"read (?:the )?(?:full|complete|whole|entire) (?:article|story|post|piece|newsletter)", re.I)
+
+
+def is_preview(body: str) -> bool:
+    """True for emails that hold only the opening of a subscriber-only piece.
+    The paywall notice comes where the text stops, so it only counts in the last 40% of the email
+    (or anywhere in a very short one). An article that merely mentions paid subscribers is kept."""
+    flat = re.sub(r"https?://\S+|<[^>\n]*>", " ", body)
+    flat = re.sub(r"[\u00ad\u034f\u200b-\u200f\u2060\ufeff]", "", flat)
+    flat = re.sub(r"\s+", " ", flat).strip()
+    words = len(flat.split())
+    start = 0 if words < 250 else int(len(flat) * 0.6)
+    if PAYWALL.search(flat, start):
+        return True
+    return words < 200 and bool(TEASER.search(flat))
+
 
 def main():
     payload = json.loads(os.environ["ARTICLE_PAYLOAD"])
@@ -933,6 +975,10 @@ def main():
 
     if re.search(r"\b(connections puzzle|crossword|play our|re-send)\b", subject, re.I):
         print(f"Skipping promotional email: {subject}")
+        sys.exit(0)
+
+    if is_preview(body):
+        print(f"Skipping subscriber-only preview: {subject}")
         sys.exit(0)
 
     paragraphs = to_paragraphs(body)
