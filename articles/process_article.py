@@ -301,6 +301,7 @@ def to_paragraphs(text: str):
     text = re.sub(r"(?is)^[ \t]*puzzle of the day[ \t]*\n.{0,1500}?(?:try|play) the (?:newest|latest|new) puzzle here[^\n]*\n(?:\s*\.[ \t]*\n)?",
                   "", text, flags=re.M)
     text = re.sub(r"(The\s+New\s+York\s+Times)[ \t]*\n(?=[^\n])", r"\1\n\n", text)   # credit glued to next headline
+    text = re.sub(r"[ \t]*\[\s*\]", "", text)                                   # "[ ]" left where a link was
     text = drop_captions(text)
     text = drop_widgets(text)
     text = re.sub(r"\*([^*\n]{0,59}[A-Za-z0-9])\*(?=[A-Za-z0-9])", r"*\1* ", text)      # "*The Athletic*this" -> spaced
@@ -472,7 +473,39 @@ def drop_game_promos(p: str) -> str:
     return re.sub(r"\s{2,}", " ", GAME_PROMO.sub(repl, p)).strip()
 
 
+# --- Substack newsletters ---------------------------------------------------
+SUBSTACK_PITCH = re.compile(r"(view this post on the web|reader-supported publication|becom(e|ing) a (free or )?paid subscriber|"
+                            r"subscribe for free to receive|upgrade to paid|this post is (public|free) so feel free to share|"
+                            r"^(english )?(editor|translator|translation|translated by)\s*:)", re.I)
+# "... in Jerusalem, December 21, 2026. (Yonatan Sindel/Flash90)" / "(JDVance/X)"
+PAREN_CREDIT = re.compile(r"\([A-Z][\w.'’ -]{1,50}/ ?[A-Z][\w.'’ -]{0,40}\)\.?$")
+DONATE = re.compile(r"^(donate (today|now|here)|click (here )?to donate|make a donation|support (the )?campaign)\b", re.I)
+DONATE_LEGAL = re.compile(r"(501\(c\)\(3\)|donations? (is|are) tax[- ]deductible|fundraising campaign is)", re.I)
+
+
+def drop_donation_appeal(paras):
+    """A sponsored fundraising appeal: a run of short paragraphs ending in 'DONATE TODAY: ...'.
+    Removes the donate line, the legal note, and the short paragraphs leading up to it. Stops at the
+    last full-length paragraph of the article, a heading, or 40 paragraphs."""
+    texts = [p for p, h in paras]
+    at = next((i for i, p in enumerate(texts) if DONATE.search(p)), None)
+    if at is None or not any(DONATE_LEGAL.search(p) for p in texts[at:at + 3]):
+        return paras
+    start = at
+    while start > 0 and at - start < 40 and len(texts[start - 1]) < 330 and not paras[start - 1][1]:
+        start -= 1
+    end = at + 1
+    while end < len(texts) and DONATE_LEGAL.search(texts[end]):
+        end += 1
+    if start == 0:                 # never throw away a whole article
+        start = at
+    return paras[:start] + paras[end:]
+
+
 def drop_junk(paras):
+    paras = [(p, h) for p, h in paras if not (len(p) < 400 and SUBSTACK_PITCH.search(p))]
+    paras = [(p, h) for p, h in paras if not (len(p) < 300 and PAREN_CREDIT.search(p.rstrip(".") if h else p))]
+    paras = drop_donation_appeal(paras)
     paras = drop_repeated_labels(paras)
     paras = [(drop_game_promos(p), h) for p, h in paras]
     paras = [(p, h) for p, h in paras if p and not re.fullmatch(r"(also|and|plus)[:,.]?", p, re.I)]
