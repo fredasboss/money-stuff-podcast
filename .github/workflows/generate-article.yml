@@ -5,9 +5,6 @@ on:
 permissions:
   pages: write
   contents: write
-concurrency:
-  group: article-episodes
-  cancel-in-progress: false
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -52,23 +49,13 @@ jobs:
         run: python articles/process_article.py
 
       - name: Publish
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A articles/
-          if git diff --cached --quiet; then echo "No new episode (email skipped)"; exit 0; fi
-          git commit -m "Add article episode"
-          # The Money Stuff workflow may have pushed in the meantime; retry a few times
-          for i in 1 2 3 4 5; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
-            sleep 10
-          done
-          exit 1
+        run: bash articles/publish_episode.sh
       - name: Make sure the new episode is live (rebuild if needed)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           FEED_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/articles/feed.xml"
+          if [ ! -f episode.json ]; then echo "Email skipped; nothing to check"; exit 0; fi
           bash articles/ensure_feed_live.sh articles/feed.xml "$FEED_URL"
       - name: Tell Overcast to check the feed now
         continue-on-error: true

@@ -29,7 +29,7 @@ BASE_URL = f"https://{GITHUB_USERNAME}.github.io/{GITHUB_REPO}/articles"
 
 VOICE = os.environ.get("KOKORO_VOICE", "af_heart")
 SPEED = float(os.environ.get("KOKORO_SPEED", "1.0"))
-KEEP = int(os.environ.get("KEEP_EPISODES", "40"))
+KEEP = int(os.environ.get("KEEP_EPISODES", "60"))
 MODEL_DIR = os.environ.get("KOKORO_MODEL_DIR", "models")
 MAX_CHARS = 120_000  # roughly 2 hours of audio
 
@@ -964,8 +964,20 @@ def main():
     os.remove("narration.wav")
 
     summary = " ".join(p for p, h in paragraphs[1:4] if not h)[:400]
-    add_to_feed(subject, summary, filename, os.path.getsize(mp3_path), duration, when)
+    # publish_episode.sh adds this to the newest feed when it is ready to publish
+    with open("episode.json", "w", encoding="utf-8") as fh:
+        json.dump({"title": subject, "summary": summary, "filename": filename, "size": os.path.getsize(mp3_path),
+                   "duration": duration, "when": when.isoformat()}, fh)
+
+
+def add_saved_episode(path):
+    with open(path, encoding="utf-8") as fh:
+        e = json.load(fh)
+    add_to_feed(e["title"], e["summary"], e["filename"], e["size"], e["duration"], datetime.fromisoformat(e["when"]))
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--add-to-feed":
+        add_saved_episode(sys.argv[2])
+    else:
+        main()
