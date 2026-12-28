@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Mon, 28 Dec 2026 12:13:48 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:28:26 +0000</lastBuildDate>
+    <item>
+      <title>273. Three Thoughts on the Dobbs Leak Investigation</title>
+      <pubDate>Mon, 28 Dec 2026 12:28:26 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-28-1228-273-three-thoughts-on-the-dobbs-leak-investigation.mp3</guid>
+      <description>There may be no crime to investigate and no privilege to assert, but the Court's fight with DOJ over the Dobbs leak is one the justices brought on themselves. 273. Three Thoughts on the Dobbs Leak Investigation There may be no crime to investigate and no clear privilege to assert, but the Supreme Court's fight with DOJ over the Dobbs leak is one the justices helped bring on themselves.</description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-28-1228-273-three-thoughts-on-the-dobbs-leak-investigation.mp3" length="12355530" type="audio/mpeg" />
+      <itunes:title>273. Three Thoughts on the Dobbs Leak Investigation</itunes:title>
+      <itunes:duration>1544</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>DealBook: The year in deals</title>
       <pubDate>Mon, 28 Dec 2026 12:13:48 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1658-finreg-fault-lines.mp3" length="3346089" type="audio/mpeg" />
       <itunes:title>Finreg fault lines</itunes:title>
       <itunes:duration>418</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>When markets lead the Fed…and when they don’t</title>
-      <pubDate>Fri, 11 Dec 2026 13:07:43 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1307-when-markets-lead-the-fed-and-when-they-don-t.mp3</guid>
-      <description>The Federal Reserve raised interest rates for the second time this year, in an effort to combat rising inflation. And to some extent, financial markets are helping them do just that, through a tightening of financial conditions, a way to measure how easy it is for households and business to access funding, shaped by a combination of interest rates, the stock market, housing and other factors. In a</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1307-when-markets-lead-the-fed-and-when-they-don-t.mp3" length="3103054" type="audio/mpeg" />
-      <itunes:title>When markets lead the Fed…and when they don’t</itunes:title>
-      <itunes:duration>387</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
