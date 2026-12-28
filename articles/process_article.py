@@ -819,9 +819,9 @@ NAMES = {
     # golf
     "McIlroy": "mˈækəlɹˌɔɪ", "Schauffele": "ʃˈɔːfəli", "Åberg": "ˈoʊbɜːɡ", "Aberg": "ˈoʊbɜːɡ", "Hideki": "hᵻdˈɛki",
     "Matsuyama": "mˌɑːtsuːjˈɑːmə", "DeChambeau": "dᵻʃˈæmboʊ", "Joaquin": "wɑːkˈiːn", "Joaquín": "wɑːkˈiːn",
-    "Sahith": "səhˈiːθ", "Séamus": "ʃˈeɪməs", "Seamus": "ʃˈeɪməs", "Padraig": "pˈɔːdɹɪɡ", "Pádraig": "pˈɔːdɹɪɡ",
+    "Sahith": "sˈɑːhɪθ", "Theegala": "ðeɪɡˈɑːlə", "Séamus": "ʃˈeɪməs", "Seamus": "ʃˈeɪməs", "Padraig": "pˈɔːdɹɪɡ", "Pádraig": "pˈɔːdɹɪɡ",
     "Sungjae": "sˈʌŋdʒeɪ", "Finau": "fiːnˈaʊ", "Bhatia": "bˈɑːtiə", "Højgaard": "hˈɔɪɡɑːɹd", "Hojgaard": "hˈɔɪɡɑːɹd",
-    "Detry": "dᵻtɹˈiː", "Thitikul": "tˈiːtikˌuːn", "Oosthuizen": "wˈɛsthˌeɪzən", "Charl": "ʃˈɑːɹl",
+    "Detry": "dᵻtɹˈiː", "Thitikul": "tˈiːtikˌuːn", "Oosthuizen": "ˈuːsthˌeɪzən", "Charl": "ʃˈɑːɹl",
     "Bezuidenhout": "bəzˈeɪdənhˌoʊt", "Potgieter": "pˈɑːtɡiːtɚ", "Doral": "dəɹˈæl", "Lytham": "lˈɪðəm",
     "LIV": "lˈɪv", "SoFi": "sˈoʊfaɪ",
 }
