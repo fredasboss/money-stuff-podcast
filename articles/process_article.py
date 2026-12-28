@@ -990,6 +990,8 @@ def main():
     os.remove("narration.wav")
 
     summary = " ".join(p for p, h in paragraphs[1:4] if not h)[:400]
+    if not os.environ.get("DEFER_FEED"):
+        add_to_feed(subject, summary, filename, os.path.getsize(mp3_path), duration, when)
     # publish_episode.sh adds this to the newest feed when it is ready to publish
     with open("episode.json", "w", encoding="utf-8") as fh:
         json.dump({"title": subject, "summary": summary, "filename": filename, "size": os.path.getsize(mp3_path),

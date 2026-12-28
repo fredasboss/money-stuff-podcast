@@ -46,6 +46,7 @@ jobs:
           GITHUB_REPO: ${{ github.event.repository.name }}
           KOKORO_MODEL_DIR: models
           KOKORO_VOICE: af_heart
+          DEFER_FEED: "1"
         run: python articles/process_article.py
 
       - name: Publish
