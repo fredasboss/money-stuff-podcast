@@ -279,11 +279,6 @@ def clean_substack(text: str) -> str:
     """Raw-text junk in Substack emails, mostly in hand-forwarded copies."""
     # "Forwarded this email? Subscribe here" ... title, subtitle, author, date, buttons ... "READ IN APP"
     text = re.sub(r"(?is)Forwarded this email\?\s*Subscribe here.{0,6000}?READ IN APP[^\n]*", "\n\n", text, count=1)
-    # footnotes collected at the end ("1", then the note), when the text has matching marks (".¹")
-    if re.search(r"\S\u00b9|\[1\]", text):
-        f = [x for x in re.finditer(r"(?m)^[ \t]*(?:1|\u00b9|\[1\])[ \t]*$", text) if x.start() > len(text) * 0.5]
-        if f:
-            text = text[:f[-1].start()]
     # copyright line and mailing address at the very end
     m = list(re.finditer(r"(?m)^[ \t]*©?[ \t]*20\d\d[ \t]+[A-Z][\w.'’& -]{2,45}(?:<[^\n]*)?$", text))
     if m and re.search(r"unsubscribe", text[m[-1].start():], re.I) and m[-1].start() > len(text) * 0.5:
@@ -1025,6 +1020,38 @@ def is_preview(body: str) -> bool:
     return words < 200 and bool(TEASER.search(flat))
 
 
+def split_footnotes(body: str):
+    """Hand-forwarded copies end with '1', the note, '2', the note ... Returns the body without them, and the notes."""
+    if not re.search(r"\S\u00b9|\S\[1\]", body):
+        return body, []
+    number = r"(?m)^[ \t]*(?:\[(\d{1,2})\]|(\d{1,2}))[ \t]*$"
+    marks = [(int(m.group(1) or m.group(2)), m.start(), m.end()) for m in re.finditer(number, body)]
+    starts = [k for k, (n, a, _) in enumerate(marks) if n == 1 and a > len(body) * 0.4]
+    if not starts:
+        return body, []
+    run, want = [], 1
+    for n, a, b in marks[starts[-1]:]:
+        if n == want:
+            run.append((n, a, b))
+            want += 1
+    stop = re.compile(r"(?im)^[ \t]*(?:you['’]re currently a|upgrade to paid|©|unsubscribe|share\b|\[?start your substack)")
+    end = stop.search(body, run[-1][2])
+    end = end.start() if end else len(body)
+    bounds = [a for _, a, _ in run[1:]] + [end]
+    notes = [(n, body[b:e].strip()) for (n, _, b), e in zip(run, bounds)]
+    return body[:run[0][1]] + "\n\n" + body[end:], [(n, t) for n, t in notes if t]
+
+
+def footnote_paragraphs(notes):
+    out = []
+    for n, text in notes:
+        paras = [p for p, _ in to_paragraphs(text)]
+        if paras:
+            out.append((f"Footnote {n}. {paras[0]}", False))
+            out += [(p, False) for p in paras[1:]]
+    return [("Footnotes.", True)] + out if out else []
+
+
 def main():
     payload = json.loads(os.environ["ARTICLE_PAYLOAD"])
     subject = tidy_title(payload.get("subject", ""))
@@ -1065,6 +1092,9 @@ def main():
         print(f"Skipping subscriber-only preview: {subject}")
         sys.exit(0)
 
+    body, notes = split_footnotes(body)
+    if payload.get("footnotes"):            # sent separately by the inbox watcher
+        notes = [(f.get("n"), f.get("text", "")) for f in payload["footnotes"]]
     paragraphs = to_paragraphs(body)
     if sum(len(p) for p, _ in paragraphs) < 200:
         # an empty or near-empty email (e.g. a duplicate forward): skip quietly, not an error
@@ -1085,6 +1115,8 @@ def main():
     squash = lambda x: re.sub(r"[\W_]+", "", x).lower()
     if paragraphs and squash(paragraphs[0][0]) == squash(subject):
         paragraphs = paragraphs[1:]
+
+    paragraphs += footnote_paragraphs(notes)
 
     total = 0
     trimmed = []

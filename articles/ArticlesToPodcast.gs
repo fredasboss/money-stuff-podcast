@@ -62,7 +62,10 @@ function checkForArticles() {
 
       let ok = false;
       try {
-        ok = sendArticleToGitHub_({ subject: msg.getSubject(), date: msg.getDate().toISOString(), text: text });
+        const payload = { subject: msg.getSubject(), date: msg.getDate().toISOString(), text: text };
+        const notes = footnotesFromHtml_(msg.getBody());
+        if (notes.length) payload.footnotes = notes;
+        ok = sendArticleToGitHub_(payload);
       } catch (e) {
         Logger.log('Error sending "' + msg.getSubject() + '": ' + e);
       }
@@ -93,6 +96,33 @@ function checkForArticles() {
     if (allHandled) thread.moveToArchive();
   });
 
+}
+
+// Substack leaves footnotes out of the plain-text copy of an email, so read them from the formatted one.
+function footnotesFromHtml_(html) {
+  const notes = [];
+  let total = 0;
+  try {
+    (html || '').split(/<div[^>]*class="footnote"[^>]*>/i).slice(1).forEach(function (part) {
+      const number = (part.match(/class="footnote-number"[^>]*>\s*(\d{1,3})/i) || [])[1];
+      const at = part.search(/class="footnote-content"/i);
+      if (!number || at === -1) return;
+      const rest = part.substring(part.indexOf('>', at) + 1);
+      const end = rest.indexOf('</div>');
+      const text = (end === -1 ? rest : rest.substring(0, end))
+        .replace(/<\/(p|li|blockquote)>|<br[^>]*>/gi, '\n\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&#(\d+);/g, function (m, n) { return String.fromCodePoint(Number(n)); })
+        .replace(/&#x([0-9a-f]+);/gi, function (m, n) { return String.fromCodePoint(parseInt(n, 16)); })
+        .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+        .trim();
+      total += text.length;
+      if (text && total < 20000) notes.push({ n: Number(number), text: text });
+    });
+  } catch (e) {
+    Logger.log('Could not read footnotes: ' + e);
+  }
+  return notes;
 }
 
 function sendArticleToGitHub_(payload) {
