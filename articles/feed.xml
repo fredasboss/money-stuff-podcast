@@ -8,7 +8,17 @@
     <itunes:author>Evan</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
-    <lastBuildDate>Wed, 23 Dec 2026 17:35:51 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:13:48 +0000</lastBuildDate>
+    <item>
+      <title>DealBook: The year in deals</title>
+      <pubDate>Mon, 28 Dec 2026 12:13:48 +0000</pubDate>
+      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-28-1213-dealbook-the-year-in-deals.mp3</guid>
+      <description>Also, what Wall Street predicts for M.&amp;A. and I.P.O.s next year. Good morning. Andrew here. Hope you had a great holiday weekend. Today, Michael de la Merced looks back at the year in deal-making. We saw transformative megadeals, as Trump administration regulators proved open for business, in certain ways, at least, and two of the biggest I.P.O.s ever. But we’ll see what the next two years bring. </description>
+      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-28-1213-dealbook-the-year-in-deals.mp3" length="5073330" type="audio/mpeg" />
+      <itunes:title>DealBook: The year in deals</itunes:title>
+      <itunes:duration>634</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Wild details from team/driver report cards</title>
       <pubDate>Wed, 23 Dec 2026 17:35:51 +0000</pubDate>
@@ -397,16 +407,6 @@
       <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1307-when-markets-lead-the-fed-and-when-they-don-t.mp3" length="3103054" type="audio/mpeg" />
       <itunes:title>When markets lead the Fed…and when they don’t</itunes:title>
       <itunes:duration>387</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-    </item>
-    <item>
-      <title>DealBook: Nvidia vs the neoclouds?</title>
-      <pubDate>Fri, 11 Dec 2026 13:04:59 +0000</pubDate>
-      <guid isPermaLink="false">https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1304-dealbook-nvidia-vs-the-neoclouds.mp3</guid>
-      <description>Deal Book: Nvidia vs the neoclouds? Also, more heat for Jensen Huang in Washington.</description>
-      <enclosure url="https://fredasboss.github.io/money-stuff-podcast/articles/audio/2026-12-11-1304-dealbook-nvidia-vs-the-neoclouds.mp3" length="7073209" type="audio/mpeg" />
-      <itunes:title>DealBook: Nvidia vs the neoclouds?</itunes:title>
-      <itunes:duration>884</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
