@@ -1,6 +1,11 @@
 name: Clean Up Storage
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 8 * * 0"      # early Sunday morning (3:17 a.m. Eastern in winter)
+  push:
+    branches: [main]
+    paths: ['.github/workflows/clean-storage.yml']
 permissions:
   contents: write
   actions: read
@@ -31,4 +36,5 @@ jobs:
         if: steps.busy.outputs.count == '0'
         run: |
           pip install git-filter-repo
-          bash articles/clean_storage.sh main 300
+          bash articles/clean_storage.sh main 100
+          git push origin --delete storage-test 2>/dev/null || true
