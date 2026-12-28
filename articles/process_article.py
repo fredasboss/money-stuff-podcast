@@ -274,6 +274,27 @@ def drop_widgets(text: str) -> str:
     return text
 
 
+def clean_substack(text: str) -> str:
+    """Raw-text junk in Substack emails, mostly in hand-forwarded copies."""
+    # "Forwarded this email? Subscribe here" ... title, subtitle, author, date, buttons ... "READ IN APP"
+    text = re.sub(r"(?is)Forwarded this email\?\s*Subscribe here.{0,6000}?READ IN APP[^\n]*", "\n\n", text, count=1)
+    # copyright line and mailing address at the very end
+    m = list(re.finditer(r"(?m)^[ \t]*©?[ \t]*20\d\d[ \t]+[A-Z][\w.'’& -]{2,45}(?:<[^\n]*)?$", text))
+    if m and re.search(r"unsubscribe", text[m[-1].start():], re.I) and m[-1].start() > len(text) * 0.5:
+        text = text[:m[-1].start()]
+    # embedded posts from X: handle, picture and "5:54 AM · Dec 27, 2026 · 117 Views" lines
+    text = re.sub(r"(?m)^[ \t]*(?:\[X avatar for [^\]]*\]|@\w{2,20}|\[Image\])[ \t]*$", "", text)
+    text = re.sub(r"(?m)^[ \t]*\d{1,2}:\d\d [AP]M\b[^\n]{0,60}\bViews?[ \t]*$", "", text)
+    text = re.sub(r"(?im)^[ \t]*(?:share|upgrade to paid|leave a comment|subscribe(?: now)?|restack|like|comment)"
+                  r"[ \t]*(?:<[^>\n]*>|\[[^\]\n]*\])?[ \t]*$", "", text)
+    text = re.sub(r"[\u00b9\u00b2\u00b3\u2070-\u2079]+(?=\s|$)(?<=[.,;:!?”’\")][\u00b9\u00b2\u00b3\u2070-\u2079])", "", text)  # footnote marks
+    # lines the English voice can't read (Hebrew, Arabic, Cyrillic, Chinese ...)
+    def foreign(line):
+        letters = [c for c in line if c.isalpha()]
+        return len(letters) >= 3 and sum(ord(c) > 0x36f for c in letters if not 0x1e00 <= ord(c) <= 0x1eff) > len(letters) * 0.5
+    return "\n".join("" if foreign(l) else l for l in text.split("\n"))
+
+
 def to_paragraphs(text: str):
     """Split into paragraphs, rejoin hard-wrapped lines, and mark headings."""
     # emoji rating legend ("🟡 for “meh.” 🔴 for “yeah?”")
@@ -302,6 +323,10 @@ def to_paragraphs(text: str):
                   "", text, flags=re.M)
     text = re.sub(r"(The\s+New\s+York\s+Times)[ \t]*\n(?=[^\n])", r"\1\n\n", text)   # credit glued to next headline
     text = re.sub(r"[ \t]*\[\s*\]", "", text)                                   # "[ ]" left where a link was
+    text = clean_substack(text)
+    # "Also in today's DD ..." + the headlines of later sections, one per line
+    text = re.sub(r"(?im)^[ \t]*(?:also )?in (?:today|this week|this issue|this edition)['’]?s?\b[^\n]{0,40}(?:…|\.\.\.|:)[ \t]*\n"
+                  r"(?:[ \t]*\n|[^\n]{3,110}(?<![.!?”\"])[ \t]*\n){1,8}?(?=[^\n]{111}|[^\n]*[.!?”\"][ \t]*\n)", "\n\n", text)
     text = drop_captions(text)
     text = drop_widgets(text)
     text = re.sub(r"\*([^*\n]{0,59}[A-Za-z0-9])\*(?=[A-Za-z0-9])", r"*\1* ", text)      # "*The Athletic*this" -> spaced
@@ -474,8 +499,9 @@ def drop_game_promos(p: str) -> str:
 
 
 # --- Substack newsletters ---------------------------------------------------
-SUBSTACK_PITCH = re.compile(r"(view this post on the web|reader-supported publication|becom(e|ing) a (free or )?paid subscriber|"
-                            r"subscribe for free to receive|upgrade to paid|this post is (public|free) so feel free to share|"
+SUBSTACK_PITCH = re.compile(r"(view this post on the web|reader[- ]supported (?:publication|newsletter)|becom(e|ing) a (free or )?paid subscriber|"
+                            r"subscribe for free to receive|upgrade (to paid|your subscription)|not already a paid subscriber|"
+                            r"this post is (public|free) so feel free to share|"
                             r"^(english )?(editor|translator|translation|translated by)\s*:)", re.I)
 # "... in Jerusalem, December 21, 2026. (Yonatan Sindel/Flash90)" / "(JDVance/X)"
 PAREN_CREDIT = re.compile(r"\([A-Z][\w.'’ -]{1,50}/ ?[A-Z][\w.'’ -]{0,40}\)\.?$")
