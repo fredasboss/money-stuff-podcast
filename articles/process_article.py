@@ -811,6 +811,16 @@ def expand_titles(p: str) -> str:
         return f"{m.group(1)}{'-' if m.group(1) == 'A' else ' '}{words}{tail}"
     p = TITLE_TOKEN.sub(lambda m: TITLES[m.group(1)], p)
     p = re.sub(r"\bNo\.\s+(?=\d)", "Number ", p)
+    # "5Ks" -> "5 K's", "10-Qs" -> "10 Q's", "401(k)s" -> "four oh one K's"
+    p = re.sub(r"\b(401|403|457) ?\(?([kKbB])\)?(['’]?s)?(?!\w)", lambda m: " ".join(
+        {"0": "oh"}.get(c) or two_digits(int(c)) for c in m.group(1)) + " " + m.group(2).upper() + ("'s" if m.group(3) else ""), p)
+    p = re.sub(r"\b(\d{1,3})-?([A-Z]|k)['’]?s\b", lambda m: f"{m.group(1)} {m.group(2).upper()}'s", p)
+    # "in his 60s" -> "sixties", "747s" -> "seven forty-sevens", "76ers" -> "seventy-sixers"
+    def plural(w):
+        return w[:-1] + "ies" if w.endswith("y") else w + ("es" if w.endswith("x") else "s")
+    p = re.sub(r"(?<![\w$£€.,:'’])(?<!\d-)(\d)?([1-9]\d)s\b", lambda m: (two_digits(int(m.group(1))) + " " if m.group(1) else "")
+               + plural(two_digits(int(m.group(2)))), p)
+    p = re.sub(r"\b([2-9]\d)ers\b", lambda m: re.sub(r"e$", "", two_digits(int(m.group(1)))) + "ers", p)
     # a middle initial's period would be read as a stop: "John B. Hinson" -> "John B Hinson"
     p = re.sub(r"\b(?!(?:Plan|Class|Series|Hepatitis|Vitamin|Grade|Group|Part|Generation|Section|Exhibit|Article|Team|On|In|To)\b)"
                r"([A-Z][a-z]+ )([A-HJ-Z])\.(?=\s+[A-Z][a-z])",
