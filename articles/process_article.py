@@ -147,8 +147,11 @@ def clean_paragraph(p: str) -> str:
     return p.strip()
 
 
-ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Mx|Dr|Prof|Sen|Rep|Gov|Gen|Lt|Col|Sgt|Capt|Adm|Rev|Hon|St|Mt|Ft|"
+ABBREV_END = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Mx|Dr|Prof|Sen|Rep|Gov|Gen|Lt|Col|Sgt|Capt|Adm|Maj|Brig|Cmdr|Cpl|Spc|Sens|Reps|Rev|Hon|St|Mt|Ft|"
                         r"vs|No|Inc|Corp|Co|Jr|Sr)\.|\b(?:[A-Z]\.){2,})$")
+# "... led by Maj. Gen. John B." + "Hinson, was headed": the line wrapped after a middle initial
+INITIAL_END = re.compile(r"\b(?:Mr|Ms|Mrs|Dr|Gen|Lt|Col|Maj|Sgt|Capt|Adm|Sen|Rep|Gov|Judge|Justice|General|Senator)\.? "
+                         r"(?:[A-Z][a-z]+ )?[A-Z]\.$")
 CAPTION_CREDIT = re.compile(r"(\.\s+the new york times|for (the )?(new york times|washington post|wall street journal|the times)|"
                             r"getty images|associated press|reuters|agence france-presse|\bafp|\bepa\b|"
                             r"bloomberg|shutterstock|alamy|department of justice|courtesy of [^.]{1,60}|"
@@ -196,6 +199,30 @@ def unglue_words(b: str) -> str:
                 return a + " " + c
         return w
     return re.sub(r"(?<![\w@./-])[A-Za-z][a-z]{4,}(?![\w@-]|\.\w)", fix, b)
+
+
+# a caption that ends in a credit with no photographer's name or no slash
+BLOCK_CREDIT = re.compile(r"(?:\bObtained by The New York Times|@\w+, ?via \w+|/ ?Agence France-Presse|"
+                          r"[.”] Agence France-Presse(?: ?[—–-] ?Getty Images)?|[.”] (?:Reuters|Associated Press|Getty Images|"
+                          r"Agence France-Presse|EPA)(?:, via [A-Z][\w ]{2,25})?)$")
+
+
+def drop_credited_captions(text: str) -> str:
+    """Drop '... after the Iranian attack on March 1. Obtained by The New York Times' and
+    '... friendly fire. @name, via X', keeping a headline stuck to the end of it."""
+    out = []
+    for block in re.split(r"(\n[ \t]*\n)", text):
+        lines = block.split("\n")
+        for i in range(1, min(len(lines), 9) + 1):
+            flat = " ".join(" ".join(lines[:i]).split())
+            rest = [l.strip() for l in lines[i:] if l.strip()]
+            if len(flat) < 450 and BLOCK_CREDIT.search(flat) and (
+                    not rest or (len(rest) == 1 and len(rest[0]) < 90 and not re.search(r"[.!”]$", rest[0]))):
+                marker = re.match(r"[\s)]*\[image:[^\]]*\]", block)      # keep the picture marker for the later steps
+                block = (marker.group(0) + "\n\n" if marker else "") + "\n".join(rest)
+                break
+        out.append(block)
+    return "".join(out)
 
 
 LOOSE_CREDIT = re.compile(r"^(.{10,350}?)(?:[A-Z][\w.'’-]+\s+){1,3}[A-Z][\w.'’-]+\s*/\s*"
@@ -314,6 +341,7 @@ def to_paragraphs(text: str):
     text = re.sub(r"<[^<>]*?(?:\?subject=|&body=|%[0-9A-Fa-f]{2})[^<>]*>", " ", text, flags=re.S)  # share-by-email links
     text = re.sub(r"\S*(?:mailto:|\?subject=|&body=)\S*", "", text)
     text = re.sub(r"\S*%[0-9A-Fa-f]{2}\S*", "", text)                     # URL-encoded leftovers
+    text = drop_credited_captions(text)
     text = re.sub(r"(for The New York Times)(?=[A-Z])", r"\1\n\n", text)   # caption glued to next headline
     # caption directly under an image, ending in a photo credit ("... Kenny Holston/The New York Times")
     text = re.sub(r"(\[image:[^\]]*\])[ \t]*\n(?:[ \t]*\n)*(?:[^\[\n][^\[]{0,400}?" + PHOTO_CREDIT_END + r"|"
@@ -370,7 +398,7 @@ def to_paragraphs(text: str):
             cur = blocks.pop() + " " + line
             continue
         mid_sentence = cur and not BULLET_START.match(line) and (
-            ABBREV_END.search(cur) or line[:1] in ")],;.:”’—–" or after_scrap or re.search(r",[”\"]$", cur) or (DANGLING_WORD.search(cur) and not line.startswith("By ")) or
+            ABBREV_END.search(cur) or INITIAL_END.search(cur) or line[:1] in ")],;.:”’—–" or after_scrap or re.search(r",[”\"]$", cur) or (DANGLING_WORD.search(cur) and not line.startswith("By ")) or
             (line[:1].islower() and not re.search(r"[.!?][\"”]?$", cur)))
         after_scrap = False
         if cur.startswith("\x01"):          # headline left over after a photo caption was removed
@@ -757,7 +785,41 @@ def ordinal_words(n: int) -> str:
     return (head + "-" if head else "") + last
 
 
+# "Lt. Gen. Patrick Frank" -> "Lieutenant General Patrick Frank"
+TITLES = {"Lt": "Lieutenant", "Maj": "Major", "Brig": "Brigadier", "Gen": "General", "Gens": "Generals", "Col": "Colonel",
+          "Adm": "Admiral", "Capt": "Captain", "Cmdr": "Commander", "Sgt": "Sergeant", "Cpl": "Corporal",
+          "Pfc": "Private First Class", "Pvt": "Private", "Spc": "Specialist", "Sen": "Senator", "Sens": "Senators",
+          "Rep": "Representative", "Reps": "Representatives", "Gov": "Governor", "Govs": "Governors", "Prof": "Professor",
+          "Rev": "Reverend"}
+TITLE_TOKEN = re.compile(r"\b(" + "|".join(sorted(TITLES, key=len, reverse=True)) + r")\.(?=\s+[A-Z“])")
+AIRCRAFT = re.compile(r"\b(KC|EC|AC|MC|HC|RC|MQ|RQ|UH|AH|CH|MH|EA|[ABCEFPUV])-(\d{1,3})([A-Z]?)(s?)\b")
+
+
+def expand_titles(p: str) -> str:
+    """Ranks and titles in full, and aircraft the way they're said (KC-135 -> 'KC one thirty-five')."""
+    def plane(m):
+        n = int(m.group(2))
+        if n >= 100 and n % 100 == 0:
+            return m.group(0)
+        words = two_digits(n) if n < 100 else two_digits(n // 100) + " " + (
+            two_digits(n % 100) if n % 100 > 9 else "oh " + two_digits(n % 100))
+        tail = f" {m.group(3)}" if m.group(3) else ""
+        if m.group(4):
+            tail = f" {m.group(3)}'s" if m.group(3) else ""
+            if not m.group(3):
+                words = words[:-1] + "ies" if words.endswith("y") else words + ("es" if words[-1] in "x" else "s")
+        return f"{m.group(1)}{'-' if m.group(1) == 'A' else ' '}{words}{tail}"
+    p = TITLE_TOKEN.sub(lambda m: TITLES[m.group(1)], p)
+    p = re.sub(r"\bNo\.\s+(?=\d)", "Number ", p)
+    # a middle initial's period would be read as a stop: "John B. Hinson" -> "John B Hinson"
+    p = re.sub(r"\b(?!(?:Plan|Class|Series|Hepatitis|Vitamin|Grade|Group|Part|Generation|Section|Exhibit|Article|Team|On|In|To)\b)"
+               r"([A-Z][a-z]+ )([A-HJ-Z])\.(?=\s+[A-Z][a-z])",
+               lambda m: m.group(0) if SENTENCE_START.match(m.string, m.end()) else m.group(1) + m.group(2), p)
+    return AIRCRAFT.sub(plane, p)
+
+
 def fix_pronunciation(p: str) -> str:
+    p = expand_titles(p)
     p = say_years(p)
     for pattern, repl in PRONOUNCE:
         p = pattern.sub(repl, p)
@@ -809,6 +871,14 @@ NAMES = {
     "Barak": "bəɹˈɑːk", "Ravid": "ɹɑːvˈiːd", "Zini": "zˈiːni", "Katif": "kɑːtˈiːf", "Basij": "bɑːsˈiːdʒ",
     "Ariel Sharon": "ˈɑːɹiəl ʃəɹˈoʊn", "Shabbat": "ʃəbˈɑːt", "Iran": "ɪɹˈɑːn", "Iranian": "ɪɹˈɑːniən",
     "Iranians": "ɪɹˈɑːniənz", "Hormuz": "hɔːɹmˈuːz", "Qatar": "kətˈɑːɹ", "Kulanu": "kuːlˈɑːnuː",
+    "Tel Aviv": "tˈɛl əvˈiːv", "Aviv": "əvˈiːv", "Ayatollah": "ˌaɪətˈoʊlə", "ayatollah": "ˌaɪətˈoʊlə",
+    "Mahmoud": "mɑːmˈuːd", "Ahmadinejad": "ˌɑːmədˈiːnədʒˌɑːd", "Riyadh": "ɹiːˈɑːd", "Manama": "mənˈɑːmə",
+    "Herzliya": "hˌɛɹtsəlˈiːə", "Caesarea": "sˌiːzəɹˈiːə", "Chaim": "hˈaɪɪm", "Chabad": "həbˈɑːd", "Nir": "nˈɪɹ",
+    "Kfir": "kfˈɪɹ", "Araghchi": "ɑːɹˈɑːktʃi", "Natanz": "nɑːtˈɑːnz", "Isfahan": "ˌɪsfəhˈɑːn",
+    # the military
+    "Pentagon": "pˈɛntəɡˌɑːn", "pentagon": "pˈɛntəɡˌɑːn", "Kaine": "kˈeɪn", "Hegseth": "hˈɛɡsɛθ", "ATACMS": "ətˈækəmz",
+    "HIMARS": "hˈaɪmɑːɹz", "Landstuhl": "lˈændʃtuːl", "Al Udeid": "ˌæl uːdˈeɪd", "Octagon": "ˈɑːktəɡˌɑːn",
+    "octagon": "ˈɑːktəɡˌɑːn", "hexagon": "hˈɛksəɡˌɑːn",
     # the Supreme Court
     "Kagan": "kˈeɪɡən", "Elena Kagan": "ᵻlˈeɪnə kˈeɪɡən", "Sotomayor": "sˌoʊtoʊmaɪˈɔːɹ", "Alito": "əlˈiːɾoʊ",
     "Gorsuch": "ɡˈɔːɹsətʃ", "Ketanji": "kətˈɑːndʒi", "Coney": "kˈoʊni", "Vladeck": "vlˈædɛk",
