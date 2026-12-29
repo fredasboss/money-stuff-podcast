@@ -818,7 +818,7 @@ def expand_titles(p: str) -> str:
     # "in his 60s" -> "sixties", "747s" -> "seven forty-sevens", "76ers" -> "seventy-sixers"
     def plural(w):
         return w[:-1] + "ies" if w.endswith("y") else w + ("es" if w.endswith("x") else "s")
-    p = re.sub(r"(?<![\w$£€.,:'’])(?<!\d-)(\d)?([1-9]\d)s\b", lambda m: (two_digits(int(m.group(1))) + " " if m.group(1) else "")
+    p = re.sub(r"(?<![\w$£€.,:'’])(?<![\dA-Z]-)(\d)?([1-9]\d)s\b", lambda m: (two_digits(int(m.group(1))) + " " if m.group(1) else "")
                + plural(two_digits(int(m.group(2)))), p)
     p = re.sub(r"\b([2-9]\d)ers\b", lambda m: re.sub(r"e$", "", two_digits(int(m.group(1)))) + "ers", p)
     # a middle initial's period would be read as a stop: "John B. Hinson" -> "John B Hinson"
