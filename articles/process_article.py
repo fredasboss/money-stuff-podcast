@@ -139,6 +139,8 @@ def clean_paragraph(p: str) -> str:
     p = re.sub(r"<\s*(?=\d)", "less than ", p)
     p = re.sub(r">\s*(?=\d)", "more than ", p)
     p = re.sub(r"#(?=\d)", "number ", p)
+    # round-by-round scores: 78-82-85-95—340 -> 78, 82, 85, 95, 340
+    p = re.sub(r"(?<![\d-])\d{2}(?:[–-]\d{2}){2,3}(?:\s*[—–-]\s*\d{3})?(?![\d-])", lambda m: re.sub(r"\s*[—–-]\s*", ", ", m.group(0)), p)
     p = re.sub(r"(\d)\s*[–-]\s*(\d)", r"\1 to \2", p)       # 4–5 -> 4 to 5
     p = p.replace("—", ", ").replace("–", ", ")
     p = re.sub(r"\s+([,.;:!?])(?=[\s\"”’)]|$)", r"\1", p)     # "word ." -> "word."
@@ -342,6 +344,8 @@ def to_paragraphs(text: str):
     text = re.sub(r"\S*(?:mailto:|\?subject=|&body=)\S*", "", text)
     text = re.sub(r"\S*%[0-9A-Fa-f]{2}\S*", "", text)                     # URL-encoded leftovers
     text = drop_credited_captions(text)
+    # caption on its own line: "Charles Kunkle (left) with 18-year-old Arnold Palmer at 1948 Sunnehanna Amateur"
+    text = re.sub(r"(?m)^[ \t]*[A-Z][^\n(]{0,60}\((?:left|right|center|far left|far right)\)[^\n]{0,120}[^\n.!?:,;”\" \t][ \t]*$", "", text)
     text = re.sub(r"(for The New York Times)(?=[A-Z])", r"\1\n\n", text)   # caption glued to next headline
     # caption directly under an image, ending in a photo credit ("... Kenny Holston/The New York Times")
     text = re.sub(r"(\[image:[^\]]*\])[ \t]*\n(?:[ \t]*\n)*(?:[^\[\n][^\[]{0,400}?" + PHOTO_CREDIT_END + r"|"
@@ -601,7 +605,7 @@ def drop_junk(paras):
         if (CREDIT.search(p) and len(p) < 250) or (NOISE.search(p) and len(p) < 200):
             continue
         out.append((p, h))
-    return drop_sign_off(out)
+    return drop_partner_pitch(drop_sign_off(out))
 
 
 def tidy_title(subject: str) -> str:
@@ -645,7 +649,7 @@ STATES_POSTAL = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkans
 # abbreviations that are said as words, which the voice already gets right
 SAID_AS_WORDS = set("""NASA NATO OPEC SPAC SPACS FIFA UNICEF NAFTA LIBOR SOFR COVID AIDS SWAT FOMO YOLO GIF JPEG
     NIMBY LASIK RAM ROM PIN CAPEX OPEX EBITDA ESOP ASAP NASCAR NAACP AWOL SARS ZIP ISIS IKEA LEGO SIM TED WASP
-    UEFA CONCACAF MAGA DOGE JAMA FINRA FAANG SAFE GASP WHOA AARP FIDE FEMA NASDAQ HORSE LIV""".split())
+    UEFA CONCACAF MAGA DOGE JAMA FINRA FAANG SAFE GASP WHOA AARP FIDE FEMA NASDAQ HORSE LIV HUD""".split())
 # ordinary words sometimes written in capitals for emphasis
 CAPS_WORDS = set("""A I AM AN AND ANY ARE AS AT BE BIG BUT BY CAN DID DO GO HAS HAD HE HER HIM HIS HOW IF IN IS IT
     ITS ME MY NO NOT NOW OF OFF OH OK ON ONE OR OUR OUT SO THE THEY THIS TO TOO TWO UP WAS WE WHAT WHY WIN
@@ -892,7 +896,7 @@ NAMES = {
     # the Supreme Court
     "Kagan": "kˈeɪɡən", "Elena Kagan": "ᵻlˈeɪnə kˈeɪɡən", "Sotomayor": "sˌoʊtoʊmaɪˈɔːɹ", "Alito": "əlˈiːɾoʊ",
     "Gorsuch": "ɡˈɔːɹsətʃ", "Ketanji": "kətˈɑːndʒi", "Coney": "kˈoʊni", "Vladeck": "vlˈædɛk",
-    "SCOTUSblog": "skˈoʊtəsblˌɑːɡ", "SCOTUS": "skˈoʊtəs", "POTUS": "pˈoʊtəs", "certiorari": "sˌɜːʃiəɹˈɑːɹi",
+    "SCOTUSblog": "skˈoʊtəsblˌɑːɡ", "SCOTUS": "skˈoʊtəs", "HUD": "hˈʌd", "POTUS": "pˈoʊtəs", "certiorari": "sˌɜːʃiəɹˈɑːɹi",
     # sports and business
     "Koepka": "kˈɛpkə", "Thorbjornsen": "θˈɔːɹbjɔːɹnsən", "Verstappen": "vɚstˈæpən", "Leclerc": "ləklˈɛɹ",
     "Vasseur": "væsˈɜː", "Piastri": "piˈæstɹi", "Sainz": "sˈaɪnz", "Xi Jinping": "ʃˈiː dʒˈɪnpˈɪŋ", "Huawei": "wˈɑːweɪ",
@@ -902,7 +906,7 @@ NAMES = {
     "Sahith": "sˈɑːhɪθ", "Theegala": "θiːɡˈɑːlə", "Séamus": "ʃˈeɪməs", "Seamus": "ʃˈeɪməs", "Padraig": "pˈɔːdɹɪɡ", "Pádraig": "pˈɔːdɹɪɡ",
     "Sungjae": "sˈʌŋdʒeɪ", "Finau": "fiːnˈaʊ", "Bhatia": "bˈɑːtiə", "Højgaard": "hˈɔɪɡɑːɹd", "Hojgaard": "hˈɔɪɡɑːɹd",
     "Detry": "dᵻtɹˈiː", "Thitikul": "tˈiːtikˌuːn", "Oosthuizen": "ˈuːsthˌeɪzən", "Charl": "ʃˈɑːɹl",
-    "Bezuidenhout": "bəzˈeɪdənhˌoʊt", "Potgieter": "pˈɑːtɡiːtɚ", "Doral": "dəɹˈæl", "Lytham": "lˈɪðəm",
+    "Bezuidenhout": "bəzˈeɪdənhˌoʊt", "Potgieter": "pˈɑːtɡiːtɚ", "Doral": "dəɹˈæl", "Lytham": "lˈɪðəm", "Medinah": "mədˈaɪnə", "Gaby": "ɡˈæbi",
     "LIV": "lˈɪv", "SoFi": "sˈoʊfaɪ",
 }
 NAME_TOKEN = re.compile(r"(?<![\w-])(" + "|".join(sorted((re.escape(n).replace("\\ ", r"\s+") for n in NAMES), key=len, reverse=True))
@@ -1081,6 +1085,7 @@ PAYWALL = re.compile(
     r"(?:keep|continue) reading with a \d+[- ]day free trial"
     r"|continue reading this (?:post|issue|article|story) (?:for free|in the substack app)"
     r"|claim my free post|purchase a paid subscription"
+    r"|for those (?:of you )?who (?:aren['’]t|are not) (?:yet )?paid subscribers|for those who are, please read on"
     r"|\bthis (?:post|issue|edition|article|episode|thread|content|newsletter) is (?:only )?(?:for|available to|visible to|reserved for) "
     r"(?:our |my )?(?:paid|paying|premium|founding)\b"
     r"|the rest of (?:this|today['’]s) .{0,40}\b(?:is|are) (?:only )?(?:for|available to|behind).{0,30}\b(?:paid|paying|premium|paywall)"
@@ -1092,6 +1097,27 @@ PAYWALL = re.compile(
     r"|this is a (?:free )?preview of"
     r"|not paid subscribers, the next free (?:installment|issue)", re.I | re.S)
 TEASER = re.compile(r"read (?:the )?(?:full|complete|whole|entire) (?:article|story|post|piece|newsletter)", re.I)
+
+
+# short sales or welcome emails from a newsletter ("20% off a paid subscription", "You're on the list!")
+SALES = re.compile(r"\d+ ?(?:%|percent) off\b.{0,60}\bsubscription|redeem (?:your )?special offer|"
+                   r"benefits you unlock with a paid subscription|thanks (?:very much |so much )?for (?:joining as a subscriber|subscribing)", re.I)
+
+
+def is_sales_email(body: str) -> bool:
+    flat = re.sub(r"\s+", " ", re.sub(r"https?://\S+|<[^>\n]*>", " ", body)).replace("*", "")
+    return len(flat.split()) < 250 and bool(SALES.search(flat))
+
+
+# "The Daily Drive is proud to count Folds of Honor as a partner, ..." and the pitch after it, at the very end
+PARTNER_PITCH = re.compile(r"\bis proud to (?:count|call|have|partner)\b.{0,60}\b(?:partners?|sponsors?|with)\b", re.I)
+
+
+def drop_partner_pitch(paras):
+    for i, (p, h) in enumerate(paras):
+        if i >= len(paras) - 6 and i > len(paras) * 0.5 and PARTNER_PITCH.search(p):
+            return paras[:i]
+    return paras
 
 
 def is_preview(body: str) -> bool:
@@ -1173,6 +1199,10 @@ def main():
             print("Could not read that page (it may be paywalled).")
 
     if re.search(r"\b(connections puzzle|crossword|play our|re-send)\b", subject, re.I):
+        print(f"Skipping promotional email: {subject}")
+        sys.exit(0)
+
+    if is_sales_email(body):
         print(f"Skipping promotional email: {subject}")
         sys.exit(0)
 
