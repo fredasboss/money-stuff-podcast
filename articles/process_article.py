@@ -832,8 +832,97 @@ def expand_titles(p: str) -> str:
     return AIRCRAFT.sub(plane, p)
 
 
+# "$78 a barrel" -> "78 dollars a barrel"; "a $78 ticket" -> "a 78 dollar ticket"; "$4.50" -> "4 dollars and 50 cents"
+CURRENCY = {"$": ("dollar", "dollars"), "US$": ("U.S. dollar", "U.S. dollars"), "A$": ("Australian dollar", "Australian dollars"),
+            "C$": ("Canadian dollar", "Canadian dollars"), "HK$": ("Hong Kong dollar", "Hong Kong dollars"),
+            "NZ$": ("New Zealand dollar", "New Zealand dollars"), "S$": ("Singapore dollar", "Singapore dollars"),
+            "£": ("pound", "pounds"), "€": ("euro", "euros"), "¥": ("yen", "yen")}
+SCALE = {"k": "thousand", "m": "million", "mm": "million", "mn": "million", "mln": "million", "b": "billion", "bn": "billion",
+         "bln": "billion", "t": "trillion", "tn": "trillion", "trn": "trillion"}
+SCALE_WORD = r"(?:hundred|thousand|million|billion|trillion|quadrillion)"
+MONEY = re.compile(r"(?<![\w$])(US\$|HK\$|NZ\$|A\$|C\$|S\$|[$£€¥]) ?(\d[\d,]*(?:\.\d+)?|\.\d+)"
+                   r"(?:([ -]" + SCALE_WORD + r"(?: " + SCALE_WORD + r")?)\b|(MM|mm|[Bb]ln|[Mm]ln|[Bb]n|[Mm]n|[Tt]r?n|[KkMmBbTt])\b)?"
+                   r"(?![\d%]|s\b)(?: (?:US )?dollars?\b)?", re.I)
+MONEY_RANGE = re.compile(r"([$£€¥]) ?(\d[\d,]*(?:\.\d+)?)( to | and | or |-)(?:\1 ?)?(\d[\d,]*(?:\.\d+)?)"
+                         r"(?= " + SCALE_WORD + r"\b|(?:bn|mn|[KkMmBbTt])\b)")
+MONEY_DET = re.compile(r"(?:\b(a|an)|\b(?:the|this|that|his|her|its|their|our|my|your|another|every|one|whose)|['’]s|s['’])\s+"
+                       r"(?:(?:roughly|about|nearly|almost|approximately|estimated|reported|whopping|staggering|proposed|initial|new)\s+)?[“\"]?$", re.I)
+# words that can't be the thing a price describes: after these it's "dollars"
+MONEY_STOP = set("""a an the and or but nor of in on at to for with by as is it its from that this these those his her their our
+    my your we he she they you i who which what when while where was were has have had be been being are am not than then into
+    onto about after before if so because since until till over under up down off out per each every more less apiece annually
+    yearly monthly weekly daily last next today yesterday tomorrow tonight now ago later earlier already also just only even
+    still again too both all any some worth combined total altogether extra here there through during within without between
+    across against around among toward towards versus vs plus minus would will could should can may might must did do does
+    monday tuesday wednesday thursday friday saturday sunday january february march april june july august september october
+    november december if whether though although however including according instead rather either neither no yet almost
+    nearly back away left short high higher low lower available via amid despite like unless upon above below""".split())
+# things commonly priced this way without "a" or "the" in front ("$7,000 bribes", "$20 million events")
+MONEY_NOUN = set("""fine loan deal bribe payout wager bet valuation investment acquisition merger takeover fund bill package contract
+    project program prize purse grant lawsuit settlement judgment penalty tax market industry business company loss profit gain
+    debt deficit surplus budget order offer offering check note coin stablecoin ticket subscription fee bonus salary mortgage
+    home house mansion event plan buyback stake round trade position portfolio bond premium price toll gift card question
+    fraud scheme bailout charge writedown impairment dividend commitment facility credit portfolio donation endowment estate
+    fortune empire gap hole shortfall tournament biotech startup unicorn giant operating campaign tariff rebate coupon
+    tuna meal dinner bottle watch car truck jet plane yacht painting jackpot pot pledge initiative expansion factory plant
+    set-aside championship challenger rent range mark level threshold barrier limit cap minimum maximum""".split())
+
+
+def say_money(p: str) -> str:
+    if not re.search(r"[$£€¥] ?[.\d]", p):
+        return p
+    # "$4 to $5 billion", "$4 to 5 billion": the unit is said once, at the end
+    p = MONEY_RANGE.sub(lambda m: m.group(2) + m.group(3).replace("-", " to ") + m.group(1) + m.group(4)
+                        if m.group(3) != " and " or re.search(r"\bbetween\s+$", m.string[:m.start()], re.I) else m.group(0), p)
+
+    def repl(m):
+        one, many = CURRENCY[m.group(1).upper()]
+        number = m.group(2).rstrip(",")
+        comma = "," if m.group(2).endswith(",") else ""
+        scale = (m.group(3) or "").strip(" -") or SCALE.get((m.group(4) or "").lower(), "")
+        whole, _, cents = number.partition(".")
+        digits = whole.replace(",", "")
+        if len(digits) > 3:                       # "$1950" is an amount, not a year
+            whole = f"{int(digits):,}"
+        before, after = p[:m.start()], p[m.end():]
+        det = MONEY_DET.search(before)
+        nxt = re.match(r"([-–])?\s?[“\"]?([A-Za-z][\w'’-]*)", after) if not comma else None
+        word = nxt.group(2).lower() if nxt else ""
+        single = word[:-1] if word.endswith("s") and not word.endswith("ss") else word
+        if nxt and nxt.group(1):                          # "$78-a-barrel oil", "$10-per-month plan"
+            describes = True
+        elif not word or word in MONEY_STOP or word.endswith("ly"):
+            describes = False
+        elif det and det.group(1):                        # "a $20 million fine"
+            describes = True
+        elif det:                                         # "the $20 million fine", but "the $100 wagered on it"
+            describes = word in MONEY_NOUN or word in ("planned", "proposed", "existing", "pending") or \
+                not re.search(r"(?:ed|ing|spent|made|paid|lost|won|owed|raised)$", word)
+        else:
+            describes = word in MONEY_NOUN or single in MONEY_NOUN
+        unit = one if describes else many
+        if scale:
+            said = f"{whole}{'.' + cents if cents else ''} {scale} {unit}"
+        elif len(cents) == 2 and many != "yen":
+            small = "pence" if many == "pounds" else "cent" if describes or int(cents) == 1 else "cents"
+            if int(cents) == 0:
+                said = f"{whole} {one if whole == '1' else unit}"
+            elif not digits or int(digits) == 0:
+                said = f"{int(cents)} {small}"
+            else:
+                said = f"{whole} {one if whole == '1' else unit} {'' if describes else 'and '}{int(cents)} {small}"
+        else:
+            said = f"{(whole or '0') + '.' + cents if cents else whole} {one if number == '1' else unit}"
+        return said + comma
+    p = MONEY.sub(repl, p)
+    # "78 dollar-a-barrel" -> "78 dollar a barrel"
+    p = re.sub(r"\b(dollar|pound|euro|yen|cent)[-–](?:(an?|per)[-–])?(?=[A-Za-z])",
+               lambda m: m.group(1) + " " + (m.group(2) + " " if m.group(2) else ""), p)
+    return re.sub(r"\b(dollars?|pounds?|euros?|cents)\+", r"\1 plus", p)
+
+
 def fix_pronunciation(p: str) -> str:
-    p = expand_titles(p)
+    p = expand_titles(say_money(p))
     p = say_years(p)
     for pattern, repl in PRONOUNCE:
         p = pattern.sub(repl, p)
