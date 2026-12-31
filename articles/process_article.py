@@ -312,6 +312,9 @@ def clean_substack(text: str) -> str:
     m = list(re.finditer(r"(?m)^[ \t]*©?[ \t]*20\d\d[ \t]+[A-Z][\w.'’& -]{2,45}(?:<[^\n]*)?$", text))
     if m and re.search(r"unsubscribe", text[m[-1].start():], re.I) and m[-1].start() > len(text) * 0.5:
         text = text[:m[-1].start()]
+    # the picture at the top: its caption is the first line, ending in a credit: "... in Nebraska. (White House)"
+    text = re.sub(r"(?is)\A(\s*View this post on the web at[^\n]*\n\s*(?:[^\n]{1,160}\n\s*)?)"
+                  r"[^\n]{10,200}\((?-i:[A-Z])[^()\n]{1,60}\)\.?[ \t\r]*\n", r"\1\n", text, count=1)
     # embedded posts from X: handle, picture and "5:54 AM · Dec 27, 2026 · 117 Views" lines
     text = re.sub(r"(?m)^[ \t]*(?:\[X avatar for [^\]]*\]|@\w{2,20}|\[Image\])[ \t]*$", "", text)
     text = re.sub(r"(?m)^[ \t]*\d{1,2}:\d\d [AP]M\b[^\n]{0,60}\bViews?[ \t]*$", "", text)
@@ -534,10 +537,14 @@ def drop_game_promos(p: str) -> str:
 # --- Substack newsletters ---------------------------------------------------
 SUBSTACK_PITCH = re.compile(r"(view this post on the web|reader[- ]supported (?:publication|newsletter)|becom(e|ing) a (free or )?paid subscriber|"
                             r"subscribe for free to receive|upgrade (to paid|your subscription)|not already a paid subscriber|"
-                            r"this post is (public|free) so feel free to share|"
+                            r"this post is (public|free) so feel free to share|consider(ing)? a paid subscription|"
+                            r"^get \d+% off (for|a) |currently a (free|paid) subscriber to|for the full experience, upgrade|"
                             r"^(english )?(editor|translator|translation|translated by)\s*:)", re.I)
 # "... in Jerusalem, December 21, 2026. (Yonatan Sindel/Flash90)" / "(JDVance/X)"
 PAREN_CREDIT = re.compile(r"\([A-Z][\w.'’ -]{1,50}/ ?[A-Z][\w.'’ -]{0,40}\)\.?$")
+# "Donald Trump during Operation Absolute Resolve, January 3, 2026. (White House)"
+DATED_CAPTION = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, "
+                           r"20\d\d\.? ?\([A-Z][^()]{1,60}\)\.?$")
 DONATE = re.compile(r"^(donate (today|now|here)|click (here )?to donate|make a donation|support (the )?campaign)\b", re.I)
 DONATE_LEGAL = re.compile(r"(501\(c\)\(3\)|donations? (is|are) tax[- ]deductible|fundraising campaign is)", re.I)
 
@@ -576,7 +583,10 @@ def drop_sign_off(paras):
 
 def drop_junk(paras):
     paras = [(p, h) for p, h in paras if not (len(p) < 400 and SUBSTACK_PITCH.search(p))]
-    paras = [(p, h) for p, h in paras if not (len(p) < 300 and PAREN_CREDIT.search(p.rstrip(".") if h else p))]
+    paras = [(p, h) for p, h in paras if not (len(p) < 300 and (
+        PAREN_CREDIT.search(p.rstrip(".") if h else p) or DATED_CAPTION.search(p)))]
+    # the preview line and the first line of a forwarded newsletter are often the same sentence
+    paras = [x for i, x in enumerate(paras) if not (i and len(x[0]) > 80 and x[0] == paras[i - 1][0])]
     paras = drop_donation_appeal(paras)
     paras = drop_repeated_labels(paras)
     paras = [(drop_game_promos(p), h) for p, h in paras]
@@ -1218,9 +1228,21 @@ def is_preview(body: str) -> bool:
     flat = re.sub(r"\s+", " ", flat).strip()
     words = len(flat.split())
     start = 0 if words < 250 else int(len(flat) * 0.6)
-    if PAYWALL.search(flat, start):
-        return True
+    wall = PAYWALL.search(flat, start)
+    if wall:
+        # a long article with a "keep reading" box under it is worth hearing; a short opening isn't
+        return len(flat[:wall.start()].split()) < 1000
     return words < 200 and bool(TEASER.search(flat))
+
+
+PAYWALL_BOX = re.compile(r"(?im)^[ \t*\[]*(?:get \d+% off a group subscription|(?:keep|continue) reading with a \d+[- ]day free trial|"
+                         r"subscribe to .{2,60} to (?:keep|continue) reading)")
+
+
+def cut_paywall_box(body: str) -> str:
+    """Drop the "Keep reading with a 7-day free trial ... A subscription gets you" box and what follows it."""
+    m = next((m for m in PAYWALL_BOX.finditer(body) if m.start() > len(body) * 0.6), None)
+    return body[:m.start()].rstrip(" \t\r\n[*") if m else body
 
 
 def split_footnotes(body: str):
@@ -1299,6 +1321,7 @@ def main():
         print(f"Skipping subscriber-only preview: {subject}")
         sys.exit(0)
 
+    body = cut_paywall_box(body)
     body, notes = split_footnotes(body)
     if payload.get("footnotes"):            # sent separately by the inbox watcher
         notes = [(f.get("n"), f.get("text", "")) for f in payload["footnotes"]]
