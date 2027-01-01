@@ -659,7 +659,7 @@ STATES_POSTAL = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkans
 # abbreviations that are said as words, which the voice already gets right
 SAID_AS_WORDS = set("""NASA NATO OPEC SPAC SPACS FIFA UNICEF NAFTA LIBOR SOFR COVID AIDS SWAT FOMO YOLO GIF JPEG
     NIMBY LASIK RAM ROM PIN CAPEX OPEX EBITDA ESOP ASAP NASCAR NAACP AWOL SARS ZIP ISIS IKEA LEGO SIM TED WASP
-    UEFA CONCACAF MAGA DOGE JAMA FINRA FAANG SAFE GASP WHOA AARP FIDE FEMA NASDAQ HORSE LIV HUD""".split())
+    UEFA CONCACAF MAGA DOGE JAMA FINRA FAANG SAFE GASP WHOA AARP FIDE FEMA NASDAQ HORSE LIV HUD MATCH""".split())
 # ordinary words sometimes written in capitals for emphasis
 CAPS_WORDS = set("""A I AM AN AND ANY ARE AS AT BE BIG BUT BY CAN DID DO GO HAS HAD HE HER HIM HIS HOW IF IN IS IT
     ITS ME MY NO NOT NOW OF OFF OH OK ON ONE OR OUR OUT SO THE THEY THIS TO TOO TWO UP WAS WE WHAT WHY WIN
@@ -931,8 +931,32 @@ def say_money(p: str) -> str:
     return re.sub(r"\b(dollars?|pounds?|euros?|cents)\+", r"\1 plus", p)
 
 
+OVER = {"y": "year", "q": "quarter", "m": "month", "w": "week"}
+
+
+def say_shorthand(p: str) -> str:
+    """Finance and chart shorthand: ~4x, P/E, y/y, 40%-80%, vs, GW."""
+    p = re.sub(r"\s?\(!+\)", "", p)
+    p = re.sub(r"~\s?(?=[\d$£€.])", "about ", p)
+    p = re.sub(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)x\s?[-–]\s?(?=\d)", r"\1 to ", p)            # 2x-3x -> 2 to 3 times
+    p = re.sub(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)x(?![\w])", lambda m: m.group(1) + (" time" if m.group(1) == "1" else " times"), p)
+    p = re.sub(r"(\d%)\s?[-–]\s?(?=\d)", r"\1 to ", p)
+    p = re.sub(r"\b([yqmw])/\1\b", lambda m: f"{OVER[m.group(1)]} over {OVER[m.group(1)]}", p)
+    p = re.sub(r"\b([YQMW])o\1\b", lambda m: f"{OVER[m.group(1).lower()]} over {OVER[m.group(1).lower()]}", p)
+    p = re.sub(r"\bYTD\b", "year to date", p)
+    p = re.sub(r"\bP/E(s?)\b", lambda m: "P E's" if m.group(1) else "P E", p)
+    p = re.sub(r"\bvs\b\.?", "versus", p)
+    p = re.sub(r"(?<=\d )([GMT])W\b", lambda m: {"G": "giga", "M": "mega", "T": "tera"}[m.group(1)] + "watts", p)
+    p = re.sub(r"\bGW\b", "gigawatts", p)
+    p = re.sub(r"\b([12])/3 of\b", lambda m: ("one third" if m.group(1) == "1" else "two thirds") + " of", p)
+    p = re.sub(r"\b3/4 of\b", "three quarters of", p)
+    p = re.sub(r"\band/or\b", "and or", p)
+    p = re.sub(r"\b(24/7|50/50)\b", lambda m: m.group(1).replace("/", " "), p)
+    return re.sub(r"(?<![\w/.])([A-Za-z]?[a-z]{2,})/([a-z]{3,})(?![\w/.])", r"\1 \2", p)          # stable/rising
+
+
 def fix_pronunciation(p: str) -> str:
-    p = expand_titles(say_money(p))
+    p = expand_titles(say_money(say_shorthand(p)))
     p = say_years(p)
     for pattern, repl in PRONOUNCE:
         p = pattern.sub(repl, p)
@@ -992,6 +1016,8 @@ NAMES = {
     "Pentagon": "pˈɛntəɡˌɑːn", "pentagon": "pˈɛntəɡˌɑːn", "Kaine": "kˈeɪn", "Hegseth": "hˈɛɡsɛθ", "ATACMS": "ətˈækəmz",
     "HIMARS": "hˈaɪmɑːɹz", "Landstuhl": "lˈændʃtuːl", "Al Udeid": "ˌæl uːdˈeɪd", "Octagon": "ˈɑːktəɡˌɑːn",
     "octagon": "ˈɑːktəɡˌɑːn", "hexagon": "hˈɛksəɡˌɑːn",
+    "SaaS": "sˈæs", "Cembalest": "sˈɛmbəlˌɛst", "Kaliningrad": "kəlˈiːnɪnɡɹˌæd", "Rassemblement": "ɹɑːsˌɑːmbləmˈɑːn", "MATCH": "mˈætʃ",
+    "FOMC": "ˈɛf ˌoʊ ˌɛm sˈiː", "ASML": "ˈeɪ ˌɛs ˌɛm ˈɛl", "CSIS": "sˈiː ˌɛs ˌaɪ ˈɛs", "GOP": "dʒˈiː ˌoʊ pˈiː",
     # the Supreme Court
     "Kagan": "kˈeɪɡən", "Elena Kagan": "ᵻlˈeɪnə kˈeɪɡən", "Sotomayor": "sˌoʊtoʊmaɪˈɔːɹ", "Alito": "əlˈiːɾoʊ",
     "Gorsuch": "ɡˈɔːɹsətʃ", "Ketanji": "kətˈɑːndʒi", "Coney": "kˈoʊni", "Vladeck": "vlˈædɛk",
