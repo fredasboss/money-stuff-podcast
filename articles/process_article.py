@@ -100,7 +100,7 @@ def fetch_article(url: str):
 def held_file_request(asset, method="GET"):
     import urllib.request
     owner, repo = os.environ.get("GITHUB_USERNAME", "fredasboss"), os.environ.get("GITHUB_REPO", "money-stuff-podcast")
-    headers = {"Accept": "application/octet-stream", "User-Agent": "podcast"}
+    headers = {"Accept": "application/octet-stream" if method == "GET" else "application/vnd.github+json", "User-Agent": "podcast"}
     req = urllib.request.Request(f"https://api.github.com/repos/{owner}/{repo}/releases/assets/{int(asset)}",
                                  headers=headers, method=method)
     # not passed on when GitHub redirects to its file store
