@@ -905,6 +905,9 @@ def expand_titles(p: str) -> str:
                 words = words[:-1] + "ies" if words.endswith("y") else words + ("es" if words[-1] in "x" else "s")
         return f"{m.group(1)}{'-' if m.group(1) == 'A' else ' '}{words}{tail}"
     p = TITLE_TOKEN.sub(lambda m: TITLES[m.group(1)], p)
+    # "St. Helena": the period would be read as a stop
+    p = re.sub(r"\bSt\.(?=\s(?:Helena|Louis|Paul|Petersburg|Augustine|Andrews|John|Lucia|Kitts|Barts|George|Patrick|Thomas|"
+               r"Moritz|Tropez|Regis|Joseph|Francis|Mary|Vincent|Jude|Martin|Croix|Lawrence|Simons|James|Peter)\b)", "Saint", p)
     p = re.sub(r"\bNo\.\s+(?=\d)", "Number ", p)
     # "5Ks" -> "5 K's", "10-Qs" -> "10 Q's", "401(k)s" -> "four oh one K's"
     p = re.sub(r"\b(401|403|457) ?\(?([kKbB])\)?(['’]?s)?(?!\w)", lambda m: " ".join(
@@ -1099,6 +1102,9 @@ NAMES = {
     "octagon": "ˈɑːktəɡˌɑːn", "hexagon": "hˈɛksəɡˌɑːn",
     "SaaS": "sˈæs", "Cembalest": "sˈɛmbəlˌɛst", "Kaliningrad": "kəlˈiːnɪnɡɹˌæd", "Rassemblement": "ɹɑːsˌɑːmbləmˈɑːn", "MATCH": "mˈætʃ",
     "FOMC": "ˈɛf ˌoʊ ˌɛm sˈiː", "ASML": "ˈeɪ ˌɛs ˌɛm ˈɛl", "CSIS": "sˈiː ˌɛs ˌaɪ ˈɛs", "GOP": "dʒˈiː ˌoʊ pˈiː",
+    # California
+    "Napa": "nˈæpə", "Palo": "pˈæloʊ", "Ojai": "ˈoʊhaɪ", "Cupertino": "kˌuːpɚtˈiːnoʊ", "Tiburon": "tˈɪbəɹˌɑːn",
+    "Robles": "ɹˈoʊbəlz", "Tulare": "tuːlˈɛɹi", "Carmel Valley": "kɑːɹmˈɛl vˈæli",
     # the Supreme Court
     "Kagan": "kˈeɪɡən", "Elena Kagan": "ᵻlˈeɪnə kˈeɪɡən", "Sotomayor": "sˌoʊtoʊmaɪˈɔːɹ", "Alito": "əlˈiːɾoʊ",
     "Gorsuch": "ɡˈɔːɹsətʃ", "Ketanji": "kətˈɑːndʒi", "Coney": "kˈoʊni", "Vladeck": "vlˈædɛk",
