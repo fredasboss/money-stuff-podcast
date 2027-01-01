@@ -8,7 +8,7 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install kokoro-onnx soundfile trafilatura wordfreq
+          pip install kokoro-onnx soundfile trafilatura wordfreq pymupdf
           which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
 
       - name: Cache the voice model
@@ -47,6 +47,7 @@ jobs:
           KOKORO_MODEL_DIR: models
           KOKORO_VOICE: af_heart
           DEFER_FEED: "1"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python articles/process_article.py
 
       - name: Publish

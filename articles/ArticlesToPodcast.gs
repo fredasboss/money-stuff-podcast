@@ -7,7 +7,8 @@
  *   - a forwarded email (newsletter, article someone sent you)
  *   - pasted article text
  *   - just a link to an article (works when the page isn't behind a paywall)
- *   - a .txt or .pdf attachment
+ *   - a .txt or .pdf attachment (PDFs are sent to GitHub whole, so charts and tables can be left out)
+ *   - a link to a PDF
  * DealBook, Axios Markets/Macro, The Race and Prime Tire are auto-forwarded here from
  * evaneason@gmail.com by a Gmail filter.
  */
@@ -43,14 +44,24 @@ function checkForArticles() {
       if (seen.indexOf(id) !== -1) return;
 
       let text = msg.getPlainBody() || '';
+      const pdfs = [];
       msg.getAttachments().forEach(function (att) {
         if (/\.(txt|md)$/i.test(att.getName()) || att.getContentType() === 'text/plain') {
           text += '\n\n' + att.getDataAsString();
         } else if (/\.pdf$/i.test(att.getName()) || att.getContentType() === 'application/pdf') {
+          let plain = '';
           try {
-            text += '\n\n' + pdfToText_(att.copyBlob());
+            plain = pdfToText_(att.copyBlob());
           } catch (e) {
             Logger.log('Could not read PDF "' + att.getName() + '": ' + e);
+          }
+          try {
+            const pdf = { name: att.getName(), sha: uploadToGitHub_(att.getBytes()) };
+            if (plain) pdf.text_sha = uploadToGitHub_(Utilities.newBlob(plain).getBytes());
+            pdfs.push(pdf);
+          } catch (e) {
+            Logger.log('Could not upload PDF "' + att.getName() + '", sending its text instead: ' + e);
+            text += '\n\n' + plain;
           }
         }
       });
@@ -65,6 +76,7 @@ function checkForArticles() {
         const payload = { subject: msg.getSubject(), date: msg.getDate().toISOString(), text: text };
         const notes = footnotesFromHtml_(msg.getBody());
         if (notes.length) payload.footnotes = notes;
+        if (pdfs.length) payload.pdfs = pdfs;
         ok = sendArticleToGitHub_(payload);
       } catch (e) {
         Logger.log('Error sending "' + msg.getSubject() + '": ' + e);
@@ -123,6 +135,29 @@ function footnotesFromHtml_(html) {
     Logger.log('Could not read footnotes: ' + e);
   }
   return notes;
+}
+
+// Put a file on GitHub without adding it to the project, and return its id for the episode maker to pick up.
+function uploadToGitHub_(bytes) {
+  const res = UrlFetchApp.fetch('https://api.github.com/repos/' + ARTICLES_REPO + '/git/blobs', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: {
+      Authorization: 'Bearer ' + ARTICLES_GITHUB_TOKEN,
+      Accept: 'application/vnd.github+json'
+    },
+    payload: JSON.stringify({ content: Utilities.base64Encode(bytes), encoding: 'base64' }),
+    muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 201) {
+    throw new Error('GitHub answered ' + res.getResponseCode() + ': ' + res.getContentText().substring(0, 200));
+  }
+  return JSON.parse(res.getContentText()).sha;
+}
+
+/** Run by hand to check that PDFs can be uploaded (makes no episode). */
+function testPdfUpload() {
+  Logger.log('Upload works: ' + uploadToGitHub_(Utilities.newBlob('podcast upload test').getBytes()));
 }
 
 function sendArticleToGitHub_(payload) {

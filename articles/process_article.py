@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -93,6 +94,66 @@ def fetch_article(url: str):
     meta = trafilatura.extract_metadata(downloaded)
     title = meta.title if meta and meta.title else None
     return title, body
+
+
+# --- PDFs ---------------------------------------------------------------
+def github_blob(sha: str) -> bytes:
+    """The inbox watcher uploads attachments to GitHub as loose files and sends only their ids."""
+    import urllib.request
+    if not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
+        return b""
+    owner, repo = os.environ.get("GITHUB_USERNAME", "fredasboss"), os.environ.get("GITHUB_REPO", "money-stuff-podcast")
+    headers = {"Accept": "application/vnd.github.raw+json", "User-Agent": "podcast"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    req = urllib.request.Request(f"https://api.github.com/repos/{owner}/{repo}/git/blobs/{sha}", headers=headers)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except Exception as e:
+            print(f"Could not download attachment (try {attempt + 1}): {e}")
+            time.sleep(5)
+    return b""
+
+
+def fetch_pdf(url: str) -> bytes:
+    """The file behind a link, if it is a PDF."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept": "application/pdf,*/*"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            if "pdf" in (r.headers.get("Content-Type") or "").lower() or ".pdf" in url.lower():
+                data = r.read(60_000_000)
+                return data if data[:1024].find(b"%PDF") != -1 else b""
+    except Exception as e:
+        print(f"Could not download that link as a PDF: {e}")
+    return b""
+
+
+def read_pdf(data: bytes, name: str = "", plain: str = ""):
+    """-> (text, footnotes, title, headings). `plain` is Google's text version, used for scans."""
+    import tempfile
+    paras, notes, title = [], [], ""
+    if data:
+        try:
+            from pdf_article import extract
+            with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
+                tmp.write(data)
+                tmp.flush()
+                paras, notes, title = extract(tmp.name)
+        except Exception as e:
+            print(f"Could not read {name or 'the PDF'} by layout: {e}")
+    words = sum(len(p.split()) for p, _ in paras)
+    print(f"PDF {name}: {words} words of article text, {len(notes)} footnotes")
+    if words < 150 and len(plain.split()) > words:
+        print("Using Google's text version instead (probably a scan)")
+        return plain, [], title, set()
+    return "\n\n".join(p for p, _ in paras), notes, title, {squash(p) for p, h in paras if h}
+
+
+def squash(x: str) -> str:
+    return re.sub(r"[\W_]+", "", x).lower()
 
 
 # Footnote numbers glued to the end of a sentence or word: "milk.1 If", "protein.2–5",
@@ -1321,10 +1382,39 @@ def main():
         print("Body is empty; using the text pasted into the subject line")
         body, subject = raw_subject, ""
 
-    # If the email is basically just a link, go and get the article.
     url = find_url(body)
     words_without_links = len(re.sub(r"https?://\S+", "", body).split())
-    if url and words_without_links < 80:
+
+    # attached PDFs, or a link to one
+    pdfs = []
+    for f in payload.get("pdfs") or []:
+        plain = github_blob(f["text_sha"]).decode("utf-8", "replace") if f.get("text_sha") else ""
+        pdfs.append((f.get("name", ""), github_blob(f.get("sha", "")), plain))
+    if not pdfs and url and words_without_links < 80:
+        data = fetch_pdf(url)
+        if data:
+            pdfs.append((url.split("?")[0].rsplit("/", 1)[-1], data, ""))
+    pdf_notes, headings = [], set()
+    if pdfs:
+        texts = []
+        for name, data, plain in pdfs:
+            t, n, title, hs = read_pdf(data, name, plain)
+            if not t.strip():
+                continue
+            texts.append(t)
+            pdf_notes += n
+            headings |= hs
+            stem = re.sub(r"\.pdf$", "", name, flags=re.I)
+            if len(subject) < 4 or squash(subject) in (squash(name), squash(stem)):
+                subject = title or re.sub(r"[-_]+", " ", stem).strip().title()
+        if not texts:
+            print("No text could be read from the attached PDF (it may be locked).")
+            sys.exit(1)                     # shows up as a failure, so Evan hears about it
+        note = body if words_without_links >= 250 else ""      # a real article in the email itself
+        body = "\n\n".join([note] * bool(note) + texts)
+
+    # If the email is basically just a link, go and get the article.
+    if not pdfs and url and words_without_links < 80:
         print(f"Fetching article from {url}")
         page_title, page_text = fetch_article(url)
         if page_text:
@@ -1339,11 +1429,11 @@ def main():
         print(f"Skipping promotional email: {subject}")
         sys.exit(0)
 
-    if is_sales_email(body):
+    if not pdfs and is_sales_email(body):
         print(f"Skipping promotional email: {subject}")
         sys.exit(0)
 
-    if is_preview(body):
+    if not pdfs and is_preview(body):
         print(f"Skipping subscriber-only preview: {subject}")
         sys.exit(0)
 
@@ -1351,7 +1441,9 @@ def main():
     body, notes = split_footnotes(body)
     if payload.get("footnotes"):            # sent separately by the inbox watcher
         notes = [(f.get("n"), f.get("text", "")) for f in payload["footnotes"]]
-    paragraphs = to_paragraphs(body)
+    if pdf_notes:
+        notes = pdf_notes
+    paragraphs = [(p, h or squash(p) in headings) for p, h in to_paragraphs(body)]
     if sum(len(p) for p, _ in paragraphs) < 200:
         # an empty or near-empty email (e.g. a duplicate forward): skip quietly, not an error
         print("Not enough article text found in that email; skipping it.")
@@ -1368,7 +1460,6 @@ def main():
         else:
             subject = first[:80].rsplit(" ", 1)[0] + "…"
     # don't read the title twice if the article starts with it
-    squash = lambda x: re.sub(r"[\W_]+", "", x).lower()
     if paragraphs and squash(paragraphs[0][0]) == squash(subject):
         paragraphs = paragraphs[1:]
 
