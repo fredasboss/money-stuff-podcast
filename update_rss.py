@@ -107,6 +107,17 @@ else:
 
     print(f"Added episode: {subject} ({date_str})")
 
+# ---- Keep only the newest episodes, and delete the audio of the rest ----
+KEEP = int(os.environ.get("KEEP_EPISODES", "5"))
+for old in channel.findall("item")[KEEP:]:
+    channel.remove(old)
+listed = {(i.findtext("guid") or "").rsplit("/", 1)[-1] for i in channel.findall("item")}
+if os.path.isdir("audio") and listed:
+    for name in sorted(os.listdir("audio")):
+        if name.endswith(".mp3") and name not in listed:
+            os.remove(os.path.join("audio", name))
+            print(f"Removed old episode {name}")
+
 # ---- Write the updated feed ----
 ET.indent(tree, space="  ")
 tree.write(FEED_FILE, encoding="unicode", xml_declaration=True)

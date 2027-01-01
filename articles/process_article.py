@@ -97,16 +97,36 @@ def fetch_article(url: str):
 
 
 # --- PDFs ---------------------------------------------------------------
-def github_blob(sha: str) -> bytes:
-    """The inbox watcher uploads attachments to GitHub as loose files and sends only their ids."""
+def held_file_request(asset, method="GET"):
     import urllib.request
-    if not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
-        return b""
     owner, repo = os.environ.get("GITHUB_USERNAME", "fredasboss"), os.environ.get("GITHUB_REPO", "money-stuff-podcast")
-    headers = {"Accept": "application/vnd.github.raw+json", "User-Agent": "podcast"}
-    if os.environ.get("GITHUB_TOKEN"):
-        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
-    req = urllib.request.Request(f"https://api.github.com/repos/{owner}/{repo}/git/blobs/{sha}", headers=headers)
+    headers = {"Accept": "application/octet-stream", "User-Agent": "podcast"}
+    req = urllib.request.Request(f"https://api.github.com/repos/{owner}/{repo}/releases/assets/{int(asset)}",
+                                 headers=headers, method=method)
+    # not passed on when GitHub redirects to its file store
+    req.add_unredirected_header("Authorization", "Bearer " + os.environ.get("GITHUB_TOKEN", ""))
+    return req
+
+
+def delete_held_files(payload):
+    """Delete the emailed PDFs from the holding area once the episode is out."""
+    import urllib.request
+    for f in payload.get("pdfs") or []:
+        for asset in (f.get("asset"), f.get("text_asset")):
+            if asset:
+                try:
+                    urllib.request.urlopen(held_file_request(asset, "DELETE"), timeout=60).close()
+                    print("Deleted an emailed PDF from the holding area")
+                except Exception as e:
+                    print(f"Could not delete a held file (the weekly clean-up will): {e}")
+
+
+def held_file(asset) -> bytes:
+    """The inbox watcher puts PDFs in a private holding area (a draft release) and sends only their ids."""
+    import urllib.request
+    if not str(asset or "").isdigit():
+        return b""
+    req = held_file_request(asset)
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -1388,8 +1408,8 @@ def main():
     # attached PDFs, or a link to one
     pdfs = []
     for f in payload.get("pdfs") or []:
-        plain = github_blob(f["text_sha"]).decode("utf-8", "replace") if f.get("text_sha") else ""
-        pdfs.append((f.get("name", ""), github_blob(f.get("sha", "")), plain))
+        plain = held_file(f.get("text_asset")).decode("utf-8", "replace")
+        pdfs.append((f.get("name", ""), held_file(f.get("asset")), plain))
     if not pdfs and url and words_without_links < 80:
         data = fetch_pdf(url)
         if data:
@@ -1481,6 +1501,10 @@ def main():
     os.makedirs(AUDIO_DIR, exist_ok=True)
     mp3_path = os.path.join(AUDIO_DIR, filename)
 
+    if payload.get("test"):                     # a test from the inbox watcher: no episode
+        print(f"TEST OK: '{subject}', {len(paragraphs)} paragraphs, {sum(len(p.split()) for p, _ in paragraphs)} words, "
+              f"{len(notes)} footnotes. No episode made.")
+        return
     if os.environ.get("DRY_RUN"):
         for p, h in paragraphs:
             print(("## " if h else "") + p + "\n")
@@ -1516,5 +1540,7 @@ def add_saved_episode(path):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--add-to-feed":
         add_saved_episode(sys.argv[2])
+    elif sys.argv[1:] == ["--delete-pdfs"]:
+        delete_held_files(json.loads(os.environ["ARTICLE_PAYLOAD"]))
     else:
         main()

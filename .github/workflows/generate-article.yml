@@ -52,6 +52,15 @@ jobs:
 
       - name: Publish
         run: bash articles/publish_episode.sh
+      - name: Delete the emailed PDF from the holding area
+        if: contains(toJson(github.event.client_payload), '"pdfs"')
+        continue-on-error: true
+        env:
+          ARTICLE_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python articles/process_article.py --delete-pdfs
       - name: Make sure the new episode is live (rebuild if needed)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

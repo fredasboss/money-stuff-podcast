@@ -10,7 +10,10 @@ and feed (`/feed.xml`) but uses the same clean-up and narration functions.
   vowel; case-sensitive). `SAID_AS_WORDS` lists abbreviations read as words; other capitals are spelled out.
 - Junk text: `clean_substack`, `drop_junk`, `drop_credited_captions`, `SUBSTACK_PITCH`, `is_preview`, `is_sales_email`.
 - Money, dates, ranks, finance shorthand: `say_money`, `say_years`, `expand_titles`, `say_shorthand`.
-- PDFs: `pdf_article.py` keeps the body font only.
+- PDFs: `pdf_article.py` keeps the body font only. Emailed PDFs wait in a draft release ("PDF inbox", private) and are
+  deleted after the episode is made; `clean-storage.yml` sweeps leftovers each Sunday. Don't use git blobs for private
+  files: GitHub keeps them, readable by id, even after they are unlinked.
+- Storage: Reading List keeps 60 episodes or 350 MB; Money Stuff keeps 5 (`KEEP_EPISODES` in `update_rss.py`).
 
 ## Standing choices
 - Footnotes stay in, read at the end. Captions, ads, subscribe/upgrade pitches, puzzles and link lists come out.

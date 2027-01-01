@@ -7,7 +7,7 @@
  *   - a forwarded email (newsletter, article someone sent you)
  *   - pasted article text
  *   - just a link to an article (works when the page isn't behind a paywall)
- *   - a .txt or .pdf attachment (PDFs are sent to GitHub whole, so charts and tables can be left out)
+ *   - a .txt or .pdf attachment (sent whole to a private holding area, and deleted after the episode is made)
  *   - a link to a PDF
  * DealBook, Axios Markets/Macro, The Race and Prime Tire are auto-forwarded here from
  * evaneason@gmail.com by a Gmail filter.
@@ -56,8 +56,8 @@ function checkForArticles() {
             Logger.log('Could not read PDF "' + att.getName() + '": ' + e);
           }
           try {
-            const pdf = { name: att.getName(), sha: uploadToGitHub_(att.getBytes()) };
-            if (plain) pdf.text_sha = uploadToGitHub_(Utilities.newBlob(plain).getBytes());
+            const pdf = { name: att.getName(), asset: holdFile_(att.copyBlob().getBytes(), 'application/pdf') };
+            if (plain) pdf.text_asset = holdFile_(Utilities.newBlob(plain).getBytes(), 'text/plain');
             pdfs.push(pdf);
           } catch (e) {
             Logger.log('Could not upload PDF "' + att.getName() + '", sending its text instead: ' + e);
@@ -137,27 +137,51 @@ function footnotesFromHtml_(html) {
   return notes;
 }
 
-// Put a file on GitHub without adding it to the project, and return its id for the episode maker to pick up.
-function uploadToGitHub_(bytes) {
-  const res = UrlFetchApp.fetch('https://api.github.com/repos/' + ARTICLES_REPO + '/git/blobs', {
+// The holding area for PDFs is a draft release, which only the project's owner can see.
+function holdingArea_() {
+  const api = 'https://api.github.com/repos/' + ARTICLES_REPO + '/releases';
+  const headers = { Authorization: 'Bearer ' + ARTICLES_GITHUB_TOKEN, Accept: 'application/vnd.github+json' };
+  const list = UrlFetchApp.fetch(api + '?per_page=100', { headers: headers, muteHttpExceptions: true });
+  if (list.getResponseCode() === 200) {
+    const found = JSON.parse(list.getContentText()).filter(function (r) { return r.draft && r.name === 'PDF inbox'; })[0];
+    if (found) return found.id;
+  }
+  const made = UrlFetchApp.fetch(api, {
+    method: 'post', contentType: 'application/json', headers: headers, muteHttpExceptions: true,
+    payload: JSON.stringify({ tag_name: 'pdf-inbox', name: 'PDF inbox', draft: true,
+                              body: 'Private holding area for emailed PDFs. Files are deleted after use.' })
+  });
+  if (made.getResponseCode() !== 201) {
+    throw new Error('GitHub answered ' + made.getResponseCode() + ': ' + made.getContentText().substring(0, 200));
+  }
+  return JSON.parse(made.getContentText()).id;
+}
+
+// Put a file in the holding area and return its id for the episode maker to pick up (and then delete).
+function holdFile_(bytes, type) {
+  const res = UrlFetchApp.fetch('https://uploads.github.com/repos/' + ARTICLES_REPO + '/releases/' + holdingArea_() +
+                                '/assets?name=' + Utilities.getUuid() + (type === 'application/pdf' ? '.pdf' : '.txt'), {
     method: 'post',
-    contentType: 'application/json',
-    headers: {
-      Authorization: 'Bearer ' + ARTICLES_GITHUB_TOKEN,
-      Accept: 'application/vnd.github+json'
-    },
-    payload: JSON.stringify({ content: Utilities.base64Encode(bytes), encoding: 'base64' }),
+    contentType: type,
+    headers: { Authorization: 'Bearer ' + ARTICLES_GITHUB_TOKEN, Accept: 'application/vnd.github+json' },
+    payload: bytes,
     muteHttpExceptions: true
   });
   if (res.getResponseCode() !== 201) {
     throw new Error('GitHub answered ' + res.getResponseCode() + ': ' + res.getContentText().substring(0, 200));
   }
-  return JSON.parse(res.getContentText()).sha;
+  return JSON.parse(res.getContentText()).id;
 }
 
-/** Run by hand to check that PDFs can be uploaded (makes no episode). */
-function testPdfUpload() {
-  Logger.log('Upload works: ' + uploadToGitHub_(Utilities.newBlob('podcast upload test').getBytes()));
+/** Run by hand: sends the newest emailed PDF (spam included) through the whole process without making an episode. */
+function testPdfEndToEnd() {
+  const isPdf = function (a) { return /\.pdf$/i.test(a.getName()); };
+  const t = GmailApp.search('in:anywhere has:attachment filename:pdf', 0, 1)[0];
+  const att = t.getMessages().map(function (m) { return m.getAttachments().filter(isPdf); })
+    .reduce(function (a, b) { return a.concat(b); }, [])[0];
+  const pdf = { name: att.getName(), asset: holdFile_(att.copyBlob().getBytes(), 'application/pdf') };
+  Logger.log('Uploaded ' + att.getName() + ' (' + att.getSize() + ' bytes) as ' + pdf.asset);
+  Logger.log('Sent: ' + sendArticleToGitHub_({ subject: '', text: '', date: new Date().toISOString(), test: true, pdfs: [pdf] }));
 }
 
 function sendArticleToGitHub_(payload) {

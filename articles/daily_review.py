@@ -115,6 +115,10 @@ def main():
         if not p:
             print("   could not recover this email's text from the log")
             continue
+        if p.get("pdfs"):                           # deleted once read, so only the log can be checked
+            for l in re.findall(r"^(?:PDF .*words of article.*|Using Google.*|TEST OK.*|Narrating .*)$", log, re.M):
+                print("   " + l)
+            continue
         raw, script = p.get("text") or "", script_for(pa, p)
         open(f"{out}/{n:02}-raw.txt", "w").write(raw)
         open(f"{out}/{n:02}-script.txt", "w").write(script)

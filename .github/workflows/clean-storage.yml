@@ -38,3 +38,24 @@ jobs:
           pip install git-filter-repo
           bash articles/clean_storage.sh main 100
           git push origin --delete storage-test 2>/dev/null || true
+      - name: Delete any emailed PDFs left in the holding area
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          from datetime import datetime, timedelta, timezone
+          api = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/releases"
+          def call(url, method="GET"):
+              r = urllib.request.Request(url, method=method, headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(r, timeout=60) as f:
+                  return f.read()
+          cutoff, n = datetime.now(timezone.utc) - timedelta(days=1), 0
+          for rel in json.loads(call(api + "?per_page=100")):
+              if rel["draft"] and rel["name"] == "PDF inbox":
+                  for a in rel["assets"]:
+                      if datetime.fromisoformat(a["created_at"].replace("Z", "+00:00")) < cutoff:
+                          call(f"{api}/assets/{a['id']}", "DELETE")
+                          n += 1
+          print(f"Deleted {n} leftover files")
+          EOF
