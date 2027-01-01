@@ -45,11 +45,11 @@ def job_log(run_id):
 
 def payload_from(log):
     """The email's text, from the settings GitHub prints at the top of the step."""
-    m = re.search(r"^ *ARTICLE_PAYLOAD: (\{.*?^ *\}) *$", log, re.S | re.M)
+    m = re.search(r"^ *ARTICLE_PAYLOAD: (?=\{)", log, re.M)
     if m:
-        for t in (m.group(1), m.group(1).replace("\n  ", "\n")):
+        for t in (log[m.end():], log[m.end():].replace("\n  ", "\n")):
             with contextlib.suppress(ValueError):
-                return json.loads(t)
+                return json.JSONDecoder().raw_decode(t)[0]
     m = re.search(r'^ *NEWSLETTER_TEXT: (".*") *$', log, re.M)
     if m:
         s = re.search(r"^ *NEWSLETTER_SUBJECT: (.*)$", log, re.M)
